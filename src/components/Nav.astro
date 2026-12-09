@@ -1,5 +1,79 @@
-<nav>
-  <a href="/">Home</a>
-  <a href="/work">Work</a>
-  <a href="#">Contact</a>
-</nav>
+<header class="band site-nav">
+  <div class="inner">
+    <nav aria-label="Main">
+      <a class="logo" href="/" aria-label="Isaac Maier, home">
+        <span class="y">I</span><span>M</span><span></span><span class="k"></span>
+      </a>
+      <div class="links">
+        <a href="/#work">Client work</a>
+        <a href="/#side">Side projects</a>
+        <a href="/#about">Off the clock</a>
+        <a href="/#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-nav {
+    background: var(--hero);
+    color: var(--light);
+  }
+
+  nav {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 0;
+    font-weight: 500;
+  }
+
+  nav a {
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--accent);
+  }
+
+  .links {
+    display: flex;
+    gap: 22px;
+  }
+
+  /* The 2×2 logo: I and M on top, a blank and a solid square below. */
+  .logo {
+    display: grid;
+    grid-template-columns: repeat(2, 22px);
+    grid-template-rows: repeat(2, 22px);
+    border: 2px solid currentColor;
+    width: max-content;
+  }
+
+  .logo span {
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    font-size: 13px;
+    border: 1px solid;
+    border-color: inherit;
+  }
+
+  .logo .y {
+    background: var(--accent);
+    color: var(--dark);
+    border-color: var(--light);
+  }
+
+  .logo .k {
+    background: currentColor;
+  }
+
+  /* As in H7, the links hide on small screens. A mobile menu is still to do. */
+  @media (max-width: 820px) {
+    .links {
+      display: none;
+    }
+  }
+</style>

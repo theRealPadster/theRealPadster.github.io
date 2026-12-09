@@ -15,5 +15,8 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 <WorkLayout title={project.data.title}>
+  <h1>{project.data.title}</h1>
+  <p>{project.data.description}</p>
+  <!-- Content is the rendered markdown for this project -->
   <Content />
 </WorkLayout>

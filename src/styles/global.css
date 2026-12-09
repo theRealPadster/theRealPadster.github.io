@@ -1,0 +1,44 @@
+/* Shared by every page. Imported once, in BaseHead.astro. */
+
+/* Colours: H7's default palette (ink and ochre). */
+:root {
+  --hero: #1d2b4f;
+  --accent: #e8b04a;
+  --contact: #c8553d;
+  --dark: #161616;
+  --light: #f4efe6;
+  --shadow: var(--dark);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--light);
+  color: var(--dark);
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+/* A full-width coloured strip, with its content in .inner. */
+.band {
+  padding: 0 24px;
+}
+
+/* Centres content at 1200px, on a 12-column grid. */
+.inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 20px;
+}
