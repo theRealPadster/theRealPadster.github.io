@@ -13,12 +13,12 @@ const work = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    scope: z.array(z.string()).optional(),
     stack: z.array(z.string()),
     startYear: z.coerce.string().regex(/^\d{4}(-\d{2})?$/),
     endYear: z.coerce.string().regex(/^\d{4}(-\d{2})?$/).optional(),
     liveUrl: z.url().optional(),
     // TODO: Add content and images...
-    order: z.number(),
   }),
 });
 

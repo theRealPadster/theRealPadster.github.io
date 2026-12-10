@@ -29,6 +29,20 @@ a {
   color: inherit;
 }
 
+/* Small uppercase label, such as "at Him & Her" or "2024–26 · Full stack". */
+.lbl {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Monospace line, such as a project's stack. */
+.code {
+  font-family: "Red Hat Mono", monospace;
+  font-size: 14px;
+}
+
 /* A full-width coloured strip, with its content in .inner. */
 .band {
   padding: 0 24px;

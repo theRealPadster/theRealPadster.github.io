@@ -1,0 +1,157 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getEntry } from 'astro:content';
+interface Props {
+  id: string;
+  size?: 'featured' | 'card';
+}
+const { id, size = 'featured' } = Astro.props;
+
+const project = await getEntry('work', id);
+if (!project) throw new Error(`No project with id "${id}"`);
+
+const scope = project.data.scope?.join(' · ');
+const scopeText = scope && scope[0].toUpperCase() + scope.slice(1);
+---
+<article class:list={['proj', 'haspage', size]}>
+  <div>
+    <div class="lbl">
+      <span>{project.data.startYear}–{project.data.endYear}</span>
+      {scopeText && <span> · {scopeText}</span>}
+    </div>
+    <h3><a href={`/work/${project.id}`}>{project.data.title}</a></h3>
+    <p>{project.data.description}</p>
+    <div class="code">{project.data.stack.join(' · ')}</div>
+    <a class="cs" href={`/work/${project.id}`}>View project</a>
+  </div>
+  <div class="gallery" data-gallery>
+    <button class="shot main" type="button" data-i="0" aria-label="Open Millbank screens, 1 of 6: Home page"><span class="lbl">Home page</span><span class="count">1 / 6</span></button>
+    <ul class="slides" hidden>
+      <li data-label="Home page">Home page: the storefront, built from the designer's mockups.</li>
+      <li data-label="Search">Search: Algolia-powered product search with filters.</li>
+      <li data-label="Cart">Cart: the customer's cart, with promotions applied.</li>
+      <li data-label="Sign-in">Sign-in: social and passwordless sign-in through Auth0.</li>
+      <li data-label="Promotions">Promotions: the customer side of the retailer's promo engine.</li>
+      <li data-label="Shipping estimates">Shipping estimates: delivery costs shown before checkout.</li>
+    </ul>
+  </div>
+</article>
+
+<style>
+  /* Featured row: text on the left, screenshot on the right, with a heavy rule between rows. */
+  .proj {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    padding: 28px 0;
+    border-top: 3px solid currentColor;
+  }
+
+  .proj:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  h3 {
+    font-weight: 900;
+    font-size: 40px;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin: 6px 0 10px;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  h3 a:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  /* "View project": bold, with an ochre underline that darkens on hover. */
+  .cs {
+    display: inline-block;
+    margin-top: 4px;
+    font-weight: 900;
+    text-decoration: none;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .cs:hover {
+    border-color: currentColor;
+  }
+
+  /* Screenshot placeholder, until real images are in. */
+  .shot {
+    aspect-ratio: 16 / 10;
+    background: var(--dark);
+    color: var(--light);
+    display: grid;
+    place-items: center;
+  }
+
+  /* The screenshot is a button that will open the lightbox. */
+  .gallery .main {
+    position: relative;
+    width: 100%;
+    border: 0;
+    padding: 0;
+    font: inherit;
+    cursor: zoom-in;
+  }
+
+  .gallery .main:hover,
+  .gallery .main:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* The "1 / 6" badge in the screenshot's corner. */
+  .count {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    background: var(--light);
+    color: var(--dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 8px;
+  }
+
+  /* Card size: one of a pair side by side, with the screenshot on top and smaller type.
+     The rule above the pair comes from the .pair wrapper in index.astro. */
+  .card {
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 0;
+    border-top: 0;
+  }
+
+  .card .gallery {
+    order: -1;
+    margin-bottom: 16px;
+  }
+
+  .card h3 {
+    font-size: 30px;
+    letter-spacing: -0.03em;
+    margin: 6px 0 8px;
+  }
+
+  .card p {
+    margin: 0 0 10px;
+  }
+
+  /* One column on small screens: text, then screenshot. */
+  @media (max-width: 820px) {
+    .proj {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

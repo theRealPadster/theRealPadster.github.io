@@ -1,0 +1,75 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  subtitle?: string;
+  /** The band's background: light page colour, ochre accent, or near-black. */
+  theme?: 'light' | 'accent' | 'dark';
+}
+const { id, title, subtitle, theme = 'light' } = Astro.props;
+---
+<section class:list={['band', theme]} id={id}>
+  <div class="inner">
+    <div class="label">
+      <h2>{title}</h2>
+      {subtitle && <div class="lbl">{subtitle}</div>}
+    </div>
+    <div class="content">
+      <slot />
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Band colours. */
+  .light {
+    background: var(--light);
+  }
+
+  .accent {
+    background: var(--accent);
+  }
+
+  .dark {
+    background: var(--dark);
+    color: var(--light);
+  }
+
+  /* The heading sits in the left three columns and stays in view while the section scrolls past. */
+  .label {
+    grid-column: 1 / span 3;
+    padding-top: 64px;
+    align-self: start;
+    position: sticky;
+    top: 24px;
+  }
+
+  h2 {
+    font-size: clamp(34px, 3.4vw, 46px);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 0 0 10px;
+  }
+
+  .content {
+    grid-column: 4 / -1;
+    padding: 64px 0;
+  }
+
+  /* On small screens the heading goes above the content and stops sticking. */
+  @media (max-width: 820px) {
+    .label,
+    .content {
+      grid-column: 1 / -1;
+    }
+
+    .label {
+      position: static;
+    }
+
+    .content {
+      padding-top: 24px;
+    }
+  }
+</style>
