@@ -16,7 +16,7 @@ const scopeText = scope && scope[0].toUpperCase() + scope.slice(1);
 <article class:list={['proj', 'haspage', size]}>
   <div>
     <div class="lbl">
-      <span>{project.data.startYear}–{project.data.endYear}</span>
+      <span>{project.data.startYear}–{project.data.endYear ?? 'Present'}</span>
       {scopeText && <span> · {scopeText}</span>}
     </div>
     <h3><a href={`/work/${project.id}`}>{project.data.title}</a></h3>
