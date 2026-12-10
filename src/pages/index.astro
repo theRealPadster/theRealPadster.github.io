@@ -1,8 +1,8 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Footer from '../components/Footer.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
+import BaseHead from '@components/BaseHead.astro';
+import Footer from '@components/Footer.astro';
+import Nav from '@components/Nav.astro';
+import Hero from '@components/home/Hero.astro';
 ---
 
 <html lang="en">
@@ -11,7 +11,13 @@ import Hero from '../components/Hero.astro';
 	</head>
 	<body>
 		<Nav />
-		<Hero title="Isaac Maier" />
+		<Hero
+			name="Isaac Maier"
+			lede="Senior full-stack developer and dev team lead. I build online stores, portals, and websites end to end, from the CMS and server to the front end."
+			location="Waterloo, ON"
+			stack={['TypeScript', 'Node', 'Statamic', 'Claude Code']}
+			resumeUrl="#"
+		/>
 		<Footer />
 	</body>
 </html>
