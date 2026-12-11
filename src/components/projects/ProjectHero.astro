@@ -1,11 +1,30 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { projectSection, projectSectionUrl } from '@utils/urls';
+
 interface Props {
   project: CollectionEntry<'clientWork' | 'sideProjects'>;
 }
 const { project } = Astro.props;
 ---
 <section>
+  <a class="lbl" href={projectSectionUrl(project)}>{projectSection(project)}</a>
   <h1>{project.data.title}</h1>
   <p>{project.data.description}</p>
 </section>
+
+<style>
+  /* Space below the nav, matching the home page sections' 64px. */
+  section {
+    padding-top: 64px;
+  }
+
+  /* The section label links back to that section on the home page. */
+  .lbl {
+    text-decoration: none;
+  }
+
+  .lbl:hover {
+    text-decoration: underline;
+  }
+</style>
