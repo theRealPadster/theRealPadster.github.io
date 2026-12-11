@@ -1,28 +1,29 @@
 ---
-import type { CollectionEntry } from 'astro:content';
 import { getEntry } from 'astro:content';
+import { projectUrl } from '@utils/urls';
 interface Props {
   id: string;
+  collection: 'clientWork' | 'sideProjects';
   size?: 'featured' | 'card';
 }
-const { id, size = 'featured' } = Astro.props;
+const { id, size = 'featured', collection } = Astro.props;
 
-const project = await getEntry('work', id);
-if (!project) throw new Error(`No project with id "${id}"`);
+const project = await getEntry(collection, id);
+if (!project) throw new Error(`No ${collection} entry with id "${id}"`);
 
-const scope = project.data.scope?.join(' · ');
-const scopeText = scope && scope[0].toUpperCase() + scope.slice(1);
+const tags = project.data.tags?.join(' · ');
+const tagsText = tags && tags[0].toUpperCase() + tags.slice(1);
 ---
 <article class:list={['proj', 'haspage', size]}>
   <div>
     <div class="lbl">
       <span>{project.data.startYear}–{project.data.endYear ?? 'Present'}</span>
-      {scopeText && <span> · {scopeText}</span>}
+      {tagsText && <span> · {tagsText}</span>}
     </div>
-    <h3><a href={`/work/${project.id}`}>{project.data.title}</a></h3>
+    <h3><a href={projectUrl(project)}>{project.data.title}</a></h3>
     <p>{project.data.description}</p>
-    <div class="code">{project.data.stack.join(' · ')}</div>
-    <a class="cs" href={`/work/${project.id}`}>View project</a>
+    {project.data.stack && <div class="code">{project.data.stack.join(' · ')}</div>}
+    <a class="cs" href={projectUrl(project)}>View project</a>
   </div>
   <div class="gallery" data-gallery>
     <button class="shot main" type="button" data-i="0" aria-label="Open Millbank screens, 1 of 6: Home page"><span class="lbl">Home page</span><span class="count">1 / 6</span></button>

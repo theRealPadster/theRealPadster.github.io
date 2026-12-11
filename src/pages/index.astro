@@ -21,17 +21,27 @@ import ProjectCard from '@components/home/ProjectCard.astro';
 			resumeUrl="#"
 		/>
 		<HomeSection
-			id="work"
+			id="client-work"
 			title="Client work"
 			subtitle="at Him & Her"
 		>
-			<ProjectCard id="millbank-hardware" />
-			<ProjectCard id="rotorcrew" />
-			<ProjectCard id="crown-verity" />
+			<ProjectCard id="millbank-hardware" collection="clientWork" />
+			<ProjectCard id="rotorcrew" collection="clientWork" />
+			<ProjectCard id="crown-verity" collection="clientWork" />
 
 			<div class="pair">
-				<ProjectCard id="raffi-jewellers" size="card" />
+				<ProjectCard id="raffi-jewellers" collection="clientWork" size="card" />
 			</div>
+		</HomeSection>
+		<HomeSection
+			id="side-projects"
+			title="Side projects"
+			subtitle="Open source & tinkering"
+			theme="accent"
+		>
+			<ProjectCard id="spicetify-marketplace" collection="sideProjects" />
+			<ProjectCard id="gridsmith" collection="sideProjects" />
+			<ProjectCard id="diffbot-api-node" collection="sideProjects" />
 		</HomeSection>
 		<Footer />
 	</body>
