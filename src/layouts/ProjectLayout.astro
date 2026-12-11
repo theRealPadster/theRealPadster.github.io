@@ -1,22 +1,21 @@
 ---
-import BaseHead from '@components/BaseHead.astro';
-import Footer from '@components/Footer.astro';
-import Nav from '@components/Nav.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
 
 interface Props {
   title: string;
 }
 const { title } = Astro.props;
 ---
-<html lang="en">
-  <head>
-    <BaseHead title={title}/>
-  </head>
-  <body>
-    <Nav />
-    <article>
-      <slot /> <!-- your content is injected here -->
-    </article>
-    <Footer />
-  </body>
-</html>
+<BaseLayout title={title}>
+  <div class="band">
+    <div class="inner">
+      <article class="page">
+        <slot />
+      </article>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .page { grid-column: 1 / -1 }
+</style>

@@ -1,5 +1,5 @@
 ---
-import BaseHead from '@components/BaseHead.astro';
+import BaseLayout from '@layouts/BaseLayout.astro';
 import Footer from '@components/Footer.astro';
 import Nav from '@components/Nav.astro';
 import Hero from '@components/home/Hero.astro';
@@ -8,53 +8,46 @@ import ProjectCard from '@components/home/ProjectCard.astro';
 import OffTheClock from '@components/home/OffTheClock.astro';
 ---
 
-<html lang="en">
-	<head>
-		<BaseHead title="Isaac Maier" />
-	</head>
-	<body>
-		<Nav />
-		<Hero
-			name="Isaac Maier"
-			lede="Senior full-stack developer and dev team lead. I build online stores, portals, and websites end to end, from the CMS and server to the front end."
-			location="Waterloo, ON"
-			stack={['TypeScript', 'Node', 'Statamic', 'Claude Code']}
-			resumeUrl="#"
-		/>
-		<HomeSection
-			id="client-work"
-			title="Client work"
-			subtitle="at Him & Her"
-		>
-			<ProjectCard id="millbank-hardware" collection="clientWork" />
-			<ProjectCard id="rotorcrew" collection="clientWork" />
-			<ProjectCard id="crown-verity" collection="clientWork" />
+<BaseLayout title="Isaac Maier">
+	<Hero
+		name="Isaac Maier"
+		lede="Senior full-stack developer and dev team lead. I build online stores, portals, and websites end to end, from the CMS and server to the front end."
+		location="Waterloo, ON"
+		stack={['TypeScript', 'Node', 'Statamic', 'Claude Code']}
+		resumeUrl="#"
+	/>
+	<HomeSection
+		id="client-work"
+		title="Client work"
+		subtitle="at Him & Her"
+	>
+		<ProjectCard id="millbank-hardware" collection="clientWork" />
+		<ProjectCard id="rotorcrew" collection="clientWork" />
+		<ProjectCard id="crown-verity" collection="clientWork" />
 
-			<div class="pair">
-				<ProjectCard id="raffi-jewellers" collection="clientWork" size="card" />
-			</div>
-		</HomeSection>
-		<HomeSection
-			id="side-projects"
-			title="Side projects"
-			subtitle="Open source & tinkering"
-			theme="accent"
-		>
-			<ProjectCard id="spicetify-marketplace" collection="sideProjects" />
-			<ProjectCard id="gridsmith" collection="sideProjects" />
-			<ProjectCard id="diffbot-api-node" collection="sideProjects" />
-		</HomeSection>
-		<OffTheClock
-			id="off-the-clock"
-			items={[
-				{ title: 'Crosswords', description: 'Solving them, and now building them.' },
-				{ title: 'Tabletop games', description: 'I love hosting game nights, from quick party games like Codenames and Avalon to longer strategy ones like Everdell and Dune.' },
-				{ title: 'Electric guitar', description: 'Picked it up last year, and I\'m learning a mix of worship songs and singalongs like Closing Time, Fast Car, and I See Fire.' }
-			]}
-		/>
-		<Footer />
-	</body>
-</html>
+		<div class="pair">
+			<ProjectCard id="raffi-jewellers" collection="clientWork" size="card" />
+		</div>
+	</HomeSection>
+	<HomeSection
+		id="side-projects"
+		title="Side projects"
+		subtitle="Open source & tinkering"
+		theme="accent"
+	>
+		<ProjectCard id="spicetify-marketplace" collection="sideProjects" />
+		<ProjectCard id="gridsmith" collection="sideProjects" />
+		<ProjectCard id="diffbot-api-node" collection="sideProjects" />
+	</HomeSection>
+	<OffTheClock
+		id="off-the-clock"
+		items={[
+			{ title: 'Crosswords', description: 'Solving them, and now building them.' },
+			{ title: 'Tabletop games', description: 'I love hosting game nights, from quick party games like Codenames and Avalon to longer strategy ones like Everdell and Dune.' },
+			{ title: 'Electric guitar', description: 'Picked it up last year, and I\'m learning a mix of worship songs and singalongs like Closing Time, Fast Car, and I See Fire.' }
+		]}
+	/>
+</BaseLayout>
 
 <style>
 	/* Two project cards side by side, with a heavy rule above them. */
