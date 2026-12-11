@@ -1,0 +1,44 @@
+<footer class="band contact" id="contact">
+  <div class="inner">
+    <h2><a href="https://www.linkedin.com/in/isaac-maier/">Get in<br>touch →</a></h2>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/isaac-maier/">LinkedIn</a>
+      <a href="https://github.com/theRealPadster">GitHub</a>
+      <a href="#">Résumé</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .contact {
+    background: var(--contact);
+    color: var(--light);
+  }
+
+  /* Huge "Get in touch", sized like the hero name. */
+  h2 {
+    grid-column: 1 / -1;
+    font-weight: 900;
+    font-size: clamp(64px, 12vw, 180px);
+    letter-spacing: -0.055em;
+    line-height: 0.85;
+    margin: 70px 0 30px;
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    color: var(--dark);
+  }
+
+  .links {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding-bottom: 70px;
+    font-weight: 700;
+  }
+</style>
