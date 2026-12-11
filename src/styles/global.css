@@ -4,7 +4,8 @@
 :root {
   --hero: #1d2b4f;
   --accent: #e8b04a;
-  --contact: #c8553d;
+  /* Darkened from H7's #c8553d so --light text on it passes WCAG AA (4.51:1). Lighter fails. */
+  --contact: #b74b34;
   --dark: #161616;
   --light: #f4efe6;
   --shadow: var(--dark);
