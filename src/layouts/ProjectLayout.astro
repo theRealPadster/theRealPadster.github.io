@@ -1,12 +1,13 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
+import type { CollectionEntry } from 'astro:content';
 
 interface Props {
-  title: string;
+  project: CollectionEntry<'clientWork' | 'sideProjects'>;
 }
-const { title } = Astro.props;
+const { project } = Astro.props;
 ---
-<BaseLayout title={title}>
+<BaseLayout title={project.data.title}>
   <div class="band">
     <div class="inner">
       <article class="page">
