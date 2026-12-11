@@ -1,10 +1,17 @@
+---
+// Set when the site builds, so each deploy picks up the current year.
+const year = new Date().getFullYear();
+---
 <footer class="band contact" id="contact">
   <div class="inner">
     <h2><a href="https://www.linkedin.com/in/isaac-maier/">Get in<br>touch →</a></h2>
-    <div class="links">
-      <a href="https://www.linkedin.com/in/isaac-maier/">LinkedIn</a>
-      <a href="https://github.com/theRealPadster">GitHub</a>
-      <a href="#">Résumé</a>
+    <div class="bottom">
+      <div class="links">
+        <a href="https://www.linkedin.com/in/isaac-maier/">LinkedIn</a>
+        <a href="https://github.com/theRealPadster">GitHub</a>
+        <a href="#">Résumé</a>
+      </div>
+      <small>© {year} Isaac Maier</small>
     </div>
   </div>
 </footer>
@@ -33,12 +40,25 @@
     color: var(--dark);
   }
 
-  .links {
+  /* Links on the left, copyright on the right, on one line. On narrow screens the copyright wraps below. */
+  .bottom {
     grid-column: 1 / -1;
     display: flex;
     flex-wrap: wrap;
-    gap: 24px;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px 24px;
     padding-bottom: 70px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
     font-weight: 700;
+  }
+
+  small {
+    font-size: 14px;
   }
 </style>
