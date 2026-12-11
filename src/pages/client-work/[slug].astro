@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ProjectLayout from '@layouts/ProjectLayout.astro';
-import ProjectHero from '@components/projects/ProjectHero.astro'
 
 // 1. Generate a new path for every collection entry
 export async function getStaticPaths() {
@@ -16,7 +15,6 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 ---
 <ProjectLayout project={project}>
-  <ProjectHero project={project} />
   <!-- Content is the rendered markdown for this project -->
   <Content />
 </ProjectLayout>

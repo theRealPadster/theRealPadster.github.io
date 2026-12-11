@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import type { CollectionEntry } from 'astro:content';
+import ProjectHero from '@components/projects/ProjectHero.astro';
 
 interface Props {
   project: CollectionEntry<'clientWork' | 'sideProjects'>;
@@ -11,6 +12,7 @@ const { project } = Astro.props;
   <div class="band">
     <div class="inner">
       <article class="page">
+        <ProjectHero project={project} />
         <slot />
       </article>
     </div>
