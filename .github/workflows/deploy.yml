@@ -1,0 +1,36 @@
+name: Deploy to GitHub Pages
+
+on:
+  # Deploy whenever master changes, or manually from the Actions tab.
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+# Lets the job read the repo and publish to GitHub Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v7
+      - name: Install, build, and upload the site
+        uses: withastro/action@v6
+        with:
+          # Match .nvmrc. pnpm is picked up from the lockfile and package.json.
+          node-version: 26
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
