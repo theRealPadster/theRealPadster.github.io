@@ -70,6 +70,11 @@ export function projectUrl(project: Project) {
   return `${collections[project.collection].base}/${project.id}`;
 }
 
+/** The project's share image, built by src/pages/og/[...slug].png.ts at the same path as its page. */
+export function projectOgImage(project: Project) {
+  return `/og${projectUrl(project)}.png`;
+}
+
 export function projectSection(project: Project) {
   return collections[project.collection].label;
 }

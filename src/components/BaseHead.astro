@@ -5,16 +5,24 @@ interface Props {
   title?: string;
   /** Shown under the title in search results. Defaults to the home page's lede. */
   description?: string;
+  /** The share image, from src/pages/og/[...slug].png.ts. Defaults to the home page's. */
+  image?: string;
+  /** Describes the share image for screen readers. */
+  imageAlt?: string;
 }
 const {
   title,
   description = 'Senior full-stack developer and dev team lead. I build online stores, portals, and websites end to end, from the CMS and server to the front end.',
+  image = '/og/home.png',
+  imageAlt = 'Isaac Maier, full-stack developer',
 } = Astro.props;
 
 const fullTitle = title ? `${title} | Isaac Maier` : 'Isaac Maier | Full-stack developer';
 // The page's full address on the live site, for link previews and search engines.
 // Pages are built as .html files, so drop that (and "index") to match the sitemap's clean URLs.
 const pageUrl = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
+// Link previews need the image's full address, not a path.
+const imageUrl = new URL(image, Astro.site);
 ---
 <meta charset="utf-8" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -37,4 +45,8 @@ const pageUrl = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={pageUrl} />
-<meta name="twitter:card" content="summary" />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />

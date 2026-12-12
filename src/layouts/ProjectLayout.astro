@@ -3,13 +3,23 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import type { CollectionEntry } from 'astro:content';
 import ProjectHero from '@components/projects/ProjectHero.astro';
 import NextProject from '@components/projects/NextProject.astro';
+import { projectOgImage } from '@utils/projects';
 
 interface Props {
   project: CollectionEntry<'clientWork' | 'sideProjects'>;
 }
 const { project } = Astro.props;
+// Describes what's in the share image, such as "Rotorcrew, client work by Isaac Maier".
+const kind = project.collection === 'clientWork' ? 'client work' : 'a side project';
+const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
 ---
-<BaseLayout title={project.data.title} description={project.data.description} navTheme="light">
+<BaseLayout
+  title={project.data.title}
+  description={project.data.description}
+  image={projectOgImage(project)}
+  imageAlt={imageAlt}
+  navTheme="light"
+>
   <div class="band">
     <div class="inner">
       <article class="page">
