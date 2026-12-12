@@ -30,6 +30,16 @@ const { id, title, subtitle, theme = 'light' } = Astro.props;
     background: var(--accent);
   }
 
+  /* An ochre underline vanishes on the ochre band, so links there get a faded dark one
+     that goes solid on hover. :global() because the links are inside the slotted cards. */
+  .accent :global(.link-cta) {
+    border-bottom-color: color-mix(in srgb, var(--dark) 35%, transparent);
+  }
+
+  .accent :global(.link-cta:hover) {
+    border-bottom-color: var(--dark);
+  }
+
   .dark {
     background: var(--dark);
     color: var(--light);
