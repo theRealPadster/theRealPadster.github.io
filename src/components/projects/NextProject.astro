@@ -1,0 +1,76 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { nextProject, projectSection, projectSectionUrl, projectUrl } from '@utils/projects';
+
+interface Props {
+  project: CollectionEntry<'clientWork' | 'sideProjects'>;
+}
+const { project } = Astro.props;
+const next = await nextProject(project);
+---
+<nav class="next" aria-label="More projects">
+  <a class="all" href={projectSectionUrl(project)}>All {projectSection(project).toLowerCase()}</a>
+  {next.id !== project.id && (
+    <a class="np" href={projectUrl(next)}>
+      <span class="lbl">Next project</span>
+      <b>{next.data.title}</b>
+    </a>
+  )}
+</nav>
+
+<style>
+  /* Back to the section on the left, next project on the right (forward goes right), under a heavy rule. */
+  .next {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    border-top: 3px solid currentColor;
+    padding-top: 22px;
+    margin: 24px 0 72px;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .np {
+    text-align: right;
+  }
+
+  .np b {
+    display: block;
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    margin-top: 4px;
+  }
+
+  .np:hover b {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
+  }
+
+  /* Same style as "View project" on the home page. */
+  .all {
+    font-weight: 900;
+    border-bottom: 3px solid var(--accent);
+  }
+
+  .all:hover {
+    border-color: currentColor;
+  }
+
+  /* Stacked on small screens: back link first, then the next project, both left-aligned. */
+  @media (max-width: 820px) {
+    .next {
+      flex-direction: column;
+    }
+
+    .np {
+      text-align: left;
+    }
+  }
+</style>
