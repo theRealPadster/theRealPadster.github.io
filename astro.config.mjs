@@ -6,5 +6,7 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://therealpadster.github.io',
-  integrations: [sitemap()]
+  integrations: [sitemap()],
+  trailingSlash: 'never',
+  build: { format: 'file' },
 });
