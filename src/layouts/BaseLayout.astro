@@ -5,13 +5,14 @@ import Nav from '@components/Nav.astro';
 
 interface Props {
   title?: string;
+  description?: string;
   navTheme?: 'dark' | 'light';
 }
-const { title, navTheme } = Astro.props;
+const { title, description, navTheme } = Astro.props;
 ---
 <html lang="en-CA">
   <head>
-    <BaseHead title={title}/>
+    <BaseHead title={title} description={description} />
   </head>
   <body>
     <Nav theme={navTheme} />

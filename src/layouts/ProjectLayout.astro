@@ -9,7 +9,7 @@ interface Props {
 }
 const { project } = Astro.props;
 ---
-<BaseLayout title={project.data.title} navTheme="light">
+<BaseLayout title={project.data.title} description={project.data.description} navTheme="light">
   <div class="band">
     <div class="inner">
       <article class="page">
