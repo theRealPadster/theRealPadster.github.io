@@ -19,5 +19,8 @@
     "satori-html": "^0.3.2",
     "sharp": "^0.35.6"
   },
-  "packageManager": "pnpm@12.26.0"
+  "packageManager": "pnpm@12.26.0",
+  "devDependencies": {
+    "astro-og": "^0.3.2"
+  }
 }
