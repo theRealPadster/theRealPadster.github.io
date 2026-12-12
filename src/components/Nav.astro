@@ -2,8 +2,10 @@
 interface Props {
   /** Match whatever sits under the nav: dark over the home hero, light on project pages. */
   theme?: 'dark' | 'light';
+  /** "#contact" scrolls to this page's footer. Pages without the footer link to the home page's instead. */
+  contactHref?: string;
 }
-const { theme = 'dark' } = Astro.props;
+const { theme = 'dark', contactHref = '#contact' } = Astro.props;
 ---
 <header class:list={['band', 'site-nav', theme]}>
   <div class="inner">
@@ -15,7 +17,7 @@ const { theme = 'dark' } = Astro.props;
         <a href="/#client-work">Client work</a>
         <a href="/#side-projects">Side projects</a>
         <a href="/#off-the-clock">Off the clock</a>
-        <a href="#contact">Contact</a>
+        <a href={contactHref}>Contact</a>
       </div>
     </nav>
   </div>
