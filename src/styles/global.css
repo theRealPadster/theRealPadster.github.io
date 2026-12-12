@@ -52,6 +52,16 @@ a {
   font-size: 14px;
 }
 
+/* Read by screen readers but not shown, such as "(opens in a new tab)". */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* A full-width coloured strip, with its content in .inner. */
 .band {
   padding: 0 24px;

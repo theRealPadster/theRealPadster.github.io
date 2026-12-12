@@ -1,4 +1,11 @@
-<header class="band site-nav">
+---
+interface Props {
+  /** Match whatever sits under the nav: dark over the home hero, light on project pages. */
+  theme?: 'dark' | 'light';
+}
+const { theme = 'dark' } = Astro.props;
+---
+<header class:list={['band', 'site-nav', theme]}>
   <div class="inner">
     <nav aria-label="Main">
       <a class="logo" href="/" aria-label="Isaac Maier, home">
@@ -68,6 +75,20 @@
 
   .logo .k {
     background: currentColor;
+  }
+
+  /* Light version: dark text on the page colour, with terracotta hovers. */
+  .light {
+    background: var(--light);
+    color: var(--dark);
+  }
+
+  .light nav a:hover {
+    color: var(--contact);
+  }
+
+  .light .logo .y {
+    border-color: var(--dark);
   }
 
   /* As in H7, the links hide on small screens. A mobile menu is still to do. */
