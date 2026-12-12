@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import type { CollectionEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import ProjectHero from '@components/projects/ProjectHero.astro';
 import NextProject from '@components/projects/NextProject.astro';
 import { projectOgImage } from '@utils/projects';
@@ -24,6 +25,18 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
     <div class="inner">
       <article class="page">
         <ProjectHero project={project} />
+        {project.data.cover && (
+          <Picture
+            class="cover"
+            formats={['avif', 'webp']}
+            fallbackFormat='jpg'
+            src={project.data.cover.src}
+            alt={project.data.cover.alt}
+            widths={[640, 960, 1200, 1600, 2400]}
+            sizes="(max-width: 1248px) calc(100vw - 48px), 1200px"
+            loading="eager"
+          />
+        )}
         <slot />
         <NextProject project={project} />
       </article>
@@ -33,4 +46,14 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
 
 <style>
   .page { grid-column: 1 / -1 }
+
+  /* The project's cover screenshot, full width under the header. The faint border shows
+     where the image ends when a screenshot is as light as the page. */
+  .cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 56px;
+    border: 1px solid color-mix(in srgb, var(--dark) 15%, transparent);
+  }
 </style>

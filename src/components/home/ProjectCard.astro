@@ -1,5 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
+import { Picture } from 'astro:assets';
 import { projectUrl, projectTags, projectYears, projectTitleTransition } from '@utils/projects';
 
 interface Props {
@@ -26,10 +27,22 @@ const tags = projectTags(project)?.join(' · ');
     <a class="link-cta" href={projectUrl(project)}>View project</a>
   </div>
   <div class="gallery">
-    <div class="shot" aria-hidden="true">
-      <span class="lbl">Home page</span>
-      <span class="count">1 / 5</span>
-    </div>
+    {project.data.cover ? (
+      <Picture
+        class="shot"
+        formats={['avif', 'webp']}
+        fallbackFormat='jpg'
+        src={project.data.cover.src}
+        alt={project.data.cover.alt}
+        widths={[480, 720, 960, 1200]}
+        sizes="(max-width: 820px) 100vw, 580px"
+      />
+    ) : (
+      <div class="shot" aria-hidden="true">
+        <span class="lbl">Home page</span>
+        <span class="count">1 / 5</span>
+      </div>
+    )}
   </div>
 </article>
 
@@ -84,6 +97,17 @@ const tags = projectTags(project)?.join(' · ');
     color: var(--light);
     display: grid;
     place-items: center;
+  }
+
+  /* A real cover fills the same 16:10 box, cropped from the top so tall screenshots show the top of the page.
+     The faint border shows where the image ends when a screenshot is as light as the band behind it. */
+  img.shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid color-mix(in srgb, var(--dark) 15%, transparent);
   }
 
   /* The count badge in the screenshot's corner. */
