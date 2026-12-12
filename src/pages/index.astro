@@ -4,6 +4,10 @@ import Hero from '@components/home/Hero.astro';
 import HomeSection from '@components/home/HomeSection.astro';
 import ProjectCard from '@components/home/ProjectCard.astro';
 import OffTheClock from '@components/home/OffTheClock.astro';
+import { homeProjects } from '@utils/projects';
+
+// The order and card sizes live in src/utils/projects.ts, which "Next project" also follows.
+const clientCards = homeProjects('clientWork', 'card');
 ---
 
 <BaseLayout>
@@ -19,13 +23,17 @@ import OffTheClock from '@components/home/OffTheClock.astro';
 		title="Client work"
 		subtitle="at Him & Her"
 	>
-		<ProjectCard id="millbank-hardware" collection="clientWork" />
-		<ProjectCard id="rotorcrew" collection="clientWork" />
-		<ProjectCard id="crown-verity" collection="clientWork" />
+		{homeProjects('clientWork', 'featured').map(({ id }) => (
+			<ProjectCard collection="clientWork" id={id} />
+		))}
 
-		<div class="pair">
-			<ProjectCard id="raffi-jewellers" collection="clientWork" size="card" />
-		</div>
+		{clientCards.length > 0 && (
+			<div class="pair">
+				{clientCards.map(({ id }) => (
+					<ProjectCard collection="clientWork" id={id} size="card" />
+				))}
+			</div>
+		)}
 	</HomeSection>
 	<HomeSection
 		id="side-projects"
@@ -33,9 +41,9 @@ import OffTheClock from '@components/home/OffTheClock.astro';
 		subtitle="Open source & tinkering"
 		theme="accent"
 	>
-		<ProjectCard id="spicetify-marketplace" collection="sideProjects" />
-		<ProjectCard id="gridsmith" collection="sideProjects" />
-		<ProjectCard id="diffbot-api-node" collection="sideProjects" />
+		{homeProjects('sideProjects').map(({ id, size }) => (
+			<ProjectCard collection="sideProjects" id={id} size={size} />
+		))}
 	</HomeSection>
 	<OffTheClock
 		id="off-the-clock"
