@@ -1,5 +1,7 @@
 import type { CollectionEntry } from 'astro:content';
 
+type Project = CollectionEntry<'clientWork' | 'sideProjects'>;
+
 const collections = {
   clientWork: {
     // base must match the collection's folder in src/pages/,
@@ -15,15 +17,20 @@ const collections = {
   },
 };
 
-export function projectUrl(project: CollectionEntry<'clientWork' | 'sideProjects'>) {
+export function projectUrl(project: Project) {
   return `${collections[project.collection].base}/${project.id}`;
 }
 
-export function projectSection(project: CollectionEntry<'clientWork' | 'sideProjects'>) {
+export function projectSection(project: Project) {
   return collections[project.collection].label;
 }
 
 /** The project's section on the home page, such as /#side-projects. */
-export function projectSectionUrl(project: CollectionEntry<'clientWork' | 'sideProjects'>) {
+export function projectSectionUrl(project: Project) {
   return collections[project.collection].url;
+}
+
+/** The short line above the title: a client project's role, or a side project's highlights. */
+export function projectTags(project: Project) {
+  return project.collection === 'clientWork' ? project.data.role : project.data.highlights;
 }

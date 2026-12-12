@@ -1,7 +1,7 @@
 ---
 title: Millbank Hardware
 description: "A hardware retailer's headless online store: sign-in, cart, search, and the customer side of promotions and shipping estimates."
-tags: ['storefront', 'front end + server side']
+role: ['storefront', 'front end + server side']
 stack: ['AdonisJS', 'TypeScript', 'Algolia', 'Auth0']
 startYear: 2024
 endYear: 2026

@@ -11,7 +11,7 @@ import { z } from 'astro/zod';
 const projectSchema = z.object({
   title: z.string(),
   description: z.string(),
-  tags: z.array(z.string()).optional(),
+  // tags: z.array(z.string()).optional(),
   stack: z.array(z.string()).optional(),
   startYear: z.coerce.string().regex(/^\d{4}(-\d{2})?$/),
   endYear: z.coerce.string().regex(/^\d{4}(-\d{2})?$/).optional(),
@@ -21,12 +21,16 @@ const projectSchema = z.object({
 
 const clientWork = defineCollection({
   loader: glob({ base: './src/content/client-work', pattern: '**/*.{md,mdx}' }),
-  schema: projectSchema,
+  schema: projectSchema.extend({
+    role: z.array(z.string()),
+  }),
 });
 
 const sideProjects = defineCollection({
   loader: glob({ base: './src/content/side-projects', pattern: '**/*.{md,mdx}' }),
-  schema: projectSchema,
+  schema: projectSchema.extend({
+    highlights: z.array(z.string()),
+  }),
 });
 
 // 5. Export a single `collections` object to register your collection(s)

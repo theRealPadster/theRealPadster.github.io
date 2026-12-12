@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { projectUrl } from '@utils/urls';
+import { projectUrl, projectTags } from '@utils/projects';
 
 interface Props {
   id: string;
@@ -12,7 +12,8 @@ const { id, size = 'featured', collection } = Astro.props;
 const project = await getEntry(collection, id);
 if (!project) throw new Error(`No ${collection} entry with id "${id}"`);
 
-const tags = project.data.tags?.join(' · ');
+const tagList = projectTags(project);
+const tags = tagList?.join(' · ');
 const tagsText = tags && tags[0].toUpperCase() + tags.slice(1);
 ---
 <article class:list={['proj', 'haspage', size]}>
