@@ -1,30 +1,144 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import { projectSection, projectSectionUrl } from '@utils/projects';
+import {
+  projectSection,
+  projectSectionUrl,
+  projectTags,
+  projectTagsLabel,
+  projectYears,
+  liveUrlLabel,
+} from '@utils/projects';
 
 interface Props {
   project: CollectionEntry<'clientWork' | 'sideProjects'>;
 }
 const { project } = Astro.props;
+const { title, description, stack, liveUrl } = project.data;
+const tags = projectTags(project);
 ---
-<section>
-  <a class="lbl" href={projectSectionUrl(project)}>{projectSection(project)}</a>
-  <h1>{project.data.title}</h1>
-  <p>{project.data.description}</p>
+<section class="hero">
+  <div class="intro">
+    <a class="lbl back" href={projectSectionUrl(project)}>{projectSection(project)}</a>
+    <h1>{title}</h1>
+    <p class="lede">{description}</p>
+  </div>
+
+  <div class="specs">
+    <dl>
+      <div>
+        <dt class="lbl">Years</dt>
+        <dd>{projectYears(project)}</dd>
+      </div>
+      {tags && tags.length > 0 && (
+        <div>
+          <dt class="lbl">{projectTagsLabel(project)}</dt>
+          <dd>{tags.join(' · ')}</dd>
+        </div>
+      )}
+      {stack && (
+        <div>
+          <dt class="lbl">Stack</dt>
+          <dd class="code">{stack.join(' · ')}</dd>
+        </div>
+      )}
+    </dl>
+    {liveUrl && (
+      <a class="visit" href={liveUrl} target="_blank" rel="noopener">
+        {liveUrlLabel(liveUrl)} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+      </a>
+    )}
+  </div>
 </section>
 
 <style>
-  /* Space below the nav, matching the home page sections' 64px. */
-  section {
-    padding-top: 64px;
+  /* Spec sheet layout: title and lede in the left eight columns, details in the right four. */
+  .hero {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    column-gap: 20px;
+    padding: 64px 0 56px;
+  }
+
+  .intro {
+    grid-column: 1 / span 8;
   }
 
   /* The section label links back to that section on the home page. */
-  .lbl {
+  .back {
     text-decoration: none;
   }
 
-  .lbl:hover {
+  .back:hover {
     text-decoration: underline;
+  }
+
+  /* Big title with a hard ochre shadow, a lighter take on the home hero. */
+  h1 {
+    font-weight: 900;
+    font-size: clamp(52px, 8vw, 112px);
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    margin: 14px 0 22px;
+    text-shadow: 0.035em 0.035em 0 var(--accent);
+  }
+
+  .lede {
+    font-size: clamp(19px, 1.8vw, 23px);
+    font-weight: 500;
+    line-height: 1.35;
+    margin: 0;
+    max-width: 56ch;
+  }
+
+  /* Details stacked on the right, marked by an ochre rule instead of lines between rows. */
+  .specs {
+    grid-column: 9 / -1;
+    align-self: start;
+    border-left: 3px solid var(--accent);
+    padding-left: 20px;
+  }
+
+  dl {
+    margin: 0;
+  }
+
+  dl > div + div {
+    margin-top: 16px;
+  }
+
+  dt {
+    margin-bottom: 4px;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .visit {
+    display: inline-block;
+    margin-top: 20px;
+    background: var(--accent);
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 900;
+    padding: 12px 18px;
+    white-space: nowrap;
+  }
+
+  .visit:hover {
+    background: var(--dark);
+    color: var(--light);
+  }
+
+  /* On small screens the details go under the lede. */
+  @media (max-width: 820px) {
+    .intro,
+    .specs {
+      grid-column: 1 / -1;
+    }
+
+    .specs {
+      margin-top: 32px;
+    }
   }
 </style>

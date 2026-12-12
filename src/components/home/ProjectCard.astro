@@ -1,6 +1,6 @@
 ---
 import { getEntry } from 'astro:content';
-import { projectUrl, projectTags } from '@utils/projects';
+import { projectUrl, projectTags, projectYears } from '@utils/projects';
 
 interface Props {
   id: string;
@@ -17,7 +17,7 @@ const tags = projectTags(project)?.join(' · ');
 <article class:list={['proj', 'haspage', size]}>
   <div>
     <div class="lbl">
-      <span>{project.data.startYear}–{project.data.endYear ?? 'Present'}</span>
+      <span>{projectYears(project)}</span>
       {tags && <span> · {tags}</span>}
     </div>
     <h3><a href={projectUrl(project)}>{project.data.title}</a></h3>
