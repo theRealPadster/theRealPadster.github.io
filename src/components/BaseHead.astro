@@ -10,6 +10,11 @@ const {
   title,
   description = 'Senior full-stack developer and dev team lead. I build online stores, portals, and websites end to end, from the CMS and server to the front end.',
 } = Astro.props;
+
+const fullTitle = title ? `${title} | Isaac Maier` : 'Isaac Maier | Full-stack developer';
+// The page's full address on the live site, for link previews and search engines.
+// Pages are built as .html files, so drop that (and "index") to match the sitemap's clean URLs.
+const pageUrl = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
 ---
 <meta charset="utf-8" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -21,5 +26,15 @@ const {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;900&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<title>{title ? `${title} | Isaac Maier` : 'Isaac Maier'}</title>
+<title>{fullTitle}</title>
 <meta name="description" content={description} />
+<link rel="canonical" href={pageUrl} />
+
+<!-- Link previews for social sharing -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Isaac Maier" />
+<meta property="og:locale" content="en_CA" />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={pageUrl} />
+<meta name="twitter:card" content="summary" />
