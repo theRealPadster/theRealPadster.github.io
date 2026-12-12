@@ -1,43 +1,43 @@
-# Astro Starter Kit: Minimal
+# theRealPadster.github.io
 
-```sh
-pnpm create astro@latest -- --template minimal
-```
+My personal site and portfolio. Built with Astro, hosted on GitHub Pages.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Uses Node 26 (see `.nvmrc`) and pnpm.
 
-## 🚀 Project Structure
+## Commands
 
-Inside of your Astro project, you'll see the following folders and files:
+Run from the root of the project:
+
+| Command            | Action                                           |
+| :----------------- | :----------------------------------------------- |
+| `pnpm install`     | Install dependencies                             |
+| `pnpm dev`         | Start the dev server at `localhost:4321`         |
+| `pnpm build`       | Build the site to `./dist/`                      |
+| `pnpm preview`     | Serve the build locally, before deploying        |
+| `pnpm astro ...`   | Run CLI commands like `astro add`, `astro check` |
+
+## Structure
 
 ```text
 /
-├── public/
+├── public/                     favicons, robots.txt
 ├── src/
-│   └── pages/
-│       └── index.astro
+│   ├── components/
+│   │   ├── home/               home page sections and project cards
+│   │   └── projects/           project page header and next project link
+│   ├── content/
+│   │   ├── client-work/        one Markdown file per project
+│   │   └── side-projects/
+│   ├── layouts/
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── client-work/[slug].astro
+│   │   └── side-projects/[slug].astro
+│   ├── styles/global.css
+│   ├── utils/projects.ts
+│   └── content.config.ts       fields for each collection
+├── astro.config.mjs
 └── package.json
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
-| `pnpm dev`             | Starts local dev server at `localhost:4321`      |
-| `pnpm build`           | Build your production site to `./dist/`          |
-| `pnpm preview`         | Preview your build locally, before deploying     |
-| `pnpm astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `pnpm astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Each Markdown file in `src/content/` gets its own page. Which projects show on the home page, and in what order, is set in `src/utils/projects.ts`. The "Next project" links follow the same order.
