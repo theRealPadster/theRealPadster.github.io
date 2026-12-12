@@ -1,9 +1,9 @@
 name: Deploy to GitHub Pages
 
 on:
-  # Deploy whenever master changes, or manually from the Actions tab.
+  # Deploy whenever main changes, or manually from the Actions tab.
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 # Lets the job read the repo and publish to GitHub Pages.
