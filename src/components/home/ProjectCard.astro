@@ -12,15 +12,13 @@ const { id, size = 'featured', collection } = Astro.props;
 const project = await getEntry(collection, id);
 if (!project) throw new Error(`No ${collection} entry with id "${id}"`);
 
-const tagList = projectTags(project);
-const tags = tagList?.join(' · ');
-const tagsText = tags && tags[0].toUpperCase() + tags.slice(1);
+const tags = projectTags(project)?.join(' · ');
 ---
 <article class:list={['proj', 'haspage', size]}>
   <div>
     <div class="lbl">
       <span>{project.data.startYear}–{project.data.endYear ?? 'Present'}</span>
-      {tagsText && <span> · {tagsText}</span>}
+      {tags && <span> · {tags}</span>}
     </div>
     <h3><a href={projectUrl(project)}>{project.data.title}</a></h3>
     <p>{project.data.description}</p>
