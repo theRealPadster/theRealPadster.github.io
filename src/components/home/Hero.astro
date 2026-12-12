@@ -67,19 +67,16 @@ const lastName = rest.join(' ');
     white-space: nowrap;
   }
 
+  /* The shared .btn style is in global.css. Here it sits in a grid, so keep it to its own width. */
   .btn {
-    display: inline-block;
     margin-top: 10px;
-    background: var(--accent);
-    color: var(--dark);
-    text-decoration: none;
-    font-weight: 900;
-    padding: 12px 18px;
     width: max-content;
   }
 
+  /* On the dark band, a dark hover would barely show, so go light instead. */
   .btn:hover {
     background: var(--light);
+    color: var(--dark);
   }
 
   /* Stack the lede and details on small screens. */

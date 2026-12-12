@@ -43,7 +43,7 @@ const tags = projectTags(project);
       )}
     </dl>
     {liveUrl && (
-      <a class="visit" href={liveUrl} target="_blank" rel="noopener">
+      <a class="btn" href={liveUrl} target="_blank" rel="noopener">
         {liveUrlLabel(liveUrl)} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
       </a>
     )}
@@ -114,20 +114,9 @@ const tags = projectTags(project);
     margin: 0;
   }
 
-  .visit {
-    display: inline-block;
+  /* The shared .btn style is in global.css. */
+  .btn {
     margin-top: 20px;
-    background: var(--accent);
-    color: var(--dark);
-    text-decoration: none;
-    font-weight: 900;
-    padding: 12px 18px;
-    white-space: nowrap;
-  }
-
-  .visit:hover {
-    background: var(--dark);
-    color: var(--light);
   }
 
   /* On small screens the details go under the lede. */

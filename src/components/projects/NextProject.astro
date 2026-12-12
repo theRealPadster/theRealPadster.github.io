@@ -9,7 +9,7 @@ const { project } = Astro.props;
 const next = await nextProject(project);
 ---
 <nav class="next" aria-label="More projects">
-  <a class="all" href={projectSectionUrl(project)}>All {projectSection(project).toLowerCase()}</a>
+  <a class="link-cta" href={projectSectionUrl(project)}>All {projectSection(project).toLowerCase()}</a>
   {next.id !== project.id && (
     <a class="np" href={projectUrl(next)}>
       <span class="lbl">Next project</span>
@@ -51,16 +51,6 @@ const next = await nextProject(project);
     text-decoration: underline;
     text-decoration-thickness: 3px;
     text-underline-offset: 4px;
-  }
-
-  /* Same style as "View project" on the home page. */
-  .all {
-    font-weight: 900;
-    border-bottom: 3px solid var(--accent);
-  }
-
-  .all:hover {
-    border-color: currentColor;
   }
 
   /* Stacked on small screens: back link first, then the next project, both left-aligned. */

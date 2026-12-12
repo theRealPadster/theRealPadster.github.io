@@ -23,7 +23,7 @@ const tags = projectTags(project)?.join(' · ');
     <h3><a href={projectUrl(project)}>{project.data.title}</a></h3>
     <p>{project.data.description}</p>
     {project.data.stack && <div class="code">{project.data.stack.join(' · ')}</div>}
-    <a class="cs" href={projectUrl(project)}>View project</a>
+    <a class="link-cta" href={projectUrl(project)}>View project</a>
   </div>
   <div class="gallery" data-gallery>
     <button class="shot main" type="button" data-i="0" aria-label="Open Millbank screens, 1 of 6: Home page"><span class="lbl">Home page</span><span class="count">1 / 6</span></button>
@@ -75,17 +75,9 @@ const tags = projectTags(project)?.join(' · ');
     margin: 0 0 12px;
   }
 
-  /* "View project": bold, with an ochre underline that darkens on hover. */
-  .cs {
-    display: inline-block;
+  /* "View project" uses the shared .link-cta style in global.css. */
+  .link-cta {
     margin-top: 4px;
-    font-weight: 900;
-    text-decoration: none;
-    border-bottom: 3px solid var(--accent);
-  }
-
-  .cs:hover {
-    border-color: currentColor;
   }
 
   /* Screenshot placeholder, until real images are in. */

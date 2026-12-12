@@ -62,6 +62,35 @@ a {
   white-space: nowrap;
 }
 
+/* Ochre button, such as "Résumé" and "Visit site". Components set their own margins,
+   and the hero overrides the hover because it sits on the dark band. */
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: var(--dark);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 12px 18px;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  background: var(--dark);
+  color: var(--light);
+}
+
+/* Bold link with an ochre underline that darkens on hover, such as "View project". */
+.link-cta {
+  display: inline-block;
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 3px solid var(--accent);
+}
+
+.link-cta:hover {
+  border-color: currentColor;
+}
+
 /* A full-width coloured strip, with its content in .inner. */
 .band {
   padding: 0 24px;
