@@ -1,5 +1,14 @@
 /* Shared by every page. Imported once, in BaseHead.astro. */
 
+/* Animate between pages in browsers that support cross-document view transitions.
+   Elements with the same view-transition-name on both pages morph into each other,
+   such as a project's card title into its page title. Skipped for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* Colours: H7's default palette (ink and ochre). */
 :root {
   --hero: #1d2b4f;

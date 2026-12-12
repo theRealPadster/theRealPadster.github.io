@@ -94,6 +94,15 @@ export function projectYears(project: Project) {
   return `${project.data.startYear}–${project.data.endYear ?? 'Present'}`;
 }
 
+/**
+ * The view-transition-name shared by a project's card title and its page title,
+ * so the browser morphs one into the other. Includes the collection, since two
+ * collections could in theory reuse an id.
+ */
+export function projectTitleTransition(project: Project) {
+  return `view-transition-name: title-${project.collection}-${project.id}`;
+}
+
 /** Link text that names where liveUrl goes: GitHub, npm, or a regular site. */
 export function liveUrlLabel(url: string) {
   const host = new URL(url).hostname.replace(/^www\./, '');

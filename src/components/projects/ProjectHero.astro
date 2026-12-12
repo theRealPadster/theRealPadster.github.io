@@ -6,6 +6,7 @@ import {
   projectTags,
   projectTagsLabel,
   projectYears,
+  projectTitleTransition,
   liveUrlLabel,
 } from '@utils/projects';
 
@@ -19,7 +20,7 @@ const tags = projectTags(project);
 <section class="hero">
   <div class="intro">
     <a class="lbl back" href={projectSectionUrl(project)}>{projectSection(project)}</a>
-    <h1>{title}</h1>
+    <h1 style={projectTitleTransition(project)}>{title}</h1>
     <p class="lede">{description}</p>
   </div>
 
