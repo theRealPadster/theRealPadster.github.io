@@ -1,0 +1,74 @@
+---
+title: Millbank Hardware
+description: "A hardware retailer's headless online store: sign-in, cart, search, and the customer side of promotions and shipping estimates."
+role: ['Storefront', 'Front end + server side']
+stack: ['AdonisJS', 'TypeScript', 'Statamic', 'Algolia', 'Auth0']
+startYear: 2024
+endYear: 2026
+liveUrl: https://millbankhardware.com
+cover:
+  src: ./millbank-hardware/cover.png
+  alt: Millbank Hardware's home page, with the store's address and hours, the logo, search, account and cart links, the main departments, and a Christmas sale hero with the holiday flyer
+---
+import autocomplete from './millbank-hardware/02-search-autocomplete.png';
+import departmentFilters from './millbank-hardware/03-department-filters.png';
+import product from './millbank-hardware/04-product-sale-stock.png';
+import promoDetails from './millbank-hardware/05-product-promo-details.png';
+import priceFilter from './millbank-hardware/07-search-price-filter.png';
+import cartGift from './millbank-hardware/08-cart-free-gift.png';
+import chooseGift from './millbank-hardware/09-choose-free-gift.png';
+import signIn from './millbank-hardware/11-sign-in.png';
+import account from './millbank-hardware/12-account.png';
+import list from './millbank-hardware/13-list.png';
+import addresses from './millbank-hardware/14-addresses.png';
+import licence from './millbank-hardware/15-restricted-licence.png';
+
+Millbank Hardware is a hardware and building supply store in Millbank, Ontario, and this is its first foray into e-commerce. The site has two layers. Our partner agency built the integration layer: an API in front of the store's ERP, with the ERP sync, the search indexing, and the promo engine. I built everything above it: a server-rendered AdonisJS app with Statamic for content, including the controllers and API endpoints the site runs on, the calls through to our partner's API, caching, sign-in and accounts, the cart, search, and the customer side of promotions. I also built much of the front end, sharing the styling with another Him & Her developer. The visual design is by Him & Her's designers.
+
+## Search
+
+Search runs on Algolia. The header search shows matching departments and products as you type, with the matches highlighted. Department and search pages have a department tree, filters you can search within, and a live price slider. Product cards carry badges for the product's offer (Sale, Hot Buy, Clearance), its top promotion, and whether it needs a licence to buy, like pesticides. Signed-in customers see their own pricing, and some promos show prices only to signed-in customers. Every promo also gets its own page, listing the products it covers. Searches and clicks go to Algolia Insights, to improve results over time.
+
+<Figure src={autocomplete} alt="Millbank Hardware's header search with “impact driver” typed, showing the Impact Drivers department on the left and two rows of matching products, with the matched words in bold" caption="Search as you type: departments on the left, products on the right." />
+
+<FigureRow>
+  <Figure columns={2} src={departmentFilters} alt="Millbank Hardware's Impact Drivers department: a filter sidebar for battery voltage and kit or bare tool, beside product cards with Sale and Hot Buy badges, sale prices, and in-stock aisle numbers" caption="A department page, with filters, sale badges, and stock by aisle." />
+  <Figure columns={2} src={priceFilter} alt="Search results for “impact driver” with the price slider set to $2 to $713, Special Offers filter counts, and product cards with Hot Buy and Clearance badges" caption="The live price slider. The filter counts update as it moves." />
+</FigureRow>
+
+## Promotions
+
+Promotions were the hardest part to build, because there are so many kinds: discounts, spend thresholds, tiered deals, rebates, a free item or a choice of several, a dollar budget to spend on rewards, and combos like "buy X and Y, get Z". Our partner's promo engine works out what applies, and I built everything the customer touches around it: checking every cart change against the engine, keeping a chosen reward assigned as the cart changes, keeping promo prices separate from regular ones, and showing each promo on product pages in the way that suits its type, with the sale price and in-store stock down to the aisle.
+
+<FigureRow>
+  <Figure columns={2} src={product} alt="A DeWalt impact driver kit's product page: sale price of $198, was $379, a Christmas Sale tag, 10+ in stock in aisle 9, a Christmas Sale promo bar, and Bare Tool and Kit options" caption="A product page, with its sale price, promo, and in-store stock." />
+  <Figure columns={2} src={promoDetails} alt="A Christmas Sale promo dialog over the product page, saying the promotion is valid until December 31, 2026, with a Shop Eligible Products button" caption="A promo's details and end date." />
+</FigureRow>
+
+<FigureRow>
+  <Figure columns={2} src={cartGift} alt="The cart drawer after adding a 60V starter kit: a promotion panel saying “You've earned a free gift!”, with step 1, the kit, and step 2, choose your free gift" caption="Adding a promo's starter kit unlocks a free tool." />
+  <Figure columns={2} src={chooseGift} alt="The free gift chooser: eligible bare tools, each with a quantity stepper and marked free, with its regular price struck through" caption="Choosing the free tool." />
+</FigureRow>
+
+## Sign-in and accounts
+
+Sign-in uses Auth0, with email verification and social login. Existing in-store customers can ask for an invite to connect their store account, and registration checks the invite against the ERP before letting them in. Signed-in customers get an account portal with their orders, credit notes, lists, and saved addresses, plus licences for restricted products like pesticides.
+
+<FigureRow>
+  <Figure columns={2} src={signIn} alt="The sign-in drawer: Sign in or create an account with a Log In button, and below it, a form for existing in-store customers to connect their account" caption="Sign-in, and connecting an existing in-store account." />
+  <Figure columns={2} src={account} alt="The My Account page: a sidebar of account sections, and the customer's name, email, phone, primary address, company, password, customer code, and pesticide licence" caption="The account portal. The customer details are placeholders." />
+</FigureRow>
+
+<FigureRow>
+  <Figure columns={3} src={list} alt="A saved list called Deck project, with Select all and Add items to cart, and items with Backorder and Restricted Product badges" caption="A saved list." />
+  <Figure columns={3} src={addresses} alt="Saved addresses: a primary address and others, each with custom delivery instructions, Edit, and Delete" caption="Saved addresses." />
+  <Figure columns={3} src={licence} alt="The restricted items licence page: a pesticide licence with its holder, number, and an Expired status, with an Apply Again button" caption="A restricted-product licence." />
+</FigureRow>
+
+## Speed and reliability
+
+To keep pages fast, data from our partner's API is cached in Redis, and webhooks from Statamic clear the cache when content changes. API calls have timeouts, so a slow response can't hang a page. Before launch, a teammate load-tested the site with k6.
+
+## How it's built
+
+AdonisJS and TypeScript, rendered on the server, on top of our partner's API, with Statamic for content, Algolia for search, and Auth0 for accounts. Pages include schema.org product data and a sitemap, and there's an `llms.txt` for AI search tools.

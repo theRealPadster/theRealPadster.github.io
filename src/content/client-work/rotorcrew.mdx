@@ -7,10 +7,11 @@ startYear: 2023
 liveUrl: https://rotorcrew.com
 cover:
   src: ./rotorcrew/cover.png
-  alt: A Rotorcrew helicopter ad for a 2007 Eurocopter EC130-B4, with a photo gallery, the price in Canadian dollars, and contact details hidden until you sign up
+  alt: Rotorcrew's home page, with a launch promotion bar, the header, and a “Your helicopter marketplace” hero with a search bar, over a photo of a mechanic working on a helicopter
 ---
 import search from './rotorcrew/02-search-autocomplete.png';
 import browse from './rotorcrew/03-helicopters-browse.png';
+import gallery from './rotorcrew/04-helicopter-ad-gallery.png';
 import specs from './rotorcrew/05-helicopter-ad-specs.png';
 import plans from './rotorcrew/06-pricing-plans.png';
 import savedSearches from './rotorcrew/07-saved-searches.png';
@@ -26,8 +27,10 @@ Part and helicopter ads are organized by category, manufacturer, and model. Sell
 
 <Figure src={postAd} alt="Step 1 of Rotorcrew's five-step ad form, with Offering selected and Eurocopter, EC130-B4, 2007, Turbine, and Sale filled in" caption="Posting a helicopter ad. Offering ads get their title from the make, model, and year." />
 
+<Figure src={browse} alt="Rotorcrew's helicopter listings: a filter sidebar with counts by ad type, aircraft type, and manufacturer, beside ad cards with photos, locations, and prices" caption="Browsing helicopters, coming soon. The filters and their counts come from Algolia." />
+
 <FigureRow>
-  <Figure columns={2} src={browse} alt="Rotorcrew's helicopter listings: a filter sidebar with counts by ad type, aircraft type, and manufacturer, beside ad cards with photos, locations, and prices" caption="Browsing helicopters, coming soon. The filters and their counts come from Algolia." />
+  <Figure columns={2} src={gallery} alt="A Rotorcrew helicopter ad for a 2007 Eurocopter EC130-B4, with a photo gallery, the price in Canadian dollars, and contact details hidden until you sign up" caption="A helicopter ad. Contact details unlock once you sign up." />
   <Figure columns={2} src={specs} alt="A helicopter ad's specs: location, year, manufacturer, model, condition, transaction type, seats, flight rules, registration, and serial number, then airframe hours and maintenance notes" caption="A helicopter ad's specs, with the seller's maintenance notes." />
 </FigureRow>
 
