@@ -28,16 +28,16 @@ const sizes = columns === 1
 </figure>
 
 <style>
-  /* 40px from the text above, 56px before what follows. Vertical margins collapse, so two
-     figures in a row get 56px between them, not 96px. */
-  figure { margin: 40px 0 56px }
+  /* 56px from the text above, 72px before what follows. Vertical margins collapse, so two
+     figures in a row get 72px between them, not 128px. */
+  figure { margin: 56px 0 72px }
 
-  /* Same faint border as the cover, so light screenshots don't blend into the page. */
+  /* Slightly rounded corners, the same as the cover in ProjectLayout. */
   .shot {
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid color-mix(in srgb, var(--dark) 15%, transparent);
+    border-radius: 6px;
   }
 
   figcaption {

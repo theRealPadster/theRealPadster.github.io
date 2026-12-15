@@ -1,8 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import {
-  projectSection,
-  projectSectionUrl,
   projectTags,
   projectTagsLabel,
   projectYears,
@@ -19,9 +17,9 @@ const tags = projectTags(project);
 ---
 <section class="hero">
   <div class="intro">
-    <a class="lbl back" href={projectSectionUrl(project)}>{projectSection(project)}</a>
     <h1 style={projectTitleTransition(project)}>{title}</h1>
     <p class="lede">{description}</p>
+    {project.collection === 'clientWork' && <p class="credit">Developed while working at Him & Her</p>}
   </div>
 
   <div class="specs">
@@ -64,22 +62,13 @@ const tags = projectTags(project);
     grid-column: 1 / span 8;
   }
 
-  /* The section label links back to that section on the home page. */
-  .back {
-    text-decoration: none;
-  }
-
-  .back:hover {
-    text-decoration: underline;
-  }
-
   /* Big title with a hard ochre shadow, a lighter take on the home hero. */
   h1 {
     font-weight: 900;
     font-size: clamp(52px, 8vw, 112px);
     line-height: 0.9;
     letter-spacing: -0.05em;
-    margin: 14px 0 22px;
+    margin: 0 0 22px;
     text-shadow: 0.035em 0.035em 0 var(--accent);
   }
 
@@ -89,6 +78,13 @@ const tags = projectTags(project);
     line-height: 1.35;
     margin: 0;
     max-width: 56ch;
+  }
+
+  /* Client work only: credit to the agency the work was done at. */
+  .credit {
+    font-size: 12px;
+    margin: 12px 0 0;
+    color: color-mix(in srgb, var(--dark) 70%, transparent);
   }
 
   /* Details stacked on the right, marked by an ochre rule instead of lines between rows. */

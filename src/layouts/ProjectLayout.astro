@@ -109,28 +109,28 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
 
   .page { grid-column: 1 / -1 }
 
-  /* The project's cover screenshot, full width under the header. The faint border shows
-     where the image ends when a screenshot is as light as the page. */
+  /* The project's cover screenshot, full width under the header, with the same rounded
+     corners as the screenshots in the body (Figure.astro). */
   .cover {
     display: block;
     width: 100%;
     height: auto;
-    margin-bottom: 56px;
-    border: 1px solid color-mix(in srgb, var(--dark) 15%, transparent);
+    margin-bottom: 72px;
+    border-radius: 6px;
   }
 
   /* The project's Markdown body. It's rendered outside this component, so the rules use
      :global() to reach it. Headings and text sit in a readable column through the middle,
      and screenshots (Figure.astro) run the full width. */
   .prose {
-    font-size: 18px;
-    line-height: 1.6;
+    font-size: 16px;
+    line-height: 1.65;
   }
 
   /* The cap is in px, not ch, so headings, the intro, and paragraphs share the same edges
      despite their different font sizes. */
   .prose :global(:where(p, ul, ol, h2, h3)) {
-    max-width: 680px;
+    max-width: 840px;
     margin-inline: auto;
   }
 
@@ -140,16 +140,16 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
 
   /* The intro, a little bigger. */
   .prose > :global(p:first-child) {
-    font-size: 20px;
-    line-height: 1.5;
+    font-size: 18px;
+    line-height: 1.55;
   }
 
   .prose :global(h2) {
-    font-size: clamp(28px, 3vw, 40px);
-    font-weight: 900;
-    letter-spacing: -0.035em;
-    line-height: 1.05;
-    margin-block: 72px 16px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-block: 72px 12px;
   }
 
   .prose :global(h3) {
