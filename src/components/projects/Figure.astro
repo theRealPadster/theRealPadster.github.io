@@ -1,0 +1,35 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+const { src, alt, caption } = Astro.props;
+---
+<figure>
+  <Picture class="shot" src={src} alt={alt} formats={['avif', 'webp']} fallbackFormat="jpg"
+    widths={[640, 960, 1200, 1600, 2400]} sizes="(max-width: 1248px) calc(100vw - 48px), 1200px" />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  /* Vertical margins collapse, so two figures in a row get 56px between them, not 96px. */
+  figure { margin: 40px 0 56px }
+
+  /* Same faint border as the cover, so light screenshots don't blend into the page. */
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid color-mix(in srgb, var(--dark) 15%, transparent);
+  }
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 15px;
+    color: color-mix(in srgb, var(--dark) 70%, transparent);
+  }
+</style>
