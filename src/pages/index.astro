@@ -21,7 +21,6 @@ const clientCards = homeProjects('clientWork', 'card');
 	<HomeSection
 		id="client-work"
 		title="Client work"
-		subtitle="at Him & Her"
 	>
 		{homeProjects('clientWork', 'featured').map(({ id }) => (
 			<ProjectCard collection="clientWork" id={id} />
@@ -38,7 +37,6 @@ const clientCards = homeProjects('clientWork', 'card');
 	<HomeSection
 		id="side-projects"
 		title="Side projects"
-		subtitle="Open source & tinkering"
 		theme="accent"
 	>
 		{homeProjects('sideProjects').map(({ id, size }) => (
