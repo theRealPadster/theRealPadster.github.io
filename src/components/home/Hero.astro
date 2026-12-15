@@ -32,7 +32,9 @@ const lastName = rest.join(' ');
   .hero {
     background: var(--hero);
     color: var(--light);
-    padding-bottom: 72px;
+    /* Matches the 96px at the top of the home page sections, so the space below the hero's
+       content and above the first card is about the same. */
+    padding-bottom: 96px;
   }
 
   /* Huge name with a hard offset shadow, scaling with the window. */

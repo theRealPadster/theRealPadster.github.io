@@ -52,7 +52,7 @@ const { id, title, subtitle, theme = 'light' } = Astro.props;
      heading's baseline (not its line box) lines up with the bottom of the last "View project" underline. */
   .label {
     grid-column: 1 / span 3;
-    padding: 64px 0 76px;
+    padding: 96px 0 76px;
     align-self: start;
     position: sticky;
     top: 24px;
@@ -68,7 +68,7 @@ const { id, title, subtitle, theme = 'light' } = Astro.props;
 
   .content {
     grid-column: 4 / -1;
-    padding: 64px 0;
+    padding: 96px 0 64px;
   }
 
   /* On small screens the heading goes above the content and stops sticking. */
@@ -80,6 +80,7 @@ const { id, title, subtitle, theme = 'light' } = Astro.props;
 
     .label {
       position: static;
+      padding-top: 64px;
       padding-bottom: 0;
     }
 
