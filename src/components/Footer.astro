@@ -1,15 +1,17 @@
 ---
+import { links } from '@utils/links';
+
 // Set when the site builds, so each deploy picks up the current year.
 const year = new Date().getFullYear();
 ---
 <footer class="band contact" id="contact">
   <div class="inner">
-    <h2><a href="https://www.linkedin.com/in/isaac-maier/">Get in<br>touch →</a></h2>
+    <h2><a href={links.linkedin.href} target="_blank" rel="noopener">Get in<br>touch →<span class="sr-only"> (opens {links.linkedin.name} in a new tab)</span></a></h2>
     <div class="bottom">
       <div class="links">
-        <a href="https://www.linkedin.com/in/isaac-maier/">LinkedIn</a>
-        <a href="https://github.com/theRealPadster">GitHub</a>
-        <a href="#">Résumé</a>
+        <a href={links.linkedin.href} target="_blank" rel="noopener">{links.linkedin.name}<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={links.github.href} target="_blank" rel="noopener">{links.github.name}<span class="sr-only"> (opens in a new tab)</span></a>
+        <a href={links.resume.href}>{links.resume.name}</a>
       </div>
       <small>© {year} Isaac Maier</small>
     </div>

@@ -4,6 +4,7 @@ import Hero from '@components/home/Hero.astro';
 import HomeSection from '@components/home/HomeSection.astro';
 import ProjectCard from '@components/home/ProjectCard.astro';
 import { homeProjects } from '@utils/projects';
+import { links } from '@utils/links';
 
 // The order and card sizes live in src/utils/projects.ts, which "Next project" also follows.
 const clientCards = homeProjects('clientWork', 'card');
@@ -15,7 +16,7 @@ const clientCards = homeProjects('clientWork', 'card');
 		lede="Senior full-stack developer and dev team lead. I build online stores, portals, and websites end to end, from the CMS and server to the front end."
 		location="Waterloo, ON"
 		stack={['TypeScript', 'Node', 'Statamic', 'Claude Code']}
-		resumeUrl="#"
+		resumeUrl={links.resume.href}
 	/>
 	<HomeSection
 		id="work"
