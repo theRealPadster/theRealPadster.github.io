@@ -5,5 +5,5 @@ role: ['Full stack']
 stack: ['AdonisJS', 'Shopify', 'Algolia']
 startYear: 2023
 endYear: 2025
-liveUrl: https://raffijewellers.com
+liveUrl: https://www.raffi-jewellers.ca
 ---
