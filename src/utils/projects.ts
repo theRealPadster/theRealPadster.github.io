@@ -23,9 +23,9 @@ interface CollectionConfig {
 
 const collections: Record<CollectionName, CollectionConfig> = {
   clientWork: {
-    base: '/client-work',
-    label: 'Client work',
-    url: '/#client-work',
+    base: '/work',
+    label: 'Work',
+    url: '/#work',
     tagsLabel: 'Role',
     projects: [
       { id: 'millbank-hardware', size: 'featured' },
@@ -35,9 +35,9 @@ const collections: Record<CollectionName, CollectionConfig> = {
     ],
   },
   sideProjects: {
-    base: '/side-projects',
-    label: 'Side projects',
-    url: '/#side-projects',
+    base: '/projects',
+    label: 'Projects',
+    url: '/#projects',
     tagsLabel: 'Highlights',
     projects: [
       { id: 'spicetify-marketplace', size: 'featured' },
@@ -79,7 +79,7 @@ export function projectSection(project: Project) {
   return collections[project.collection].label;
 }
 
-/** The project's section on the home page, such as /#side-projects. */
+/** The project's section on the home page, such as /#projects. */
 export function projectSectionUrl(project: Project) {
   return collections[project.collection].url;
 }

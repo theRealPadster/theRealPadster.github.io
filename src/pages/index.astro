@@ -3,7 +3,6 @@ import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/home/Hero.astro';
 import HomeSection from '@components/home/HomeSection.astro';
 import ProjectCard from '@components/home/ProjectCard.astro';
-import OffTheClock from '@components/home/OffTheClock.astro';
 import { homeProjects } from '@utils/projects';
 
 // The order and card sizes live in src/utils/projects.ts, which "Next project" also follows.
@@ -19,8 +18,8 @@ const clientCards = homeProjects('clientWork', 'card');
 		resumeUrl="#"
 	/>
 	<HomeSection
-		id="client-work"
-		title="Client work"
+		id="work"
+		title="Work"
 	>
 		{homeProjects('clientWork', 'featured').map(({ id }) => (
 			<ProjectCard collection="clientWork" id={id} />
@@ -35,22 +34,14 @@ const clientCards = homeProjects('clientWork', 'card');
 		)}
 	</HomeSection>
 	<HomeSection
-		id="side-projects"
-		title="Side projects"
+		id="projects"
+		title="Projects"
 		theme="accent"
 	>
 		{homeProjects('sideProjects').map(({ id, size }) => (
 			<ProjectCard collection="sideProjects" id={id} size={size} />
 		))}
 	</HomeSection>
-	<OffTheClock
-		id="off-the-clock"
-		items={[
-			{ title: 'Crosswords', description: 'Solving them, and now building them.' },
-			{ title: 'Tabletop games', description: 'I love hosting game nights, from quick party games like Codenames and Avalon to longer strategy ones like Everdell and Dune.' },
-			{ title: 'Electric guitar', description: 'Picked it up last year, and I\'m learning a mix of worship songs and singalongs like Closing Time, Fast Car, and I See Fire.' }
-		]}
-	/>
 </BaseLayout>
 
 <style>

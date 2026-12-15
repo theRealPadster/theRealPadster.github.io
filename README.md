@@ -31,8 +31,8 @@ Run from the root of the project:
 │   ├── layouts/
 │   ├── pages/
 │   │   ├── index.astro
-│   │   ├── client-work/[slug].astro
-│   │   └── side-projects/[slug].astro
+│   │   ├── work/[slug].astro       client work, from content/client-work
+│   │   └── projects/[slug].astro   side projects, from content/side-projects
 │   ├── styles/global.css
 │   ├── utils/projects.ts
 │   └── content.config.ts       fields for each collection
