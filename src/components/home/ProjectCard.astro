@@ -1,7 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
-import { projectUrl, projectTags, projectYears, projectTitleTransition } from '@utils/projects';
+import { projectUrl, projectTags, projectTitleTransition } from '@utils/projects';
 
 interface Props {
   id: string;
@@ -16,11 +16,8 @@ if (!project) throw new Error(`No ${collection} entry with id "${id}"`);
 const tags = projectTags(project)?.join(' · ');
 ---
 <article class:list={['proj', 'haspage', size]}>
-  <div>
-    <div class="lbl">
-      <span>{projectYears(project)}</span>
-      {tags && <span> · {tags}</span>}
-    </div>
+  <div class="text">
+    {tags && <div class="lbl">{tags}</div>}
     <h3 style={projectTitleTransition(project)}><a href={projectUrl(project)}>{project.data.title}</a></h3>
     <p>{project.data.description}</p>
     {project.data.stack && <div class="code">{project.data.stack.join(' · ')}</div>}
@@ -80,12 +77,27 @@ const tags = projectTags(project)?.join(' · ');
   }
 
   p {
+    font-size: 16px;
     margin: 0 0 12px;
   }
 
-  /* "View project" uses the shared .link-cta style in global.css. */
+  /* The stack line under the description. The margin keeps a gap above "View project"
+     when the text is as tall as the screenshot. */
+  .code {
+    font-size: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* The text column stretches to the screenshot's height, and "View project" sits at its
+     bottom, level with the bottom of the image. It uses the shared .link-cta style in global.css. */
+  .text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .link-cta {
-    margin-top: 4px;
+    margin-top: auto;
   }
 
   /* Screenshot placeholder until real images are in. The label and "1 / 5" badge are
@@ -99,15 +111,13 @@ const tags = projectTags(project)?.join(' · ');
     place-items: center;
   }
 
-  /* A real cover fills the same 16:10 box, cropped from the top so tall screenshots show the top of the page.
-     The faint border shows where the image ends when a screenshot is as light as the band behind it. */
+  /* A real cover fills the same 16:10 box, cropped from the top so tall screenshots show the top of the page. */
   img.shot {
     display: block;
     width: 100%;
     height: auto;
     object-fit: cover;
     object-position: top;
-    border: 1px solid color-mix(in srgb, var(--dark) 15%, transparent);
   }
 
   /* The count badge in the screenshot's corner. */
