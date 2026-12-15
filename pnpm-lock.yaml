@@ -200,6 +200,9 @@ importers:
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@26.6.12)(yaml@2.9.1)
+      photoswipe:
+        specifier: ^5.4.4
+        version: 5.4.4
       satori-astro:
         specifier: ^0.4.1
         version: 0.4.1(astro@7.4.14(@types/node@26.6.12)(yaml@2.9.1))(sharp@0.35.6(@types/node@26.6.12))
@@ -1337,6 +1340,10 @@ packages:
 
   parse-css-color@0.2.1:
     resolution: {integrity: sha512-bwS/GGIFV3b6KS4uwpzCFj4w297Yl3uqnSgIPsoQkx7GMLROXfMnWvxfNkL0oh8HVhZA4hvJoEoEIqonfJ3BWg==}
+
+  photoswipe@5.4.4:
+    resolution: {integrity: sha512-WNFHoKrkZNnvFFhbHL93WDkW3ifwVOXSW3w1UuZZelSmgXpIGiZSNlZJq37rR8YejqME2rHs9EhH9ZvlvFH2NA==}
+    engines: {node: '>= 0.12.0'}
 
   piccolore@0.1.3:
     resolution: {integrity: sha512-o8bTeDWjE086iwKrROaDf31K0qC/BENdm15/uH9usSC/uZjJOKb2YGiVHfLY4GhwsERiPI1jmwI2XrA7ACOxVw==}
@@ -2695,6 +2702,8 @@ snapshots:
     dependencies:
       color-name: 1.1.4
       hex-rgb: 4.3.0
+
+  photoswipe@5.4.4: {}
 
   piccolore@0.1.3: {}
 

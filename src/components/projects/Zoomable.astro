@@ -1,0 +1,28 @@
+---
+// Wraps a screenshot in a link to a large version of it, which ProjectLayout's lightbox
+// (PhotoSwipe) opens in place. Without JavaScript, the link just opens the image.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src: ImageMetadata;
+}
+const { src } = Astro.props;
+// Big enough for a large screen, but no bigger than the original.
+const large = await getImage({ src, width: Math.min(src.width, 2400), format: 'webp' });
+---
+<a
+  class="zoom"
+  href={large.src}
+  data-pswp-width={large.attributes.width}
+  data-pswp-height={large.attributes.height}
+>
+  <slot />
+</a>
+
+<style>
+  .zoom {
+    display: block;
+    cursor: zoom-in;
+  }
+</style>

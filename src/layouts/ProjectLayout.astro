@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
 import ProjectHero from '@components/projects/ProjectHero.astro';
 import NextProject from '@components/projects/NextProject.astro';
+import Zoomable from '@components/projects/Zoomable.astro';
 import { projectOgImage } from '@utils/projects';
 
 interface Props {
@@ -26,25 +27,86 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
       <article class="page">
         <ProjectHero project={project} />
         {project.data.cover && (
-          <Picture
-            class="cover"
-            formats={['avif', 'webp']}
-            fallbackFormat='jpg'
-            src={project.data.cover.src}
-            alt={project.data.cover.alt}
-            widths={[640, 960, 1200, 1600, 2400]}
-            sizes="(max-width: 1248px) calc(100vw - 48px), 1200px"
-            loading="eager"
-          />
+          <Zoomable src={project.data.cover.src}>
+            <Picture
+              class="cover"
+              formats={['avif', 'webp']}
+              fallbackFormat='jpg'
+              src={project.data.cover.src}
+              alt={project.data.cover.alt}
+              widths={[640, 960, 1200, 1600, 2400]}
+              sizes="(max-width: 1248px) calc(100vw - 48px), 1200px"
+              loading="eager"
+            />
+          </Zoomable>
         )}
-        <slot />
+        <div class="prose">
+          <slot />
+        </div>
         <NextProject project={project} />
       </article>
     </div>
   </div>
 </BaseLayout>
 
+<script>
+  // Lightbox for the page's screenshots: the cover and every Figure, in page order.
+  // Each is a link made by Zoomable.astro. PhotoSwipe's main code loads only on first open.
+  import PhotoSwipeLightbox from 'photoswipe/lightbox';
+  import 'photoswipe/style.css';
+
+  const lightbox = new PhotoSwipeLightbox({
+    gallery: '.page',
+    children: 'a.zoom',
+    pswpModule: () => import('photoswipe'),
+    bgOpacity: 0.97,
+    // Room for the top bar and the caption, and for the arrows on wider screens.
+    paddingFn: (viewport) => {
+      const side = viewport.x > 820 ? 64 : 0;
+      return { top: 56, bottom: 72, left: side, right: side };
+    },
+    // Open from the thumbnail with a zoom, unless the visitor prefers reduced motion.
+    showHideAnimationType: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'none' : 'zoom',
+  });
+
+  // Show each screenshot's caption under it. The cover has none, so it shows nothing.
+  lightbox.on('uiRegister', () => {
+    lightbox.pswp?.ui?.registerElement({
+      name: 'caption',
+      order: 9,
+      isButton: false,
+      appendTo: 'root',
+      onInit: (el, pswp) => {
+        pswp.on('change', () => {
+          const link = pswp.currSlide?.data.element;
+          el.textContent = link?.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+        });
+      },
+    });
+  });
+
+  lightbox.init();
+</script>
+
 <style>
+  /* The lightbox's caption. PhotoSwipe adds its elements to the end of the body, outside
+     this component, hence :global(). */
+  :global(.pswp__caption) {
+    position: absolute;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    max-width: min(680px, calc(100% - 48px));
+    text-align: center;
+    color: var(--light);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  :global(.pswp__caption:empty) {
+    display: none;
+  }
+
   .page { grid-column: 1 / -1 }
 
   /* The project's cover screenshot, full width under the header. The faint border shows
@@ -55,5 +117,48 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
     height: auto;
     margin-bottom: 56px;
     border: 1px solid color-mix(in srgb, var(--dark) 15%, transparent);
+  }
+
+  /* The project's Markdown body. It's rendered outside this component, so the rules use
+     :global() to reach it. Headings and text sit in a readable column through the middle,
+     and screenshots (Figure.astro) run the full width. */
+  .prose {
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  /* The cap is in px, not ch, so headings, the intro, and paragraphs share the same edges
+     despite their different font sizes. */
+  .prose :global(:where(p, ul, ol, h2, h3)) {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
+  .prose :global(:where(p, ul, ol)) {
+    margin-block: 0 1em;
+  }
+
+  /* The intro, a little bigger. */
+  .prose > :global(p:first-child) {
+    font-size: 20px;
+    line-height: 1.5;
+  }
+
+  .prose :global(h2) {
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 900;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin-block: 72px 16px;
+  }
+
+  .prose :global(h3) {
+    font-size: 22px;
+    font-weight: 700;
+    margin-block: 24px 8px;
+  }
+
+  .prose :global(:where(ul, ol)) {
+    padding-left: 1.25em;
   }
 </style>
