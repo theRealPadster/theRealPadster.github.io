@@ -19,15 +19,17 @@ const next = await nextProject(project);
 </nav>
 
 <style>
-  /* Back to the section on the left, next project on the right (forward goes right), under a heavy rule. */
+  /* Back to the section on the left, next project on the right (forward goes right), under a
+     heavy rule. 96px above it, the same as the space between sections elsewhere on the site. */
   .next {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
     gap: 24px;
     border-top: 3px solid currentColor;
-    padding-top: 22px;
-    margin: 24px 0 72px;
+    /* About the same visible gap above "Next project" as below the project name (the 72px margin). */
+    padding-top: 64px;
+    margin: 96px 0 72px;
   }
 
   a {
