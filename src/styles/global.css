@@ -71,7 +71,7 @@ a {
   white-space: nowrap;
 }
 
-/* Ochre button, such as "Résumé" and "Visit site". Components set their own margins,
+/* Ochre button, such as the hero's "LinkedIn" and "Visit site". Components set their own margins,
    and the hero overrides the hover because it sits on the dark band. */
 .btn {
   display: inline-block;

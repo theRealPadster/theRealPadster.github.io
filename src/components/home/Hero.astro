@@ -1,12 +1,13 @@
 ---
+import { links } from '@utils/links';
+
 interface Props {
   name: string;
   lede: string;
   location: string;
   stack: string[];
-  resumeUrl: string;
 }
-const { name, lede, location, stack, resumeUrl } = Astro.props;
+const { name, lede, location, stack } = Astro.props;
 
 // The first word goes on the first line, the rest on the second.
 const [firstName, ...rest] = name.split(' ');
@@ -23,7 +24,9 @@ const lastName = rest.join(' ');
           <>{i > 0 && ' · '}<span class="nowrap">{item}</span></>
         ))}
       </span>
-      <a class="btn" href={resumeUrl}>Résumé ↓</a>
+      <a class="btn" href={links.linkedin.href} target="_blank" rel="noopener">
+        {links.linkedin.name} <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span>
+      </a>
     </div>
   </div>
 </section>
