@@ -2,12 +2,14 @@
 import { links } from '@utils/links';
 
 interface Props {
+  /** A short line above the name, such as "Hey there, I’m". */
+  greeting: string;
   name: string;
   lede: string;
   location: string;
   stack: string[];
 }
-const { name, lede, location, stack } = Astro.props;
+const { greeting, name, lede, location, stack } = Astro.props;
 
 // The first word goes on the first line, the rest on the second.
 const [firstName, ...rest] = name.split(' ');
@@ -15,6 +17,7 @@ const lastName = rest.join(' ');
 ---
 <section class="band hero">
   <div class="inner">
+    <p class="greeting">{greeting}</p>
     <h1>{firstName}<br />{lastName}</h1>
     <p class="lede">{lede}</p>
     <div class="meta">
@@ -40,14 +43,23 @@ const lastName = rest.join(' ');
     padding-bottom: 96px;
   }
 
-  /* Huge name with a hard offset shadow, scaling with the window. */
+  /* A friendly line above the name, in ochre. */
+  .greeting {
+    grid-column: 1 / -1;
+    font-size: clamp(20px, 2vw, 26px);
+    font-weight: 500;
+    color: var(--accent);
+    margin: 12vh 0 18px;
+  }
+
+  /* Big name with a hard offset shadow, scaling with the window. */
   h1 {
     grid-column: 1 / -1;
     font-weight: 900;
-    font-size: clamp(76px, 15.5vw, 230px);
+    font-size: clamp(64px, 12vw, 178px);
     line-height: 0.82;
     letter-spacing: -0.055em;
-    margin: 12vh 0 40px;
+    margin: 0 0 40px;
     text-shadow: 0.035em 0.035em 0 var(--shadow);
   }
 
