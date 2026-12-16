@@ -1,0 +1,72 @@
+---
+title: Crown Verity
+description: "An online store for barbecues and outdoor kitchens in Canada and the US, with a build-your-own-grill configurator and a parts finder."
+role: ['Full stack']
+stack: ['React', 'Shopify', 'Algolia', 'Statamic']
+startYear: 2021
+liveUrl: https://crownverity.ca
+cover:
+  src: ./crown-verity/cover.png
+  alt: Crown Verity's home page, with the header and a “Designed to Perform. Built to last.” hero over a photo of an outdoor kitchen at dusk
+---
+import grillStyle from './crown-verity/01-configurator-grill-style.png';
+import mobileSize from './crown-verity/17-configurator-mobile-size.png';
+import mobileFuel from './crown-verity/16-configurator-mobile-fuel.png';
+import overlaysBefore from './crown-verity/15b-configurator-overlays-before.png';
+import overlaysAfter from './crown-verity/15-configurator-overlays-after.png';
+import mobileFinish from './crown-verity/18-configurator-mobile-finish.png';
+import layouts from './crown-verity/02-configurator-layouts.png';
+import slotRules from './crown-verity/03-configurator-slot-rules.png';
+import components from './crown-verity/04-configurator-components.png';
+import partTypes from './crown-verity/06-parts-finder-types.png';
+import generation from './crown-verity/07-parts-finder-generation.png';
+import partResults from './crown-verity/08-parts-finder-results.png';
+import search from './crown-verity/11-store-search.png';
+
+Crown Verity makes barbecues and outdoor kitchens, and sells them through separate Canadian and US online stores on Shopify. I've worked on the stores with the Him & Her team since 2021. My biggest piece is the build-your-grill configurator, a React app for designing an outdoor kitchen. I also built the store's search and the parts data behind the parts finder.
+
+## Build your grill
+
+The configurator walks customers through building a mobile, modular, or built-in grill. Each flow has its own steps: the grill, its size and fuel, the layout, the components, add-ons, and a light package. The price updates as they go, and a finished build goes into the cart or becomes a quote request.
+
+On the mobile grills, the picture builds up as customers add things. Each add-on, like a dome, side burner, or end shelf, has its own image for each grill size, layered onto the grill in the right spot. The configurator works out which add-ons can share a side, and what to show when one is removed.
+
+<FigureSteps label="Steps for building a 48-inch mobile grill" steps={[
+  { src: grillStyle, name: 'Style', text: 'Pick a mobile, modular, or built-in grill.', alt: 'The first step of the configurator, “Craft your ideal outdoor kitchen”, with Mobile, Modular, and Built-in grill styles to choose from' },
+  { src: mobileSize, name: 'Size', text: 'Pick a size. This build is a 48-inch mobile grill.', alt: 'The size step, “Select your grill size”, with 30-, 36-, and 48-inch mobile grills and larger ones below, above a step bar for Size, Fuel Type, and Customize' },
+  { src: mobileFuel, name: 'Fuel', text: 'Pick propane, natural gas, or commercial propane.', alt: 'The fuel step, “Select your fuel type”, with Propane, Natural Gas, Commercial Propane (Single Inlet), and Commercial Propane (Bulk)' },
+  { src: overlaysBefore, name: 'Customize', text: 'Add-ons are grouped into essentials, cooking add-ons, shelves, and accessories.', alt: 'The Customize step for the 48-inch grill with nothing added yet: the list of essentials beside a photo of the plain grill' },
+  { src: overlaysAfter, name: 'Add-ons', text: 'Each add-on appears on the grill. Here, a dome, a side burner, and an end shelf.', alt: 'The same step with a dome, a side burner, and an end shelf added: the grill photo now shows the open dome with its bun rack, an end shelf on the left, and a side burner on the right' },
+  { src: mobileFinish, name: 'Finish', text: 'Add the build to the cart, or request a quote.', alt: 'A Congratulations dialog over the finished build, offering Add to Cart or Request Quote' },
+]} />
+
+## The compatibility rules
+
+The modular flow has the most rules. Each layout knows which of its slots are corners, layouts can be flipped, and corner cabinets only fit corner slots. Add-ons have their own rules too, like rotisserie kits and hoods that only fit a grill of the right width. A quote request is saved as a Shopify draft order for Crown Verity's team.
+
+<FigureRow>
+  <Figure columns={2} src={layouts} alt="The configurator's layout step: eight modular layout diagrams, from Start Simple and Island Builder to Offset and Short 45, some with flip buttons, above a step bar" caption="Choosing a layout. Some can be flipped, for a kitchen that runs the other way." />
+  <Figure columns={2} src={components} alt="The components step: a carousel of slots with the 36-inch grill and a sink cabinet, a small map of the layout, and the running subtotal" caption="Filling the slots, with a map of the layout and the subtotal." />
+</FigureRow>
+
+<Figure src={slotRules} alt="The component picker for the slot next to the grill, offering Cabinets, Side Burners, and Sinks, with Corner Cabinets greyed out because the slot isn't a corner" caption="Corner cabinets are greyed out, because this slot isn't a corner." />
+## Parts finder
+
+The parts finder walks customers through their grill step by step, from the product type to its model, size, fuel, and generation, and ends on the genuine parts that fit it. Another Him & Her developer built the finder itself. My part was the data behind it. Crown Verity gave us spreadsheets of its parts and which grills each one fits. I turned those into product metafields that link each grill to its compatible parts, imported into Shopify with Matrixify. The store then queries Shopify's GraphQL API with those links to show the right parts for each grill.
+
+<FigureRow>
+  <Figure columns={2} src={partTypes} alt="The parts finder's first step, “Find parts for your product”, with photo tiles for grills, Argentinian grills, components, griddles, and more" caption="Picking the product type." />
+  <Figure columns={2} src={generation} alt="A later parts finder step asking for the grill's generation: Pre-2016, 2017–2024, or 2025–Present, each with a photo" caption="Narrowing down to the grill's generation." />
+</FigureRow>
+
+<Figure src={partResults} alt="Parts results for a 36-inch third-generation mobile grill, with the finder's answers filled into a filter sidebar and replacement parts with prices" caption="The matching parts, with every answer carried into the filters." />
+
+## Search
+
+I built the store's search on Algolia. One search covers products and content, like pages, stories, blog posts, and news, with tabs to narrow it down. The index stays in sync with Shopify through webhooks.
+
+<Figure src={search} alt="Search results for “griddle”: 33 results with tabs to filter by products, pages, Crown Stories, blog posts, news, and press" caption="One search across products and content." />
+
+## How it's built
+
+Both stores run on headless Shopify, with a Node front end that serves the content, search, and the configurator. The content lives in a headless Statamic CMS, migrated from Contentful, with the Canadian and US content in one CMS via multi-site. Redis and Bull handle caching and background jobs, and the US store offers Affirm financing.

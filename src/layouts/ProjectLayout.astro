@@ -80,6 +80,8 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
         pswp.on('change', () => {
           const link = pswp.currSlide?.data.element;
           el.textContent = link?.closest('figure')?.querySelector('figcaption')?.textContent ?? '';
+          // Tell the page which image is showing. FigureSteps uses it to switch to that step.
+          link?.dispatchEvent(new CustomEvent('lightbox:change', { bubbles: true }));
         });
       },
     });

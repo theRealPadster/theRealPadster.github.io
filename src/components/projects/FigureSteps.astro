@@ -1,0 +1,306 @@
+---
+// A sequence of screenshots, like the steps of a configurator, shown as one big image with
+// a caption, previous and next buttons, and a row of thumbnails to jump between steps.
+// Each step is its own figure, so the lightbox walks through every step, with its caption.
+import { Picture } from 'astro:assets';
+import Zoomable from '@components/projects/Zoomable.astro';
+import type { ImageMetadata } from 'astro';
+
+interface Step {
+  src: ImageMetadata;
+  alt: string;
+  /** A short name for the thumbnail, such as "Layout". */
+  name: string;
+  /** One sentence about the step, shown after the name. */
+  text: string;
+}
+
+interface Props {
+  steps: Step[];
+  /** What the steps are, for screen readers, such as "Configurator steps". */
+  label?: string;
+}
+const { steps, label = 'Steps' } = Astro.props;
+
+// Ties each thumbnail to its panel. Random, since a page can have more than one sequence.
+const id = `steps-${Math.random().toString(36).slice(2, 8)}`;
+
+// The big image is full width, the same as a Figure.
+const sizes = '(max-width: 1248px) calc(100vw - 48px), 1200px';
+// The thumbnails share the width, less the 12px gaps between them.
+const gaps = 12 * (steps.length - 1);
+const thumbSizes = `(max-width: 1248px) calc((100vw - 48px - ${gaps}px) / ${steps.length}), ${Math.round((1200 - gaps) / steps.length)}px`;
+---
+<div class="steps" data-steps>
+  <div class="stage">
+    {steps.map((step, i) => (
+      <figure class="panel" id={`${id}-panel-${i}`} role="tabpanel" aria-labelledby={`${id}-tab-${i}`} hidden={i > 0}>
+        <div class="image">
+          <Zoomable src={step.src}>
+            <Picture class="shot" src={step.src} alt={step.alt} formats={['avif', 'webp']} fallbackFormat="jpg"
+              widths={[640, 960, 1200, 1600, 2400]} sizes={sizes} />
+          </Zoomable>
+        </div>
+        <figcaption>
+          <span class="count">{i + 1} of {steps.length}</span>{' '}
+          <span><b>{step.name}.</b> {step.text}</span>
+        </figcaption>
+      </figure>
+    ))}
+    <div class="arrows">
+      <button type="button" class="arrow" data-step="-1" aria-label="Previous step">←</button>
+      <button type="button" class="arrow" data-step="1" aria-label="Next step">→</button>
+    </div>
+  </div>
+
+  <div class="thumbs" role="tablist" aria-label={label}>
+    {steps.map((step, i) => (
+      <button type="button" class="thumb" id={`${id}-tab-${i}`} role="tab" aria-controls={`${id}-panel-${i}`}
+        aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
+        aria-label={`Step ${i + 1}: ${step.name}`}>
+        <Picture class="thumb-img" src={step.src} alt="" formats={['avif', 'webp']} fallbackFormat="jpg"
+          widths={[160, 320, 480]} sizes={thumbSizes} />
+        <span class="label" aria-hidden="true">{step.name}</span>
+      </button>
+    ))}
+  </div>
+</div>
+
+<style>
+  /* The same space around it as a Figure. */
+  .steps {
+    margin: 56px 0 72px;
+  }
+
+  /* Two rows: the image, then the caption with the arrows beside it. Each panel uses the
+     stage's grid (subgrid), so the arrows line up with whichever caption is showing. */
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 14px;
+  }
+
+  .panel {
+    grid-column: 1 / -1;
+    grid-row: 1 / -1;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    margin: 0;
+  }
+
+  /* display: grid would otherwise override the hidden attribute. */
+  .panel[hidden] {
+    display: none;
+  }
+
+  .image {
+    grid-column: 1 / -1;
+  }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  figcaption {
+    grid-column: 1;
+    align-self: center;
+    font-size: 15px;
+    color: color-mix(in srgb, var(--dark) 70%, transparent);
+  }
+
+  figcaption b {
+    color: var(--dark);
+  }
+
+  .count {
+    margin-right: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .arrows {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    display: flex;
+    gap: 6px;
+  }
+
+  .arrow {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 2px solid var(--dark);
+    border-radius: 50%;
+    background: none;
+    color: var(--dark);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .arrow:hover {
+    background: var(--dark);
+    color: var(--light);
+  }
+
+  /* The thumbnails share the width, however many there are. */
+  /* Positioned, so each thumbnail's offsetLeft is measured from the strip (see the script). */
+  .thumbs {
+    position: relative;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  /* Each thumbnail is a container, so its label can show only when there's room for it. */
+  .thumb {
+    container-type: inline-size;
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: none;
+    color: var(--dark);
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+  }
+
+  .thumb:focus-visible {
+    outline: 2px solid var(--dark);
+    outline-offset: 4px;
+  }
+
+  .thumb-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 4px;
+    opacity: 0.45;
+    transition: opacity 0.15s;
+  }
+
+  .thumb:hover .thumb-img,
+  .thumb[aria-selected='true'] .thumb-img {
+    opacity: 1;
+  }
+
+  /* A dark ring, with a gap of page colour, around the current step. */
+  .thumb[aria-selected='true'] .thumb-img {
+    box-shadow: 0 0 0 2px var(--light), 0 0 0 4px var(--dark);
+  }
+
+  .label {
+    display: none;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  @container (min-width: 110px) {
+    .label {
+      display: block;
+    }
+  }
+
+  /* On small screens, the thumbnails keep a usable size, with their labels, and the strip
+     scrolls sideways. The next one peeks in at the edge, which shows there's more. The
+     padding (pulled back out with the negative margin) keeps the scroll area from clipping
+     the current step's ring and the focus outline. */
+  @media (max-width: 820px) {
+    .thumbs {
+      grid-auto-columns: 120px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x proximity;
+      scroll-padding-inline: 6px;
+      padding: 6px;
+      margin: 14px -6px 0;
+    }
+
+    .thumb {
+      scroll-snap-align: start;
+    }
+  }
+</style>
+
+<script>
+  // Thumbnails work as tabs: click one, or focus one and use the arrow keys, Home, or End.
+  // The previous and next buttons wrap around at the ends.
+  const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-steps]').forEach((root) => {
+    const strip = root.querySelector<HTMLElement>('[role="tablist"]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = [...root.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+    let current = 0;
+
+    const show = (i: number, focus = false) => {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach((tab, j) => {
+        tab.setAttribute('aria-selected', String(j === current));
+        tab.tabIndex = j === current ? 0 : -1;
+      });
+      panels.forEach((panel, j) => {
+        panel.hidden = j !== current;
+      });
+      // When the strip scrolls (on small screens), centre the current thumbnail in it.
+      // Scrolling the strip itself, not scrollIntoView, so the page doesn't move.
+      if (strip.scrollWidth > strip.clientWidth) {
+        const tab = tabs[current];
+        strip.scrollTo({
+          left: tab.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2,
+          behavior: smooth ? 'smooth' : 'auto',
+        });
+      }
+      if (focus) tabs[current].focus({ preventScroll: true });
+    };
+
+    // The hidden steps' images are lazy, so they wouldn't load until shown, and the image
+    // would be blank for a moment. Once the sequence is near the screen, load them all.
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      panels.forEach((panel) => panel.querySelector('img')?.setAttribute('loading', 'eager'));
+      observer.disconnect();
+    }, { rootMargin: '400px' }).observe(root);
+
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => show(i)));
+
+    strip.addEventListener('keydown', (event) => {
+      const { key } = event as KeyboardEvent;
+      const next = { ArrowRight: current + 1, ArrowLeft: current - 1, Home: 0, End: tabs.length - 1 }[key];
+      if (next === undefined) return;
+      event.preventDefault();
+      show(next, true);
+    });
+
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((button) => {
+      button.addEventListener('click', () => show(current + Number(button.dataset.step)));
+    });
+
+    // The lightbox (in ProjectLayout) announces each slide it shows. When it's one of these
+    // steps, show that step on the page too, so closing the lightbox lands on it.
+    root.addEventListener('lightbox:change', (event) => {
+      const panel = (event.target as Element).closest<HTMLElement>('[role="tabpanel"]');
+      const i = panel ? panels.indexOf(panel) : -1;
+      if (i >= 0) show(i);
+    });
+  });
+</script>
