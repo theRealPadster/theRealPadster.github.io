@@ -163,4 +163,28 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
   .prose :global(:where(ul, ol)) {
     padding-left: 1.25em;
   }
+
+  /* Code blocks: the same width as the text, in the site's monospace font. The colours and
+     dark background come from Astro's syntax highlighting (Shiki), set inline. */
+  .prose :global(pre) {
+    max-width: 840px;
+    margin: 32px auto 40px;
+    padding: 20px 24px;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .prose :global(code) {
+    font-family: "Red Hat Mono", monospace;
+  }
+
+  /* Inline code, like `spicetify-themes`: a light tint so it stands out from the text. */
+  .prose :global(:not(pre) > code) {
+    font-size: 0.9em;
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    background: color-mix(in srgb, var(--dark) 8%, transparent);
+  }
 </style>

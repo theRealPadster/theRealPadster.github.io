@@ -1,0 +1,29 @@
+---
+title: diffbot-api-node
+description: "A promise-based JavaScript client for the Diffbot APIs, from article extraction to the Knowledge Graph and crawls."
+highlights: ['npm library', '34 releases']
+stack: ['JavaScript','Mocha','Chai','GitHub Actions']
+startYear: 2020
+liveUrl: https://www.npmjs.com/package/diffbot-api-node
+---
+[Diffbot](https://www.diffbot.com) has APIs that turn web pages into structured data, like articles, products, discussions, and videos, along with a Knowledge Graph and a crawler. I wrote diffbot-api-node in 2020 for an internal project at Him & Her that never launched. I thought it was a useful library on its own, so I kept working on it and polishing it. It's been on npm since August 2020, and it's now had 34 releases.
+
+## Using it
+
+Each Diffbot API is a method that takes an options object and returns a promise:
+
+```javascript
+const Diffbot = require('diffbot-api-node');
+const diffbot = new Diffbot('your-api-token');
+
+const article = await diffbot.article({ url: 'https://example.com/some-article' });
+console.log(article.objects[0].title, article.objects[0].tags);
+```
+
+It covers the Analyze, Article, Discussion, Event, Image, Product, and Video APIs, plus the Knowledge Graph, Search, and Account APIs, and the Crawl API's whole lifecycle: creating, pausing, resuming, restarting, and deleting crawls, and getting their results. The package also ships TypeScript types, generated from its JSDoc comments, so editors can autocomplete every option.
+
+## Tests
+
+Every method can run in a test mode that returns the request it would have sent, instead of sending it. The Mocha and Chai suite checks those requests, so it runs offline, without a Diffbot account. It has 56 tests and covers every line of the library.
+
+{/* Screenshot: npm test, the end of the run with "56 passing" and the coverage table. */}
