@@ -1,33 +1,39 @@
 ---
 title: Gridsmith
-description: "A Material 3 Expressive Android app for constructing crosswords, with a Rust fill engine."
+description: "A Material 3 Expressive Android app for building crosswords on the go, built AI-first around the same fill engine as Ingrid."
 highlights: ['Android', 'Built AI-first']
 stack: ['Kotlin', 'Jetpack Compose', 'Rust', 'UniFFI']
 startYear: 2026
 ---
-Gridsmith is an Android app for building crosswords. I got into crosswords when [Puzzmo](https://www.puzzmo.com) launched, and now I construct them too. I wanted to be able to work on my puzzles on my phone, but I wasn't a fan of the Android options out there. On my Mac I use [Ingrid](https://ingrid.cx/), which is desktop-only, and its fill engine is an open-source Rust library, so I built Gridsmith around that same engine. I started it in September 2026, and it's still in progress: it can take a puzzle from an empty grid to finished clues, but it isn't on Google Play or F-Droid yet.
+Gridsmith is an Android app for building crosswords. I got into crosswords when [Puzzmo](https://www.puzzmo.com) launched. Its puzzles opened my eyes to how accessible crosswords can be, with a fun voice and clever clues. Eventually, I decided to try my hand at building one myself. I found [Ingrid](https://ingrid.cx/), a desktop construction app, but I wanted to work on my puzzles on my phone too, and I wasn't a fan of the Android options out there. Ingrid's fill engine is an open-source Rust library, so I built Gridsmith around that same engine.
 
-## Built AI-first
-
-I built Gridsmith AI-first with Claude Code. Claude wrote all of the code, in Kotlin and Rust, languages I hadn't worked in. My part was the product: what the app should do, how it should look and feel, and whether each change was right. I'd ask for options and what other apps do, pick one, and try it on my phone or in an emulator. I don't have a tablet, so the tablet layout was built and checked in the emulator.
-
-A lot of it went back. I asked Claude to push back instead of agreeing with me, threw away a grid redesign that didn't work, and cut features it added that I hadn't asked for. Some of the look and feel was inspired by apps I already liked: the colour schemes by Puzzmo's, and the drag-to-reject gesture by Gboard.
-
-I also set up how Claude worked on the project. The repo's instructions cover the rules that matter, like why Material 3 is pinned to an alpha, and I asked Claude to describe changes by what I'd see in the app, not by the code. Two small skills helped too: one saves a dated build of the app, so I could compare versions later, and one shuts down the emulator and build tools when I'm done working on it, to free up memory. The decisions are written up in the repo's docs, from the Material 3 alpha to how Ingrid stores its puzzles, worked out from its own data files.
+I started it in September 2026, and it's still in progress. It can take a puzzle from an empty grid to finished clues, but it isn't on Google Play or F-Droid yet.
 
 ## Building a puzzle
 
-You can build a puzzle end to end: edit the grid with six symmetry modes, see live suggestions for the slot you're in, and run an autofill that you preview before accepting. Then write the clues, and save the puzzle to a library, in the ipuz format. The app has its own keyboard, because the system one would cover the grid you're editing, and it puts Block and the direction keys next to the letters. The layout adapts to phones and tablets, in either orientation.
+You can build a puzzle end to end: edit the grid with six symmetry modes, see live suggestions for the slot you're in, and run an autofill that you preview before accepting. Then write the clues, and save the puzzle to a library, in the ipuz format. Suggestions come from [Spread the Wordlist](https://www.spreadthewordlist.com) (by Brooke Husic and Enrique Henestroza Anguiano), which is built in. Each puzzle can switch word lists on or off and change their order, and has its own minimum word length and whether to allow unchecked cells. Puzzles can also have circled cells and named versions, and you can print them or save them as PDFs.
+
+The app has its own keyboard, because the system one would cover the grid you're editing, and it puts Block and the direction keys next to the letters. The layout adapts to phones and tablets, in either orientation.
 
 A few things are less usual for a construction app:
 
-- **Word break lines.** Puzzmo draws a line between the words of a multi-word entry, like SAND|CASTLE, which makes long answers much easier for solvers to read, so I wanted my puzzles to have them too. The grid still holds one ten-letter entry, so the fill never sees two separate words, which is a bug Ingrid has here.
+- **Word break lines.** Puzzmo draws a line between the words of a multi-word entry, like SAND|CASTLE, which makes long answers much easier for solvers to read, so I wanted my puzzles to have them too. Ingrid splits an entry like that into two separate entries, so its fill treats them as two words. Gridsmith keeps one ten-letter entry, with a line drawn in it.
 - **Word lists you can work on in the app.** You can use several at once, in order of precedence, and import, search, re-score, and edit them, and add a missing word straight from the grid.
 - **Resizing a puzzle in place,** with its clues, notes, and per-slot rules moving with the cells.
 
+## Built AI-first
+
+I built Gridsmith AI-first with Claude Code. I made the product and design decisions, tested changes on my phone, or in emulators for the tablet layout, and reviewed the work, and Claude wrote the code, in Kotlin and Rust, languages I hadn't worked in. I'd usually ask for options, and what other apps do, then pick one or come up with my own take on it. Puzzmo inspired the colour schemes, and Gboard the drag-to-reject gesture.
+
+Plenty didn't make it. I asked Claude to push back instead of agreeing with me, threw out a grid redesign that didn't work, and cut features it added that I hadn't asked for. Testing on my phone caught real bugs, like importing one of my own puzzles and losing every clue. When I had a question about how the engine handles punctuation in words, I had Claude draft an issue for its maintainer, which I reviewed before posting. The 2.0 release that followed let real punctuation through, and Gridsmith upgraded to it.
+
+I also set up how Claude worked on the project. The repo's instructions cover the rules that matter, like why Material 3 is pinned to an alpha, and I asked Claude to describe changes by what I'd see in the app, not by the code. Two small skills helped too: one saves a dated build of the app, so I could compare versions later, and one shuts down the emulator and build tools when I'm done working on it, to free up memory.
+
 ## Under the hood
 
-The fill engine is Rust, cross-compiled for Android and called from Kotlin through UniFFI bindings, and the Gradle build drives Cargo, so one command builds everything. The whole solver is a 1 MB library. The built-in word list has 315,905 words and takes about 350 ms to load, so the app loads it once and keeps it for the whole session, and a fill can be cancelled straight away, rather than waiting for a timeout. On a Mac, the engine fills a standard themed 15×15 grid in about 670 ms.
+The fill engine is Rust, cross-compiled for Android and called from Kotlin through UniFFI bindings, and the Gradle build drives Cargo, so one command builds everything. The whole solver is a 1 MB library.
+
+The built-in word list has 315,905 words. A fill can be cancelled straight away, with a real abort flag rather than a timeout. On a Mac, the engine fills a standard themed 15×15 grid in about 670 ms, and a phone is several times slower.
 
 The interface is Jetpack Compose with Material 3 Expressive, which Google has so far only shipped in alpha versions, so the app pins one on purpose. The grid is drawn on a canvas, since cell rendering, numbering, and zooming need pixel control that no standard component offers.
 
@@ -36,9 +42,9 @@ The interface is Jetpack Compose with Material 3 Expressive, which Google has so
 I keep a running to-do list in the repo, split into design, phone polish, the fill workflow, and construction features, plus things that need checking on a real device. Some of what's on it:
 
 - **More export formats:** `.puz`, still the most widely accepted format, and xd, Puzzmo's format, which carries word breaks natively.
-- **Clue cross-references,** so a clue like "3 Down for books" highlights 3 Down while you're on it, as Puzzmo does.
-- **Verified suggestions,** the way CrossFire does it: a short fill behind each top suggestion, to show which ones can actually complete the grid.
+- **Clue cross-references,** so a clue like "3 Down for books" highlights 3 Down while you're on it.
+- **Rebus squares,** with more than one letter in a cell. The engine already treats letters generically, so there may be a way in.
+- **Rethinking landscape on phones.** Turned sideways, a phone doesn't leave much room for writing clues. I have a few ideas, but I want to work out whether people actually need landscape on a phone, and what for, before building anything.
 - **Completion animations** for the two moments a puzzle is finished: the grid filling, and the last clue being written. I'm thinking of the cards cascading across the screen when you win classic Windows Solitaire, and that little burst of joy when they go off.
-- **Non-rectangular grids.** The engine already supports them; it's the app's grid that still assumes a rectangle.
 
 Eventually, I'm hoping to release it publicly, on Google Play or F-Droid.
