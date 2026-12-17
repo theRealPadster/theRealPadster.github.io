@@ -18,43 +18,42 @@ const { src, poster, alt, caption } = Astro.props;
 const posterImage = await getImage({ src: poster, format: 'webp' });
 ---
 <figure>
-  <div class="frame">
-    <video class="clip" src={src} poster={posterImage.src} width={poster.width} height={poster.height}
-      muted loop playsinline preload="metadata" aria-label={alt} data-autoplay></video>
-    <button type="button" class="toggle" aria-label="Play animation" aria-pressed="false" data-toggle>
-      <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg>
-      <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" /></svg>
-    </button>
-  </div>
+  <video class="clip" src={src} poster={posterImage.src} width={poster.width} height={poster.height}
+    muted loop playsinline preload="metadata" aria-label={alt} data-autoplay></video>
+  <button type="button" class="toggle" aria-label="Play animation" aria-pressed="false" data-toggle>
+    <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg>
+    <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" /></svg>
+  </button>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
 
 <style>
-  /* The same space around it as a Figure. */
+  /* The same space around it as a Figure. The video spans the top row, and the button and caption
+     share the row below it, so the button never covers part of the clip, however short it is. */
   figure {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: 10px;
     margin: 56px 0 72px;
   }
 
-  .frame {
-    position: relative;
-  }
-
   .clip {
+    grid-column: 1 / -1;
     display: block;
     width: 100%;
     height: auto;
     border-radius: 6px;
   }
 
-  /* A small round button in the corner. It shows what clicking it will do. */
+  /* A small round button under the clip's left edge. It shows what clicking it will do. Its top
+     margin centres it on the caption's first line. */
   .toggle {
-    position: absolute;
-    right: 8px;
-    bottom: 8px;
     display: grid;
     place-items: center;
     width: 28px;
     height: 28px;
+    margin-top: 9px;
     padding: 0;
     border: 0;
     border-radius: 50%;
@@ -87,6 +86,7 @@ const posterImage = await getImage({ src: poster, format: 'webp' });
     display: block;
   }
 
+  /* Matches a Figure's caption, so captions in a FigureRow line up. */
   figcaption {
     margin-top: 12px;
     font-size: 15px;
