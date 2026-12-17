@@ -4,6 +4,7 @@ import ProjectLayout from '@layouts/ProjectLayout.astro';
 import Figure from '@components/projects/Figure.astro';
 import FigureRow from '@components/projects/FigureRow.astro';
 import FigureSteps from '@components/projects/FigureSteps.astro';
+import FigureVideo from '@components/projects/FigureVideo.astro';
 
 // 1. Generate a new path for every collection entry
 export async function getStaticPaths() {
@@ -20,5 +21,5 @@ const { Content } = await render(project);
 <ProjectLayout project={project}>
   <!-- Content is the rendered markdown for this project.
     MDX entries can use the components passed here without importing them. -->
-  <Content components={{ Figure, FigureRow, FigureSteps }} />
+  <Content components={{ Figure, FigureRow, FigureSteps, FigureVideo }} />
 </ProjectLayout>

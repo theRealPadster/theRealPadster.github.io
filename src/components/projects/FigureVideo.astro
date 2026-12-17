@@ -1,0 +1,117 @@
+---
+// A short, silent, looping screen recording that plays like a GIF, with a caption.
+// It only starts playing for visitors who haven't asked for reduced motion, and a button
+// pauses and resumes it, since anything that moves for more than 5 seconds needs a way to stop.
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  /** The video's URL, from importing the .mp4 file. */
+  src: string;
+  /** A still frame from the video, shown before it plays and when motion is reduced. */
+  poster: ImageMetadata;
+  /** What the video shows, for screen readers. */
+  alt: string;
+  caption?: string;
+}
+const { src, poster, alt, caption } = Astro.props;
+const posterImage = await getImage({ src: poster, format: 'webp' });
+---
+<figure>
+  <div class="frame">
+    <video class="clip" src={src} poster={posterImage.src} width={poster.width} height={poster.height}
+      muted loop playsinline preload="metadata" aria-label={alt} data-autoplay></video>
+    <button type="button" class="toggle" aria-label="Play animation" aria-pressed="false" data-toggle>
+      <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.5z" /></svg>
+      <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5h3v11H4zM9 2.5h3v11H9z" /></svg>
+    </button>
+  </div>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  /* The same space around it as a Figure. */
+  figure {
+    margin: 56px 0 72px;
+  }
+
+  .frame {
+    position: relative;
+  }
+
+  .clip {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+  }
+
+  /* A small round button in the corner. It shows what clicking it will do. */
+  .toggle {
+    position: absolute;
+    right: 8px;
+    bottom: 8px;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--dark) 70%, transparent);
+    color: var(--light);
+    cursor: pointer;
+  }
+
+  .toggle:hover {
+    background: var(--dark);
+  }
+
+  .toggle:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .toggle svg {
+    width: 12px;
+    height: 12px;
+    fill: currentColor;
+  }
+
+  .toggle .icon-pause,
+  .toggle[aria-pressed='true'] .icon-play {
+    display: none;
+  }
+
+  .toggle[aria-pressed='true'] .icon-pause {
+    display: block;
+  }
+
+  figcaption {
+    margin-top: 12px;
+    font-size: 15px;
+    color: color-mix(in srgb, var(--dark) 70%, transparent);
+  }
+</style>
+
+<script>
+  // Start each clip, unless the visitor prefers reduced motion, and keep the button in step.
+  // aria-pressed="true" means it's playing, so the button offers to pause.
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLVideoElement>('video[data-autoplay]').forEach((video) => {
+    const toggle = video.parentElement?.querySelector<HTMLButtonElement>('[data-toggle]');
+
+    const sync = () => {
+      const playing = !video.paused;
+      toggle?.setAttribute('aria-pressed', String(playing));
+      toggle?.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
+    };
+
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    toggle?.addEventListener('click', () => (video.paused ? video.play() : video.pause()));
+
+    if (!reduceMotion) video.play().catch(() => {});
+  });
+</script>

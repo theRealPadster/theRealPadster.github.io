@@ -1,0 +1,92 @@
+---
+title: Spicetify Marketplace
+description: "The in-app store for customizing the Spotify desktop app."
+highlights: ['Co-creator','~1.6k stars','19M+ downloads']
+stack: ['TypeScript','React','GitHub Actions']
+startYear: 2021
+liveUrl: https://github.com/spicetify/marketplace
+cover:
+  src: ./spicetify-marketplace/cover.png
+  alt: Marketplace open in Spotify on its Extensions tab, sorted by stars, with a grid of extension cards showing each one's preview image, author, star count, description, and last update, including Spicetify-Hide-Podcasts by theRealPadster
+---
+import themeSchemes from './spicetify-marketplace/02-theme-schemes.png';
+import snippets from './spicetify-marketplace/03-snippets.png';
+import snippetPreview from './spicetify-marketplace/04-snippet-preview.png';
+import readme from './spicetify-marketplace/05-readme.png';
+import settings from './spicetify-marketplace/06-settings.png';
+import comfy from './spicetify-marketplace/10-theme-comfy.png';
+import mirage from './spicetify-marketplace/10-theme-mirage.png';
+import liquidMusic from './spicetify-marketplace/10-theme-liquidmusic.png';
+import ziro from './spicetify-marketplace/10-theme-ziro.png';
+import spoTUI from './spicetify-marketplace/10-theme-spotui.png';
+import wmpotify from './spicetify-marketplace/10-theme-wmpotify.png';
+import spicyLyrics from './spicetify-marketplace/11-ext-spicy-lyrics.png';
+import aiBandBlocker from './spicetify-marketplace/11-ext-ai-band-blocker.png';
+import focusify from './spicetify-marketplace/11-ext-focusify.png';
+import yearlyRewind from './spicetify-marketplace/11-ext-yearly-rewind.png';
+import waveformCloseup from './spicetify-marketplace/13-waveform-closeup.png';
+import catJam from './spicetify-marketplace/14-catjam.mp4';
+import catJamPoster from './spicetify-marketplace/14-catjam-poster.png';
+
+Spicetify is a command-line tool for customizing the Spotify desktop app. Marketplace is its in-app store: a tab in Spotify's sidebar for browsing and installing themes, extensions, and CSS snippets made by the community. I co-created it in 2021 and have worked on it ever since. It now lists more than 200 items, and Spicetify's setup guide installs it by default.
+
+## How it finds things
+
+Marketplace has no server or database of its own. Instead, it searches GitHub for repositories tagged with a Spicetify topic, like `spicetify-themes` or `spicetify-extensions`, and reads a manifest file in each one for the item's name, description, preview image, and files. To publish something, authors add the topic and a manifest to their repo. A blocklist, also kept on GitHub, hides anything that shouldn't be listed.
+
+Each item's card shows its authors, tags, and stars, and its README opens right inside the app.
+
+<FigureRow>
+  <Figure columns={2} src={readme} alt="The README for the spicetify-hide-podcasts extension, rendered inside Marketplace with its feature list and install table, and an Install button at the top" caption="An extension's README, inside the app." />
+  <Figure columns={2} src={settings} alt="The Marketplace Settings dialog, with toggles for star counts, tags, archived repos, theme developer tools, and colour options, draggable tabs to reorder, and Reset and Back up/Restore sections" caption="Settings: what the cards show, the order of the tabs, and a reset for when something goes wrong." />
+</FigureRow>
+
+## Themes
+
+Installing a theme loads its CSS and colour schemes, with a dropdown to switch between schemes.
+
+<Figure src={themeSchemes} alt="Spotify with a theme applied and Marketplace on its Themes tab, with the colour scheme dropdown open, listing pumpkin-dark, pumpkin-light, github-dark, github-light, and atom-one-dark" caption="A theme, with its colour schemes." />
+
+Themes can change Spotify a little or completely. Here are a few that people have published through Marketplace:
+
+<FigureSteps label="Themes from Marketplace" steps={[
+  { src: mirage, name: 'Mirage', text: 'By Passimoritz.', alt: "The Midnight's artist page in Mirage, a black theme with pink accents, a pink play button, and a large artist banner" },
+  { src: liquidMusic, name: 'LiquidMusic', text: 'By fraustiz.', alt: "Fall Out Boy's artist page in LiquidMusic, with frosted-glass panels tinted by the album art and a floating player bar" },
+  { src: comfy, name: 'Comfy', text: 'By NYRI4, OhItsTom, and kyrie25.', alt: "Bear McCreary's artist page in Comfy, a navy theme with rounded panels, showing the discography and a Now Playing sidebar with a lyrics preview" },
+  { src: spoTUI, name: 'SpoTUI', text: 'By SkenSMasteR.', alt: 'The Your Top Songs 2026 playlist in SpoTUI, a terminal-style theme with orange monospaced text and square outlines' },
+  { src: wmpotify, name: 'WMPotify', text: 'By Ingan121.', alt: "Gloryhammer's album Tales from the Kingdom of Fife in WMPotify, styled like Windows Media Player 11, with a glossy dark title bar, a text menu, a light content area, and a round glossy play button" },
+  { src: ziro, name: 'Ziro', text: 'By schnensch0.', alt: 'The Your Top Songs 2026 playlist in Ziro, a dark slate-blue theme' },
+]} />
+
+## Extensions
+
+Extensions are scripts that Spotify loads at startup, so installing or removing one prompts a reload. They add features, or change how Spotify behaves. A few from Marketplace:
+
+<FigureSteps label="Extensions from Marketplace" steps={[
+  { src: spicyLyrics, name: 'Spicy Lyrics', text: 'Full-screen synced lyrics. By Spikerko.', alt: "Jimmy Eat World's The Middle playing with Spicy Lyrics, which fills the main view with large synced lyrics over blurred album colours, with the current line highlighted" },
+  { src: aiBandBlocker, name: 'AI Band Blocker', text: 'Skips songs by known AI artists, and can label them. By Reginald-Gillespie.', alt: 'An AI Cover Songs artist page with AI Band Blocker labelling each of its tracks with an AI Artist badge' },
+  { src: focusify, name: 'Focusify', text: 'A focus timer, with private stats on your sessions and the music you played during them. By HansO46.', alt: "Focusify's Statistics page: 200 sessions and 140 hours of focus time, a six-month activity heatmap, focus time by activity from Programming to Meditation, and a chart of usual start times" },
+  { src: yearlyRewind, name: 'Yearly Rewind', text: 'Your own Spotify Wrapped, any time of the year. By apolololo.', alt: "Yearly Rewind's 2026 summary card over a dimmed Spotify: 42,822 minutes, the top five artists and songs, led by DragonForce and Through The Fire And Flames, and the top genre and album" },
+]} />
+
+<FigureRow>
+  <Figure columns={2} src={waveformCloseup} alt="A close-up of the player controls with Waveform Playback Bar: the progress bar is the song's waveform, with the played part in white" caption="A closer look at Waveform Playback Bar." />
+  <FigureVideo src={catJam} poster={catJamPoster} alt="The player controls with Cat-Jam Synced: a cat beside the playback bar bobs its head in time with the music" caption="Cat-Jam Synced, by BlafKing: a cat that bobs along in time with the song." />
+</FigureRow>
+
+## Snippets
+
+Snippets are small CSS tweaks, like hiding a button or rounding the player bar. They apply instantly, without a reload, and people can add their own. The list of snippets lives in the Marketplace repo and is fetched when the app loads, so new snippets show up without a new release.
+
+<FigureRow>
+  <Figure columns={2} src={snippets} alt="The Snippets tab: a grid of CSS snippets with preview images, like Hamsters Dancing, Sonic Dancing, and Rounded Images, and an Add CSS button" caption="Snippets, and the button for adding your own." />
+  <Figure columns={2} src={snippetPreview} alt="The View Snippet dialog for Sonic Dancing, with its CSS syntax-highlighted, its name and description, and a preview of Sonic on the playback bar" caption="A snippet's CSS and preview." />
+</FigureRow>
+
+## Keeping up with Spotify
+
+Spicetify works by modifying Spotify's desktop app, and Spotify updates it often, so updates can break things. A lot of the ongoing work is keeping up, like restoring the styling for Marketplace's dialogs after Spotify stopped providing it.
+
+## How it's built
+
+Marketplace is a Spicetify custom app, written in TypeScript and React and built with Spicetify Creator. GitHub Actions lint each pull request, and publish a new release whenever the version number changes.
