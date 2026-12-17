@@ -19,8 +19,11 @@ interface Props {
   steps: Step[];
   /** What the steps are, for screen readers, such as "Configurator steps". */
   label?: string;
+  /** What to call each one, for screen readers and the buttons, such as "Theme" for a gallery. */
+  item?: string;
 }
-const { steps, label = 'Steps' } = Astro.props;
+const { steps, label = 'Steps', item = 'Step' } = Astro.props;
+const itemLower = item.toLowerCase();
 
 // Ties each thumbnail to its panel. Random, since a page can have more than one sequence.
 const id = `steps-${Math.random().toString(36).slice(2, 8)}`;
@@ -48,8 +51,8 @@ const thumbSizes = `(max-width: 1248px) calc((100vw - 48px - ${gaps}px) / ${step
       </figure>
     ))}
     <div class="arrows">
-      <button type="button" class="arrow" data-step="-1" aria-label="Previous step">←</button>
-      <button type="button" class="arrow" data-step="1" aria-label="Next step">→</button>
+      <button type="button" class="arrow" data-step="-1" aria-label={`Previous ${itemLower}`}>←</button>
+      <button type="button" class="arrow" data-step="1" aria-label={`Next ${itemLower}`}>→</button>
     </div>
   </div>
 
@@ -57,7 +60,7 @@ const thumbSizes = `(max-width: 1248px) calc((100vw - 48px - ${gaps}px) / ${step
     {steps.map((step, i) => (
       <button type="button" class="thumb" id={`${id}-tab-${i}`} role="tab" aria-controls={`${id}-panel-${i}`}
         aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}
-        aria-label={`Step ${i + 1}: ${step.name}`}>
+        aria-label={`${item} ${i + 1}: ${step.name}`}>
         <Picture class="thumb-img" src={step.src} alt="" formats={['avif', 'webp']} fallbackFormat="jpg"
           widths={[160, 320, 480]} sizes={thumbSizes} />
         <span class="label" aria-hidden="true">{step.name}</span>
