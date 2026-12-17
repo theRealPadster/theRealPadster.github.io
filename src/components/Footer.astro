@@ -59,6 +59,19 @@ const year = new Date().getFullYear();
     font-weight: 700;
   }
 
+  /* Bold and grouped, so they read as links without an underline. On hover and keyboard focus they
+     get a bar like "View project" (.link-cta), in the text colour, which stands out on the red more
+     than ochre does. The border is always there, but clear, so showing it doesn't nudge anything. */
+  .links a {
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .links a:hover,
+  .links a:focus-visible {
+    border-color: currentColor;
+  }
+
   small {
     font-size: 14px;
   }
