@@ -36,8 +36,7 @@ const tags = projectTags(project)?.join(' · ');
       />
     ) : (
       <div class="shot" aria-hidden="true">
-        <span class="lbl">Home page</span>
-        <span class="count">1 / 5</span>
+        <span class="lbl">Screenshots coming soon</span>
       </div>
     )}
   </div>
@@ -100,8 +99,7 @@ const tags = projectTags(project)?.join(' · ');
     margin-top: auto;
   }
 
-  /* Screenshot placeholder until real images are in. The label and "1 / 5" badge are
-     the same on every card, as stand-ins for the real screen name and count. */
+  /* Placeholder for a project without a cover yet, in the same box a screenshot would fill. */
   .shot {
     position: relative;
     aspect-ratio: 16 / 10;
@@ -120,18 +118,6 @@ const tags = projectTags(project)?.join(' · ');
     height: auto;
     object-fit: cover;
     object-position: top;
-  }
-
-  /* The count badge in the screenshot's corner. */
-  .count {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    background: var(--light);
-    color: var(--dark);
-    font-size: 12px;
-    font-weight: 700;
-    padding: 3px 8px;
   }
 
   /* Card size: one of a pair side by side, with the screenshot on top and smaller type.
