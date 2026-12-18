@@ -31,7 +31,7 @@ const collections: Record<CollectionName, CollectionConfig> = {
       { id: 'millbank-hardware', size: 'featured' },
       { id: 'rotorcrew', size: 'featured' },
       { id: 'crown-verity', size: 'featured' },
-      { id: 'raffi-jewellers', size: 'card' },
+      { id: 'raffi-jewellers', size: 'featured' },
     ],
   },
   sideProjects: {
