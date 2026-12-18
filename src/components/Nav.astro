@@ -128,9 +128,10 @@ const { theme = 'dark', contactHref = '#contact' } = Astro.props;
     border-color: var(--dark);
   }
 
-  /* As in H7, the text links hide on small screens, but the icons stay. A mobile menu is still to do. */
+  /* On small screens the icons hide and the text links stay, since the page links matter more there.
+     LinkedIn and GitHub are still in the footer. (H7 did it the other way round.) */
   @media (max-width: 820px) {
-    .links {
+    .social {
       display: none;
     }
   }
