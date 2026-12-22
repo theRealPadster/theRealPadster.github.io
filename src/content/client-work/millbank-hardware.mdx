@@ -1,14 +1,14 @@
 ---
 title: Millbank Hardware
-description: "A hardware retailer's headless online store: sign-in, cart, search, and the customer side of promotions and shipping estimates."
-role: ['Storefront', 'Front end + server side']
+description: "A hardware retailer’s headless online store: sign-in, cart, search, and the customer side of promotions and shipping estimates."
+role: ['Full stack']
 stack: ['AdonisJS', 'TypeScript', 'Statamic', 'Algolia', 'Auth0']
 startYear: 2024
 endYear: 2026
 liveUrl: https://millbankhardware.com
 cover:
   src: ./millbank-hardware/cover.png
-  alt: Millbank Hardware's home page, with the store's address and hours, the logo, search, account and cart links, the main departments, and a Christmas sale hero with the holiday flyer
+  alt: Millbank Hardware’s home page, with the store's address and hours, the logo, search, account and cart links, the main departments, and a Christmas sale hero with the holiday flyer
 ---
 import autocomplete from './millbank-hardware/02-search-autocomplete.png';
 import departmentFilters from './millbank-hardware/03-department-filters.png';
@@ -23,11 +23,11 @@ import list from './millbank-hardware/13-list.png';
 import addresses from './millbank-hardware/14-addresses.png';
 import licence from './millbank-hardware/15-restricted-licence.png';
 
-Millbank Hardware is a hardware and building supply store in Millbank, Ontario, and this is its first foray into e-commerce. The site has two layers. Our partner agency built the integration layer: an API in front of the store's ERP, with the ERP sync, the search indexing, and the promo engine. I built everything above it: a server-rendered AdonisJS app with Statamic for content, including the controllers and API endpoints the site runs on, the calls through to our partner's API, caching, sign-in and accounts, the cart, search, and the customer side of promotions. I also built much of the front end, sharing the styling with another Him & Her developer. The visual design is by Him & Her's designers.
+Millbank Hardware is a hardware and building supply store in Millbank, Ontario, and this is its first foray into e-commerce. The site has two layers. Our partner built the integration layer, an API in front of the store's ERP with the ERP sync, search indexing, and promo engine, along with the checkout. The storefront on top of it is mine from the server up: a server-rendered AdonisJS app with Statamic for content, covering the controllers and API endpoints, the calls through to our partner's API, caching, sign-in and accounts, the cart, search, and the customer side of promotions. Other Him & Her developers worked on the front end with me, from Him & Her's designs.
 
 ## Search
 
-Search runs on Algolia. The header search shows matching departments and products as you type, with the matches highlighted. Department and search pages have a department tree, filters you can search within, and a live price slider. Product cards carry badges for the product's offer (Sale, Hot Buy, Clearance), its top promotion, and whether it needs a licence to buy, like pesticides. Signed-in customers see their own pricing, and some promos show prices only to signed-in customers. Every promo also gets its own page, listing the products it covers. Searches and clicks go to Algolia Insights, to improve results over time.
+Search runs on Algolia. The header search shows matching departments and products as you type, with the matches highlighted. Department and search pages have a department tree, filters you can search within, and a live price slider. Product cards carry badges for the product's offer (Sale, Hot Buy, Clearance), its top promotion, and whether it needs a licence to buy, like pesticides. Signed-in customers see their own pricing, and some promos, or their prices, are only for signed-in customers. Every promo also gets its own page, listing the products it covers. Searches and clicks go to Algolia Insights, so Algolia can learn which results people pick.
 
 <Figure src={autocomplete} alt="Millbank Hardware's header search with “impact driver” typed, showing the Impact Drivers department on the left and two rows of matching products, with the matched words in bold" caption="Search as you type: departments on the left, products on the right." />
 
@@ -38,7 +38,7 @@ Search runs on Algolia. The header search shows matching departments and product
 
 ## Promotions
 
-Promotions were the hardest part to build, because there are so many kinds: discounts, spend thresholds, tiered deals, rebates, a free item or a choice of several, a dollar budget to spend on rewards, and combos like "buy X and Y, get Z". Our partner's promo engine works out what applies, and I built everything the customer touches around it: checking every cart change against the engine, keeping a chosen reward assigned as the cart changes, keeping promo prices separate from regular ones, and showing each promo on product pages in the way that suits its type, with the sale price and in-store stock down to the aisle.
+Promotions were the hardest part to build, because there are so many kinds: discounts, spend thresholds, tiered deals, rebates, a free item or a choice of several, a dollar budget to spend on rewards, and combos like "buy X and Y, get Z". Our partner's promo engine works out what applies, and I built everything around it in the cart and on product pages: checking every cart change against the engine, keeping a chosen reward assigned as the cart changes, keeping promo prices separate from regular ones, and showing each promo in the way that suits its type. Tiered promos show the rewards from every tier you've reached. To test them all, I built a promo lab page that loads real products into a live cart, with cart states for every live promo.
 
 <FigureRow>
   <Figure columns={2} src={product} alt="A DeWalt impact driver kit's product page: sale price of $198, was $379, a Christmas Sale tag, 10+ in stock in aisle 9, a Christmas Sale promo bar, and Bare Tool and Kit options" caption="A product page, with its sale price, promo, and in-store stock." />
@@ -50,9 +50,13 @@ Promotions were the hardest part to build, because there are so many kinds: disc
   <Figure columns={2} src={chooseGift} alt="The free gift chooser: eligible bare tools, each with a quantity stepper and marked free, with its regular price struck through" caption="Choosing the free tool." />
 </FigureRow>
 
+## Delivery
+
+Product pages say how an item can get to you (local delivery, courier, freight, or pickup), and the cart estimates shipping and taxes for your address, or for a saved one if you're signed in.
+
 ## Sign-in and accounts
 
-Sign-in uses Auth0, with email verification and social login. Existing in-store customers can ask for an invite to connect their store account, and registration checks the invite against the ERP before letting them in. Signed-in customers get an account portal with their orders, credit notes, lists, and saved addresses, plus licences for restricted products like pesticides.
+Sign-in uses Auth0, with email verification and social login. Existing in-store customers can ask for an invite to connect their store account, and registration checks the invite against the ERP before letting them in. Signed-in customers get an account portal with their orders, credit notes, lists, and saved addresses, plus licences for restricted products like pesticides. Customers' email and text preferences sync to Klaviyo, which I added to our partner's API.
 
 <FigureRow>
   <Figure columns={2} src={signIn} alt="The sign-in drawer: Sign in or create an account with a Log In button, and below it, a form for existing in-store customers to connect their account" caption="Sign-in, and connecting an existing in-store account." />
@@ -67,7 +71,7 @@ Sign-in uses Auth0, with email verification and social login. Existing in-store 
 
 ## Speed and reliability
 
-To keep pages fast, data from our partner's API is cached in Redis, and webhooks from Statamic clear the cache when content changes. API calls have timeouts, so a slow response can't hang a page. Before launch, a teammate load-tested the site with k6.
+To keep pages fast, data from our partner's API is cached in Redis. Webhooks from Statamic and from our partner's API clear only what changed, down to a single product or promo. API calls time out rather than tying up the server. Before the public launch, we load-tested the site with k6.
 
 ## How it's built
 
