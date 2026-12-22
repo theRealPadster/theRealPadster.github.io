@@ -1,6 +1,6 @@
 ---
 title: Raffi Jewellers
-description: "A luxury jeweller's online store in English and French, with a ring assistant, Algolia search, and its Rolex and Tudor sections."
+description: "A luxury jeweller’s online store in English and French, with a ring assistant, Algolia search, and official Rolex and Tudor sections."
 role: ['Full stack']
 stack: ['AdonisJS', 'Shopify', 'Algolia', 'Contentful']
 startYear: 2023
@@ -24,11 +24,11 @@ import searchGrid from './raffi-jewellers/11-search-results-grid.png';
 import product from './raffi-jewellers/12-product.png';
 import productFr from './raffi-jewellers/13-product-fr.png';
 
-Raffi Jewellers is a luxury jeweller with stores in Ontario and Montreal, and an online store on Shopify. I worked across the site with the Him & Her team from 2022 until early 2026. Some of the bigger pieces are below.
+Raffi Jewellers is a luxury jeweller with stores in Ontario and Quebec, and an online store on Shopify. I worked across the site with the Him & Her team, from before launch until the end of 2025. Some of the bigger pieces are below.
 
 ## Ring assistant
 
-Engagement rings come in a lot of combinations, so the ring assistant helps shoppers narrow them down. It's a step-by-step dialog that asks about the diamond's origin, shape, setting style, metal, carat weight, and budget, then opens the ring collection with those answers already applied as search filters.
+Engagement rings come in a lot of combinations, so I built the ring assistant to help shoppers narrow them down. It's a step-by-step dialog that asks about the diamond's origin, shape, setting style, metal, carat weight, and budget, then opens the ring collection with those answers already applied as search filters. First, though, it checks that at least one ring matches. If none do, it says so, and shoppers can go back and change their answers or start over.
 
 <FigureSteps label="Ring assistant steps" steps={[
   { src: origin, name: 'Origin', text: 'Natural or lab-grown diamonds.', alt: 'The ring assistant, “Find your perfect ring”, on its first step: Natural or Lab Grown, with a progress bar for Origin, Shape, Style, Material, Weight, Budget, and Review' },
@@ -43,7 +43,9 @@ Engagement rings come in a lot of combinations, so the ring assistant helps shop
 
 ## French
 
-In 2025, we launched a French version of the site. I built the multi-language support behind it. The text that was hard-coded in the templates became translation strings, which we exported and sent to a translation agency. The site works out each visitor's language from their saved choice, the URL, or their browser's language, and redirects to the matching version. Forms and emails follow the same language, and content from Contentful and product options from Shopify also respect the locale, including in the search filters. I also added French store hours and location names, `hreflang` tags, and redirects for French URLs. Smaller pieces, like the maps and date pickers, follow the page's language as well.
+In 2025, we launched a French version of the site. I built the multi-language support behind it. The text that was hard-coded in the templates became translation strings, which we exported and sent to a translation agency. The site works out each visitor's language from their saved choice, the URL, or their browser's language, and redirects to the matching version.
+
+Everything else follows the language too: forms and emails, content from Contentful, and product options from Shopify, including in the search filters. I also added French store hours and location names, `hreflang` tags, and redirects for French URLs, and smaller pieces like the maps and date pickers switch languages as well.
 
 <FigureRow>
   <Figure columns={2} src={product} alt="A product page for a 14K white gold diamond necklace pendant, with the photo on the left, and the price, a Drop a Hint button, an Affirm financing message, and Buy It Now and Add to Bag buttons on the right" caption="A product page in English…" />
@@ -52,11 +54,11 @@ In 2025, we launched a French version of the site. I built the multi-language su
 
 ## Filters and search
 
-The collection pages and search both run on Algolia, with products indexed by Algolia's Shopify app. I built most of the filtering on top of it. Each filter is defined once, with its widget and options, and each collection picks the filters that make sense for it, so engagement rings and watches each get their own. I added toggle filters like Lab Grown, GIA Certified, and Limited Edition, number-aware sorting for options like carat weights, a filter for what's in stock at each store, and a price filter whose ranges are set in Contentful. In French, the filter options come through translated.
+The collection pages and search both run on Algolia, with products indexed by Algolia's Shopify app. I built most of the filtering on top of it. Each filter is defined once, with its widget and options, and each collection picks the filters that make sense for it, so engagement rings and watches each get their own. I added toggle filters like Lab Grown, GIA Certified, and Limited Edition, number-aware sorting for options like carat weights, and a filter for what's in stock at each store. In French, the filter options come through translated.
 
 <Figure src={filters} alt="The engagement ring collection with Lab Grown ticked in the filter sidebar, the gemstone shape filter narrowed to round brilliant, oval, and radiant, and 67 matching rings" caption="Collection filters. Ticking Lab Grown narrows the other filters to what's left." />
 
-The filters slide out of the way, and the site remembers whether a visitor left them open. Product cards show sale prices with the original struck through, and "price upon request" for pieces tagged to hide their price. On the search page, exact matches come first, followed by similar ones, and both search and collection pages send Algolia Insights events for clicks and add-to-carts.
+The filters slide out of the way, and the site remembers whether a visitor left them open. Product cards show sale prices with the original struck through, and "Price upon request" for pieces Raffi doesn't price publicly. On the search page, exact matches come first, followed by similar ones, and both search and collection pages send Algolia Insights events for clicks and add-to-carts.
 
 <FigureRow>
   <Figure columns={2} src={autocomplete} alt="The header search with “diamond necklace” typed, suggesting a recent search and six matching products, with the matching words in bold" caption="Search suggestions as you type, with recent searches." />
@@ -65,8 +67,8 @@ The filters slide out of the way, and the site remembers whether a visitor left 
 
 ## Rolex and Tudor
 
-Raffi is an official Rolex and Tudor retailer, and those sections of the site have to follow each brand's retailer guidelines exactly. The team built them together. My parts included the Rolex analytics and its consent rules, updates for new guideline versions and new watch releases, and a Tudor landing page. The brands' imagery is licensed to the retailer, so it isn't shown here.
+Raffi is an official Rolex and Tudor retailer, and those sections of the site have to follow each brand's retailer guidelines exactly. The team built them together. My parts included the Rolex analytics and its consent rules, updates for new guideline versions and new watch releases, and a Tudor landing page. Rolex and Tudor control how their imagery is used, so it isn't shown here.
 
 ## How it's built
 
-The site is server-rendered with AdonisJS and TypeScript, with Shopify for products and checkout, Contentful for content, and Algolia for search. Cookiebot handles consent, with the banner in the page's language.
+The site is server-rendered with AdonisJS and TypeScript, with Shopify for products and checkout, Contentful for content, and Algolia for search. Cookiebot blocks scripts until consent is given, and analytics wait for the statistics category. The consent banner follows the page's language.
