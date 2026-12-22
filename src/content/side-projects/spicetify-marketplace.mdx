@@ -1,7 +1,7 @@
 ---
 title: Spicetify Marketplace
 description: "The in-app store for customizing the Spotify desktop app."
-highlights: ['Co-creator','~1.6k stars','19M+ downloads']
+highlights: ['Co-creator','Top contributor','~1.6k stars','19M+ downloads']
 stack: ['TypeScript','React','GitHub Actions']
 startYear: 2021
 liveUrl: https://github.com/spicetify/marketplace
@@ -28,16 +28,16 @@ import waveformCloseup from './spicetify-marketplace/13-waveform-closeup.png';
 import catJam from './spicetify-marketplace/14-catjam.mp4';
 import catJamPoster from './spicetify-marketplace/14-catjam-poster.png';
 
-[Spicetify](https://spicetify.app) is a command-line tool for customizing the Spotify desktop app. Marketplace is its in-app store: a tab in Spotify's sidebar for browsing and installing themes, extensions, and CSS snippets made by the community. I co-created it with [CharlieS1103](https://github.com/CharlieS1103) in 2021, and have worked on it ever since. It now lists more than 200 items, and Spicetify's setup guide installs it by default.
+[Spicetify](https://spicetify.app) is a command-line tool for customizing the Spotify desktop app. Marketplace is its in-app store: a tab in Spotify's sidebar for browsing and installing themes, extensions, and CSS snippets made by the community, and finding custom apps. I co-created it with [CharlieS1103](https://github.com/CharlieS1103) in 2021, and have worked on it ever since. It now lists hundreds of items, and Spicetify's setup guide installs it by default.
 
 ## How it finds things
 
-Marketplace has no server or database of its own. Instead, it searches GitHub for repositories tagged with a Spicetify topic, like `spicetify-themes` or `spicetify-extensions`, and reads a manifest file in each one for the item's name, description, preview image, and files. To publish something, authors add the topic and a manifest to their repo. A blocklist, also kept on GitHub, hides anything that shouldn't be listed.
+Marketplace has no server or database of its own. Instead, it searches GitHub for repositories tagged with a Spicetify topic, like `spicetify-themes` or `spicetify-extensions`, and reads a manifest file in each one for the item's name, description, preview image, and files. To publish something, authors add the topic and a manifest to their repo. A blocklist, also kept on GitHub, hides anything that shouldn't be listed. I based the app on Spicetify's example Reddit app, and by the evening of the first day had a rough version searching GitHub and filling cards from the manifests.
 
 Each item's card shows its authors, tags, and stars, and its README opens right inside the app.
 
 <FigureRow>
-  <Figure columns={2} src={readme} alt="The README for the spicetify-hide-podcasts extension, rendered inside Marketplace with its feature list and install table, and an Install button at the top" caption="An extension's README, inside the app." />
+  <Figure columns={2} src={readme} alt="The README for the spicetify-hide-podcasts extension, rendered inside Marketplace with its feature list and install table, and an Install button at the top" caption="An extension's README, inside the app (that one's mine)." />
   <Figure columns={2} src={settings} alt="The Marketplace Settings dialog, with toggles for star counts, tags, archived repos, theme developer tools, and colour options, draggable tabs to reorder, and Reset and Back up/Restore sections" caption="Settings: what the cards show, the order of the tabs, and a reset for when something goes wrong." />
 </FigureRow>
 
@@ -70,7 +70,7 @@ Extensions are scripts that Spotify loads at startup, so installing or removing 
 ]} />
 
 <FigureRow>
-  <Figure columns={2} src={waveformCloseup} alt="A close-up of the player controls with Waveform Playback Bar: the progress bar is the song's waveform, with the played part in white" caption="A closer look at Waveform Playback Bar." />
+  <Figure columns={2} src={waveformCloseup} alt="A close-up of the player controls with Waveform Playback Bar: the progress bar is the song's waveform, with the played part in white" caption="Waveform Playback Bar, by Konsl: the progress bar becomes the song's waveform." />
   <FigureVideo src={catJam} poster={catJamPoster} alt="The player controls with Cat-Jam Synced: a cat beside the playback bar bobs its head in time with the music" caption="Cat-Jam Synced, by BlafKing: a cat that bobs along in time with the song." />
 </FigureRow>
 
@@ -85,7 +85,7 @@ Snippets are small CSS tweaks, like hiding a button or rounding the player bar. 
 
 ## Keeping up with Spotify
 
-Spicetify works by modifying Spotify's desktop app, and Spotify updates it often, so updates can break things. A lot of the ongoing work is keeping up, like restoring the styling for Marketplace's dialogs after Spotify stopped providing it.
+Spicetify works by modifying Spotify's desktop app, and Spotify updates it often, so updates can break things. A lot of the ongoing work is keeping up, like when Spotify stopped styling Marketplace's dialogs and I restored them.
 
 ## How it's built
 
