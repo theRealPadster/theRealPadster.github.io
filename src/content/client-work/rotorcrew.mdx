@@ -19,11 +19,11 @@ import dashboard from './rotorcrew/08-dashboard-part-ads.png';
 import postAd from './rotorcrew/09-post-ad-wizard.png';
 import limitReached from './rotorcrew/10-plan-limit-reached.png';
 
-Rotorcrew is a marketplace for helicopter parts. Sellers pay a monthly plan to list parts, and buyers search, save searches, and email sellers straight from an ad. Helicopter listings are coming soon. I did the architecture and built the app on my own: the data model and database, the back end and front end, user accounts, payments, and search. The visual design is by Him & Her's designers.
+Rotorcrew is a marketplace for helicopter parts. Sellers pay a monthly plan to list parts, and buyers search, save searches, and email sellers straight from an ad. Helicopter listings are coming soon. Working from Him & Her's designs, I did the architecture and built the app on my own: the data model and database, the back end and front end, user accounts, payments, and search.
 
 ## Listings
 
-Part and helicopter ads are organized by category, manufacturer, and model. Sellers post them through a multi-step form, and can also post "wanted" ads for parts they're looking for. Every ad suggests similar ones. Signed-in buyers see the seller's phone and email, or send them a message from the ad. Everyone else sees blurred placeholders and a prompt to sign up.
+Part and helicopter ads are organized by category, manufacturer, and model. Sellers post them through a multi-step form, and can also post "wanted" ads for parts they're looking for. Every ad suggests similar ones. Signed-in buyers see the seller's phone and email, or send them a message from the ad. Everyone else sees blurred (placeholder) contact details and a prompt to sign up. The real ones never reach the browser.
 
 <Figure src={postAd} alt="Step 1 of Rotorcrew's five-step ad form, with Offering selected and Eurocopter, EC130-B4, 2007, Turbine, and Sale filled in" caption="Posting a helicopter ad. Offering ads get their title from the make, model, and year." />
 
@@ -36,7 +36,7 @@ Part and helicopter ads are organized by category, manufacturer, and model. Sell
 
 ## Paying to list
 
-Each seller is on a Stripe subscription. The plan's metadata sets how many ads they can have live, and the dashboard shows it as a counter. At the limit, posting another ad points them to Plan & Billing. Featured ads sort to the top of results. Aircraft-on-ground (AOG) ads, for parts someone needs urgently, are a one-off purchase that expires.
+Each seller is on a Stripe subscription. The plan's metadata sets how many ads they can have live, and the dashboard shows it as a counter. At the limit, posting another ad points them to Plan & Billing. Featured ads sort to the top of results. Aircraft-on-ground (AOG) ads are wanted ads for parts someone needs urgently: a one-off purchase that expires.
 
 <FigureRow>
   <Figure columns={2} src={dashboard} alt="Rotorcrew's seller dashboard: a Starter Plan bar reading 5 of 5 ads and 1 of 1 featured, filters, and three part ads marked active, in draft, and paused" caption="The seller dashboard, with the plan's ad limit and each ad's status." />
@@ -47,7 +47,7 @@ Each seller is on a Stripe subscription. The plan's metadata sets how many ads t
 
 ## Search
 
-Search runs on Algolia, with separate indexes per ad type and replicas for each sort order. Buyers can save a search. A daily job emails them new matches, and another sends out new AOG ads as they're posted.
+Search runs on Algolia, with separate indexes per ad type and replicas for each sort order. Buyers can save a search. A daily job emails them new matches, and a nightly email sends every member the day's new AOG ads.
 
 <FigureRow>
   <Figure columns={2} src={search} alt="Rotorcrew's home page search with “AS350” typed and two helicopter results, each showing year, model, hours, location, and price" caption="Search as you type, from the home page." />
@@ -56,4 +56,4 @@ Search runs on Algolia, with separate indexes per ad type and replicas for each 
 
 ## How it's built
 
-AdonisJS and TypeScript on Heroku, with Postgres, and a Redis-backed job queue on a worker dyno for the scheduled emails and Stripe webhooks. The marketing pages are moving from Contentful to a headless Statamic.
+AdonisJS and TypeScript on Heroku, with Postgres, and a Redis-backed job queue on a worker dyno for the daily emails and expiring AOG ads. The marketing pages are moving from Contentful to a headless Statamic.
