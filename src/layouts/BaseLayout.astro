@@ -22,8 +22,7 @@ const { title, description, image, imageAlt, navTheme, footer = true } = Astro.p
     <!-- First thing a keyboard user reaches: jumps past the nav to the page's content. -->
     <a class="skip-link btn" href="#main">Skip to main content</a>
     <Nav theme={navTheme} contactHref={footer ? '#contact' : '/#contact'} />
-    <!-- tabindex="-1" lets the skip link move focus here, not just scroll, in every browser. -->
-    <main id="main" tabindex="-1">
+    <main id="main">
       <slot />
     </main>
     {footer && <Footer />}

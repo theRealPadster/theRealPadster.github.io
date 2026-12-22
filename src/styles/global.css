@@ -104,12 +104,6 @@ a {
   outline-offset: 2px;
 }
 
-/* main takes focus from the skip link (tabindex="-1"), but only to move the starting point for the
-   next Tab, so it needs no focus ring of its own. */
-main:focus {
-  outline: none;
-}
-
 /* Bold link with an ochre underline that darkens on hover, such as "View project". */
 .link-cta {
   display: inline-block;
