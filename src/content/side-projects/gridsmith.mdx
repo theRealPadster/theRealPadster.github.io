@@ -4,7 +4,22 @@ description: "A Material 3 Expressive Android app for building crosswords on the
 highlights: ['Android', 'Built AI-first']
 stack: ['Kotlin', 'Jetpack Compose', 'Rust', 'UniFFI']
 startYear: 2026
+cover:
+  src: ./gridsmith/cover.png
+  alt: Three Gridsmith phone screens side by side on a navy background. The library lists five puzzles, the Grid tab shows the finished 10×10 Ring Art with FROOTLOOP selected, and the Clues tab shows its clues being written.
 ---
+import grid from './gridsmith/01-grid.png';
+import clues from './gridsmith/02-clues.png';
+import review from './gridsmith/03-review.png';
+import library from './gridsmith/04-library.png';
+import tablet from './gridsmith/05-tablet.png';
+import firstBuild from './gridsmith/06-first-build.png';
+import landscapeClues from './gridsmith/07-landscape-clues.png';
+import landscapeKeyboard from './gridsmith/08-landscape-keyboard.png';
+import dragToReject from './gridsmith/09-drag-to-reject.mp4';
+import dragToRejectPoster from './gridsmith/09-drag-to-reject-poster.png';
+import gboard from './gridsmith/10-gboard.jpg';
+
 Gridsmith is an Android app for building crosswords. I got into crosswords when [Puzzmo](https://www.puzzmo.com) launched. Its puzzles opened my eyes to how accessible crosswords can be, with a fun voice and clever clues. Eventually, I decided to try my hand at building one myself. I found [Ingrid](https://ingrid.cx/), a desktop construction app, but I wanted to work on my puzzles on my phone too, and I wasn't a fan of the Android options out there. Ingrid's fill engine is an open-source Rust library, so I built Gridsmith around that same engine.
 
 I started it in September 2026, and it's still in progress. It can take a puzzle from an empty grid to finished clues, but it isn't on Google Play or F-Droid yet.
@@ -13,7 +28,16 @@ I started it in September 2026, and it's still in progress. It can take a puzzle
 
 You can build a puzzle end to end: edit the grid with six symmetry modes, see live suggestions for the slot you're in, and run an autofill that you preview before accepting. Then write the clues, and save the puzzle to a library, in the ipuz format. Suggestions come from [Spread the Wordlist](https://www.spreadthewordlist.com) (by Brooke Husic and Enrique Henestroza Anguiano), which is built in. Each puzzle can switch word lists on or off and change their order, and has its own minimum word length and whether to allow unchecked cells. Puzzles can also have circled cells and named versions, and you can print them or save them as PDFs.
 
-The app has its own keyboard, because the system one would cover the grid you're editing, and it puts Block and the direction keys next to the letters. The layout adapts to phones and tablets, in either orientation.
+<FigureRow portrait>
+  <Figure portrait src={grid} alt="Gridsmith’s Grid tab with Ring Art, a finished 10×10 puzzle, and the across entry FROOTLOOP selected, with FROOTLOOP in the suggestion strip above the app’s own keyboard" caption="The grid, with suggestions for the selected entry." />
+  <Figure portrait src={clues} alt="The Clues tab: 28 of 28 clued, and each across entry with its clue in an editable box, starting with SLAMS, “Knocks back”" caption="Writing clues." />
+  <Figure portrait src={review} alt="The Review tab: checks for short entries, repeated answers, empty cells, and missing clues, all passing, then the weakest entries by score, and the grid’s size, minimum word length, and stats" caption="Checking the puzzle over." />
+  <Figure portrait src={library} alt="The library: a Continue card for Ring Art, then five puzzles with thumbnails, sorted by date modified" caption="The library." />
+</FigureRow>
+
+Like Wordle and other word games, Gridsmith has its own keyboard. Typing is much of what you do in it, so the keyboard is part of the layout, not something that pops up and floats over the grid. That also lets it carry keys tailored to the app, like undo and redo, and a Block (black square) toggle where the space bar would be. Suggestions sit in a strip just above the letters, like a phone keyboard's word suggestions, and it opens into the full list. On a tablet, the grid gets one side of the screen, and the other has the list, with each word's score and a search for words that start with what you type.
+
+<Figure src={tablet} alt="Gridsmith on a tablet in landscape: the Ring Art grid on the left, and on the right the Grid tab’s word search, the one candidate for FROOTLOOP with its score, and the keyboard" caption="On a tablet, the grid gets one half of the screen, and the suggestions and keyboard the other." />
 
 A few things are less usual for a construction app:
 
@@ -25,9 +49,19 @@ A few things are less usual for a construction app:
 
 I built Gridsmith AI-first with Claude Code. I made the product and design decisions, tested changes on my phone, or in emulators for the tablet layout, and reviewed the work, and Claude wrote the code, in Kotlin and Rust, languages I hadn't worked in. I'd usually ask for options, and what other apps do, then pick one or come up with my own take on it. Puzzmo inspired the colour schemes, and Gboard the drag-to-reject gesture.
 
-Plenty didn't make it. I asked Claude to push back instead of agreeing with me, threw out a grid redesign that didn't work, and cut features it added that I hadn't asked for. Testing on my phone caught real bugs, like importing one of my own puzzles and losing every clue. When I had a question about how the engine handles punctuation in words, I had Claude draft an issue for its maintainer, which I reviewed before posting. The 2.0 release that followed let real punctuation through, and Gridsmith upgraded to it.
+<FigureRow portrait>
+  <Figure portrait src={gboard} alt="Gboard on an Android phone, with a word suggestion being dragged onto a Remove suggestion target" caption="Gboard’s drag-to-remove…" />
+  <FigureVideo portrait src={dragToReject} poster={dragToRejectPoster} alt="In Gridsmith, the suggestion PSAS is dragged up onto a Reject word target, which turns red and pulls it in, and the word leaves the suggestion strip" caption="…and Gridsmith’s drag-to-reject." />
+</FigureRow>
+
+<FigureSide side="left">
+  <Figure slot="figure" portrait src={firstBuild} alt="Ring Art in Gridsmith’s first saved build, with light blue blocks around the black letter cells" caption="The first build I saved, three days in." />
+
+Plenty didn't make it. I asked Claude to push back instead of agreeing with me, dropped a full-window suggestion list it built that turned out to be unreadable, and cut features it added that I hadn't asked for. Testing on my phone caught real bugs, like importing one of my own puzzles and losing every clue. When I had a question about how the engine handles punctuation in words, I had Claude draft an issue for its maintainer, which I reviewed before posting. The 2.0 release that followed let real punctuation through, and Gridsmith upgraded to it.
 
 I also set up how Claude worked on the project. The repo's instructions cover the rules that matter, like why Material 3 is pinned to an alpha, and I asked Claude to describe changes by what I'd see in the app, not by the code. Two small skills helped too: one saves a dated build of the app, so I could compare versions later, and one shuts down the emulator and build tools when I'm done working on it, to free up memory.
+
+</FigureSide>
 
 ## Under the hood
 
@@ -44,7 +78,12 @@ I keep a running to-do list in the repo, split into design, phone polish, the fi
 - **More export formats:** `.puz`, still the most widely accepted format, and xd, Puzzmo's format, which carries word breaks natively.
 - **Clue cross-references,** so a clue like "3 Down for books" highlights 3 Down while you're on it.
 - **Rebus squares,** with more than one letter in a cell. The engine already treats letters generically, so there may be a way in.
-- **Rethinking landscape on phones.** Turned sideways, a phone doesn't leave much room for writing clues. I have a few ideas, but I want to work out whether people actually need landscape on a phone, and what for, before building anything.
 - **Completion animations** for the two moments a puzzle is finished: the grid filling, and the last clue being written. I'm thinking of the cards cascading across the screen when you win classic Windows Solitaire, and that little burst of joy when they go off.
+- **Rethinking landscape on phones.** Turned sideways, a phone doesn't leave much room for writing clues. I have a few ideas, but I want to work out whether people actually need landscape on a phone, and what for, before building anything.
+
+<FigureRow>
+  <Figure columns={2} src={landscapeClues} alt="Gridsmith on a phone turned sideways: the grid on the left, and the Clues tab on the right, with room for only one clue" caption="Turned sideways, the Clues tab fits one clue at a time…" />
+  <Figure columns={2} src={landscapeKeyboard} alt="The same screen after tapping into the clue: the system keyboard covers almost everything, including the clue being written" caption="…and the keyboard covers the clue you’re writing." />
+</FigureRow>
 
 Eventually, I'm hoping to release it publicly, on Google Play or F-Droid.

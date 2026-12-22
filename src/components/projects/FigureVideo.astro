@@ -13,11 +13,13 @@ interface Props {
   /** What the video shows, for screen readers. */
   alt: string;
   caption?: string;
+  /** A tall phone recording: at most 340px wide and centred, like a portrait Figure. */
+  portrait?: boolean;
 }
-const { src, poster, alt, caption } = Astro.props;
+const { src, poster, alt, caption, portrait = false } = Astro.props;
 const posterImage = await getImage({ src: poster, format: 'webp' });
 ---
-<figure>
+<figure class:list={{ portrait }}>
   <video class="clip" src={src} poster={posterImage.src} width={poster.width} height={poster.height}
     muted loop playsinline preload="metadata" aria-label={alt} data-autoplay></video>
   <button type="button" class="toggle" aria-label="Play animation" aria-pressed="false" data-toggle>
@@ -36,6 +38,11 @@ const posterImage = await getImage({ src: poster, format: 'webp' });
     align-items: start;
     column-gap: 10px;
     margin: 56px 0 72px;
+  }
+
+  .portrait {
+    max-width: 340px;
+    margin-inline: auto;
   }
 
   .clip {
@@ -90,6 +97,7 @@ const posterImage = await getImage({ src: poster, format: 'webp' });
   figcaption {
     margin-top: 12px;
     font-size: 15px;
+    text-wrap: pretty;
     color: color-mix(in srgb, var(--dark) 70%, transparent);
   }
 </style>

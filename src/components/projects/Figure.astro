@@ -10,19 +10,25 @@ interface Props {
   // How many figures share the row, inside a FigureRow. Only changes which image size the
   // browser downloads. Rows stack below 820px, so each figure is full width there.
   columns?: number;
+  // A tall phone screenshot: shown at most 340px wide, centred, instead of the full width
+  // (which would make it nearly 3,000px tall). In a row, give the FigureRow `portrait` too.
+  portrait?: boolean;
 }
-const { src, alt, caption, columns = 1 } = Astro.props;
+const { src, alt, caption, columns = 1, portrait = false } = Astro.props;
 // Each figure's width: the 1200px content area (or the window minus its 24px gutters),
 // less the 20px gaps between figures, split evenly.
 const gaps = 20 * (columns - 1);
-const sizes = columns === 1
-  ? '(max-width: 1248px) calc(100vw - 48px), 1200px'
-  : `(max-width: 820px) calc(100vw - 48px), (max-width: 1248px) calc((100vw - 48px - ${gaps}px) / ${columns}), ${Math.round((1200 - gaps) / columns)}px`;
+const sizes = portrait
+  ? '(max-width: 388px) calc(100vw - 48px), 340px'
+  : columns === 1
+    ? '(max-width: 1248px) calc(100vw - 48px), 1200px'
+    : `(max-width: 820px) calc(100vw - 48px), (max-width: 1248px) calc((100vw - 48px - ${gaps}px) / ${columns}), ${Math.round((1200 - gaps) / columns)}px`;
+const widths = portrait ? [340, 680, 1020] : [640, 960, 1200, 1600, 2400];
 ---
-<figure>
+<figure class:list={{ portrait }}>
   <Zoomable src={src}>
     <Picture class="shot" src={src} alt={alt} formats={['avif', 'webp']} fallbackFormat="jpg"
-      widths={[640, 960, 1200, 1600, 2400]} sizes={sizes} />
+      widths={widths} sizes={sizes} />
   </Zoomable>
   {caption && <figcaption>{caption}</figcaption>}
 </figure>
@@ -32,6 +38,11 @@ const sizes = columns === 1
      figures in a row get 72px between them, not 128px. */
   figure { margin: 56px 0 72px }
 
+  .portrait {
+    max-width: 340px;
+    margin-inline: auto;
+  }
+
   /* Slightly rounded corners, the same as the cover in ProjectLayout. */
   .shot {
     display: block;
@@ -40,9 +51,11 @@ const sizes = columns === 1
     border-radius: 6px;
   }
 
+  /* `pretty` keeps a lone word off the last line, which stands out in narrow columns. */
   figcaption {
     margin-top: 12px;
     font-size: 15px;
+    text-wrap: pretty;
     color: color-mix(in srgb, var(--dark) 70%, transparent);
   }
 </style>

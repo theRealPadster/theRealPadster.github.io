@@ -2,8 +2,14 @@
 // Figures side by side, splitting the width equally however many there are:
 // <FigureRow><Figure columns={2} … /><Figure columns={2} … /></FigureRow>
 // Give each Figure the row's count in columns so it loads a smaller image. Stacks on small screens.
+// For tall phone screenshots, give the row and each Figure `portrait`: each one is then at most
+// 340px wide, and the row is centred, rather than stretching to fill the width.
+interface Props {
+  portrait?: boolean;
+}
+const { portrait = false } = Astro.props;
 ---
-<div class="row">
+<div class:list={['row', { portrait }]}>
   <slot />
 </div>
 
@@ -16,6 +22,12 @@
     margin: 56px 0 72px;
   }
 
+  /* Up to 340px each, shrinking evenly if four or more don't fit in the 1200px. */
+  .portrait {
+    grid-auto-columns: minmax(0, 340px);
+    justify-content: center;
+  }
+
   /* The row sets the spacing, so the figures inside it don't add their own. */
   .row > :global(figure) {
     margin: 0;
@@ -25,6 +37,22 @@
     .row {
       grid-auto-flow: row;
       gap: 40px;
+    }
+  }
+
+  /* Phone screenshots go two to a row before they stack, since four across get too small
+     below 1000px, but two across still read well down to a large phone. */
+  @media (max-width: 1000px) {
+    .portrait {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 340px));
+      gap: 40px 20px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .portrait {
+      grid-template-columns: minmax(0, 340px);
     }
   }
 </style>

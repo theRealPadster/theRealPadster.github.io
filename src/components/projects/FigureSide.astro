@@ -1,0 +1,74 @@
+---
+// A tall phone screenshot (or recording) beside the text it illustrates, for when a portrait
+// image would be far too tall at full width. Put the figure in the "figure" slot, and the
+// paragraphs as the content, with blank lines around them so MDX keeps them as Markdown:
+//
+// <FigureSide side="left">
+//   <Figure slot="figure" portrait src={…} alt="…" caption="…" />
+//
+//   A paragraph or two about it.
+// </FigureSide>
+//
+// It's as wide as the text column, so the text keeps the same left and right edges as the
+// paragraphs around it. Below 820px it stacks: the text, then the figure.
+interface Props {
+  /** Which side the figure goes on. */
+  side?: 'left' | 'right';
+}
+const { side = 'right' } = Astro.props;
+---
+<div class:list={['side', side]}>
+  <div class="media">
+    <slot name="figure" />
+  </div>
+  <div class="text">
+    <slot />
+  </div>
+</div>
+
+<style>
+  .side {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 40px;
+    align-items: start;
+    max-width: 840px;
+    margin: 40px auto 56px;
+  }
+
+  .left {
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .right .media {
+    order: 1;
+  }
+
+  /* The component sets the spacing, so the figure inside it doesn't add its own. */
+  .media :global(figure) {
+    margin: 0;
+  }
+
+  /* The paragraphs fill their column, and the last one doesn't add space below the pair. */
+  .text :global(:where(p, ul, ol)) {
+    max-width: none;
+  }
+
+  .text > :global(:last-child) {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 820px) {
+    .side,
+    .left {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+
+    .media {
+      order: 1;
+      justify-self: center;
+      width: min(100%, 300px);
+    }
+  }
+</style>
