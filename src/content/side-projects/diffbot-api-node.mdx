@@ -11,7 +11,7 @@ cover:
 ---
 import testRun from './diffbot-api-node/02-test-run.png';
 
-[Diffbot](https://www.diffbot.com) has APIs that turn web pages into structured data, like articles, products, discussions, and videos, along with a Knowledge Graph and a crawler. I wrote diffbot-api-node in 2020 for an internal project at Him & Her that never launched. I thought it was a useful library on its own, so I kept working on it and polishing it. It's been on npm since August 2020, and it's now had 34 releases.
+[Diffbot](https://www.diffbot.com) has APIs that turn web pages into structured data, like articles, products, discussions, and videos, along with a Knowledge Graph and a crawler. I wrote diffbot-api-node in 2020 for an internal project at Him & Her that never launched. I thought it was a useful library on its own, so I kept working on and polishing it. It's been on npm since August 2020, with 34 published versions and pull requests from other developers who use it.
 
 ## Using it
 
@@ -25,10 +25,10 @@ const article = await diffbot.article({ url: 'https://example.com/some-article' 
 console.log(article.objects[0].title, article.objects[0].tags);
 ```
 
-It covers the Analyze, Article, Discussion, Event, Image, Product, and Video APIs, plus the Knowledge Graph, Search, and Account APIs, and the Crawl API's whole lifecycle: creating, pausing, resuming, restarting, and deleting crawls, and getting their results. The package also ships TypeScript types, generated from its JSDoc comments, so editors can autocomplete every option.
+It covers the Analyze, Article, Discussion, Event, Image, Product, and Video APIs, plus the Knowledge Graph, Search, and Account APIs, and the Crawl API's whole lifecycle: creating, pausing, resuming, restarting, and deleting crawls, and getting their details and results. The package also ships TypeScript types, generated from its JSDoc comments, so editors can autocomplete the options.
 
 ## Tests
 
-Every method can run in a test mode that returns the request it would have sent, instead of sending it. The Mocha and Chai suite checks those requests, so it runs offline, without a Diffbot account. It has 56 tests and covers every line of the library.
+Diffbot calls cost API credits, so I split building each request from sending it. Pass `true` as the client's second argument, and every method returns the request it would have sent instead. The Mocha and Chai suite checks those requests, so it never calls Diffbot, and doesn't need an account. It has 56 tests and covers every line of the library.
 
 <Figure src={testRun} alt="A terminal after running npm test: the last test groups with green ticks, 56 passing in 322 milliseconds, and a coverage table showing 100% of lines and functions covered, 99.69% of statements, and 88.37% of branches" caption="Every line and function covered. The numbers on the right are lines with a branch the tests don't take, like an optional parameter they never set, or actually sending a request." />
