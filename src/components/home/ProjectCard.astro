@@ -23,7 +23,10 @@ const tags = projectTags(project)?.join(' · ');
     {project.data.stack && <div class="code">{project.data.stack.join(' · ')}</div>}
     <a class="link-cta" href={projectUrl(project)}>View project</a>
   </div>
-  <div class="gallery">
+  {/* The screenshot is a big, obvious target, so it links to the project page too. It's a
+      duplicate of the title and "View project" links, so it's left out of the tab order and
+      hidden from screen readers, which already get those two. */}
+  <a class="gallery" href={projectUrl(project)} tabindex="-1" aria-hidden="true">
     {project.data.cover ? (
       <Picture
         class="shot"
@@ -39,7 +42,7 @@ const tags = projectTags(project)?.join(' · ');
         <span class="lbl">Screenshots coming soon</span>
       </div>
     )}
-  </div>
+  </a>
 </article>
 
 <style>
@@ -69,6 +72,12 @@ const tags = projectTags(project)?.join(' · ');
     text-decoration: none;
   }
 
+  .gallery {
+    display: block;
+  }
+
+  /* Hovering the screenshot underlines the title, so it's clear where the click goes. */
+  .proj:has(.gallery:hover) h3 a,
   h3 a:hover {
     text-decoration: underline;
     text-decoration-thickness: 3px;
