@@ -98,9 +98,6 @@ const framed = cover?.frame ?? true;
     text-decoration: none;
   }
 
-  /* Hovering the screenshot underlines the title, so it's clear where the click goes.
-     "View project" keeps its own hover from global.css. */
-  .proj:has(.gallery:hover) h3 a,
   h3 a:hover {
     text-decoration: underline;
     text-decoration-thickness: 3px;
@@ -191,23 +188,33 @@ const framed = cover?.frame ?? true;
     place-items: center;
   }
 
-  /* Hovering the screenshot: all the way up, 3% bigger, and the window's dots light up like a
-     Mac window's. */
-  .gallery:hover .window {
-    transform: translateY(-28%);
-    scale: 1.03;
-  }
+  /* Hovering the screenshot: all the way up, 3% bigger, the window's dots light up like a Mac
+     window's, and the title underlines so it's clear where the click goes ("View project" keeps
+     its own hover from global.css). Only where a real pointer can hover, so a tap on a phone
+     doesn't flash it, or leave it stuck on when you come back to the page. */
+  @media (hover: hover) and (pointer: fine) {
+    .proj:has(.gallery:hover) h3 a {
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
 
-  .gallery:hover .bar i:nth-child(1) {
-    background: #ff5f57;
-  }
+    .gallery:hover .window {
+      transform: translateY(-28%);
+      scale: 1.03;
+    }
 
-  .gallery:hover .bar i:nth-child(2) {
-    background: #febc2e;
-  }
+    .gallery:hover .bar i:nth-child(1) {
+      background: #ff5f57;
+    }
 
-  .gallery:hover .bar i:nth-child(3) {
-    background: #28c840;
+    .gallery:hover .bar i:nth-child(2) {
+      background: #febc2e;
+    }
+
+    .gallery:hover .bar i:nth-child(3) {
+      background: #28c840;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -217,12 +224,17 @@ const framed = cover?.frame ?? true;
     }
   }
 
-  /* One column on small screens: text, then the screenshot rising out of the rule. */
+  /* One column on small screens (phones, and narrow desktop windows): text, then the screenshot
+     rising out of the rule. Each row gets more space above it, so a screenshot reads as part of
+     the project above it, not the next one. The stage is shorter and the window starts near its
+     top, so there's little empty room between the text and the screenshot. The window rises only
+     a little as you scroll past, and hovering (where there's a mouse) grows it and lights the dots
+     without the extra rise, since there's no room for it. */
   @media (max-width: 820px) {
     .proj {
       grid-template-columns: minmax(0, 1fr);
-      gap: 20px;
-      padding-top: 40px;
+      gap: 32px;
+      padding-top: 72px;
     }
 
     /* Stacked, the text sits above the screenshot, so it doesn't need lining up with it. */
@@ -233,6 +245,28 @@ const framed = cover?.frame ?? true;
 
     .link-cta {
       margin-top: 8px;
+    }
+
+    .stage {
+      aspect-ratio: 16 / 7.7;
+    }
+
+    .window {
+      top: 12%;
+    }
+
+    .proj.is-risen .window {
+      transform: translateY(-8%);
+    }
+  }
+
+  @media (max-width: 820px) and (hover: hover) and (pointer: fine) {
+    .gallery:hover .window {
+      transform: none;
+    }
+
+    .proj.is-risen .gallery:hover .window {
+      transform: translateY(-8%);
     }
   }
 </style>
