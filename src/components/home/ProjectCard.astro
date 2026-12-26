@@ -327,9 +327,18 @@ const sizes = framed
   addEventListener('resize', queue);
   update();
 
-  // Turn the rise animation on only after the first frame has drawn with every row in place, so
-  // rows that are already above the middle on load don't animate up.
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => document.documentElement.classList.add('cards-ready'));
+  // Turn the rise animation on only once the page is showing with every row in place, so rows
+  // that are already above the middle don't animate up. That waits for pageshow, not just the
+  // first frame: on a reload, or going back to the page, the browser restores the scroll
+  // position around load, and rows placed before that would all slide up once it lands.
+  // pageshow also fires when the page comes back from the back/forward cache, so the rows are
+  // placed again then, without the animation, before it's turned back on.
+  const root = document.documentElement;
+  addEventListener('pageshow', () => {
+    root.classList.remove('cards-ready');
+    update();
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => root.classList.add('cards-ready'));
+    });
   });
 </script>
