@@ -163,6 +163,8 @@ const ratio = cover ? cover.src.height / cover.src.width : 10 / 16;
     clip-path: inset(-80px -80px 0 -80px);
   }
 
+  /* No transition until the script has placed every row, so rows already above the middle on load
+     start risen instead of animating up. */
   .window {
     position: absolute;
     left: calc((1 - var(--win-w)) * 50%);
@@ -173,6 +175,9 @@ const ratio = cover ? cover.src.height / cover.src.width : 10 / 16;
     background: var(--light);
     box-shadow: 0 -6px 30px rgb(0 0 0 / 0.22);
     transform-origin: 50% 100%;
+  }
+
+  :global(html.cards-ready) .window {
     transition: transform 0.9s var(--ease), scale 0.35s var(--ease);
   }
 
@@ -243,7 +248,7 @@ const ratio = cover ? cover.src.height / cover.src.width : 10 / 16;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .window,
+    :global(html.cards-ready) .window,
     .bar i {
       transition: none;
     }
@@ -313,4 +318,10 @@ const ratio = cover ? cover.src.height / cover.src.width : 10 / 16;
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   update();
+
+  // Turn the rise animation on only after the first frame has drawn with every row in place, so
+  // rows that are already above the middle on load don't animate up.
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => document.documentElement.classList.add('cards-ready'));
+  });
 </script>
