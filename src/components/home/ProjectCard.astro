@@ -168,14 +168,15 @@ const sizes = framed
     clip-path: inset(-80px -80px 0 -80px);
   }
 
-  /* No transition until the script has placed every row, so rows already above the middle on load
+  /* Same corner radius as the screenshots on project pages (Figure.astro and ProjectLayout.astro).
+     No transition until the script has placed every row, so rows already above the middle on load
      start risen instead of animating up. */
   .window {
     position: absolute;
     left: calc((1 - var(--win-w)) * 50%);
     top: calc(var(--rest-top) * 100%);
     width: calc(var(--win-w) * 100%);
-    border-radius: 7px;
+    border-radius: 6px;
     overflow: hidden;
     background: var(--light);
     box-shadow: 0 -6px 30px rgb(0 0 0 / 0.22);
