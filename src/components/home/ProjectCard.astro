@@ -300,9 +300,11 @@ const ratio = cover ? cover.src.height / cover.src.width : 10 / 16;
   // because browsers ignore that margin inside a frame.
   const rows = [...document.querySelectorAll<HTMLElement>('.proj')];
 
+  // All the reads, then all the writes, so the browser lays the page out once per update.
   const update = () => {
     const middle = window.innerHeight / 2;
-    for (const row of rows) row.classList.toggle('is-risen', row.getBoundingClientRect().top <= middle);
+    const tops = rows.map((row) => row.getBoundingClientRect().top);
+    rows.forEach((row, i) => row.classList.toggle('is-risen', tops[i] <= middle));
   };
 
   let queued = false;
