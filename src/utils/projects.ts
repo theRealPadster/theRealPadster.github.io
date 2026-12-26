@@ -3,9 +3,6 @@ import { getEntry, type CollectionEntry } from 'astro:content';
 type Project = CollectionEntry<'clientWork' | 'sideProjects'>;
 type CollectionName = Project['collection'];
 
-/** How a project's card shows on the home page. */
-export type CardSize = 'featured' | 'card';
-
 interface CollectionConfig {
   /** Must match the collection's folder in src/pages/. */
   base: string;
@@ -15,10 +12,10 @@ interface CollectionConfig {
   /** What projectTags is called in the project header. */
   tagsLabel: string;
   /**
-   * The order projects appear in, on the home page and for "Next project".
+   * The ids of the projects, in the order they appear on the home page and for "Next project".
    * Every project with a page must be listed here, or the build fails.
    */
-  projects: { id: string; size: CardSize }[];
+  projects: string[];
 }
 
 const collections: Record<CollectionName, CollectionConfig> = {
@@ -28,10 +25,10 @@ const collections: Record<CollectionName, CollectionConfig> = {
     url: '/#work',
     tagsLabel: 'Role',
     projects: [
-      { id: 'millbank-hardware', size: 'featured' },
-      { id: 'rotorcrew', size: 'featured' },
-      { id: 'crown-verity', size: 'featured' },
-      { id: 'raffi-jewellers', size: 'featured' },
+      'millbank-hardware',
+      'rotorcrew',
+      'crown-verity',
+      'raffi-jewellers',
     ],
   },
   sideProjects: {
@@ -40,27 +37,26 @@ const collections: Record<CollectionName, CollectionConfig> = {
     url: '/#projects',
     tagsLabel: 'Highlights',
     projects: [
-      { id: 'spicetify-marketplace', size: 'featured' },
-      { id: 'gridsmith', size: 'featured' },
-      { id: 'diffbot-api-node', size: 'featured' },
+      'spicetify-marketplace',
+      'gridsmith',
+      'diffbot-api-node',
     ],
   },
 };
 
-/** A collection's projects in home page order, optionally only one card size. */
-export function homeProjects(collection: CollectionName, size?: CardSize) {
-  const projects = collections[collection].projects;
-  return size ? projects.filter((p) => p.size === size) : projects;
+/** A collection's project ids, in home page order. */
+export function homeProjects(collection: CollectionName) {
+  return collections[collection].projects;
 }
 
 /** The project after this one in its collection's order, wrapping around to the first. */
 export async function nextProject(project: Project) {
   const list = collections[project.collection].projects;
-  const index = list.findIndex((p) => p.id === project.id);
+  const index = list.indexOf(project.id);
   if (index === -1) {
     throw new Error(`"${project.id}" isn't in the ${project.collection} list in src/utils/projects.ts`);
   }
-  const nextId = list[(index + 1) % list.length].id;
+  const nextId = list[(index + 1) % list.length];
   const next = await getEntry(project.collection, nextId);
   if (!next) throw new Error(`No ${project.collection} entry with id "${nextId}"`);
   return next;

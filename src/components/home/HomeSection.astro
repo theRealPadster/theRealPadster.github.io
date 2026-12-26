@@ -45,17 +45,10 @@ const { id, title, subtitle, theme = 'light' } = Astro.props;
     color: var(--light);
   }
 
-  /* The heading sits in the left three columns and stays in view while the section scrolls past.
-     Top and bottom padding match where the content starts and ends, so the heading lines up with
-     the first card when it starts sticking, and with the last card when it stops. The bottom is the
-     section's 64px padding plus the 40px of padding at the bottom of the last card, less 16px so the
-     heading's baseline (not its line box) lines up with the bottom of the last "View project" underline. */
+  /* The heading sits above the projects, and the projects get the full width. */
   .label {
-    grid-column: 1 / span 3;
-    padding: 96px 0 88px;
-    align-self: start;
-    position: sticky;
-    top: 24px;
+    grid-column: 1 / -1;
+    padding-top: 96px;
   }
 
   h2 {
@@ -67,21 +60,13 @@ const { id, title, subtitle, theme = 'light' } = Astro.props;
   }
 
   .content {
-    grid-column: 4 / -1;
-    padding: 96px 0 64px;
+    grid-column: 1 / -1;
+    padding: 40px 0 64px;
   }
 
-  /* On small screens the heading goes above the content and stops sticking. */
   @media (max-width: 820px) {
-    .label,
-    .content {
-      grid-column: 1 / -1;
-    }
-
     .label {
-      position: static;
       padding-top: 64px;
-      padding-bottom: 0;
     }
 
     .content {

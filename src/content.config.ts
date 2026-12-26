@@ -22,6 +22,9 @@ const projectSchema = ({ image }: SchemaContext) => z.object({
   cover: z.object({
     src: image(),
     alt: z.string(),
+    // On the home page, the cover sits in a browser window. Turn that off for a cover that's
+    // already a presented composite, like Gridsmith's phones on navy.
+    frame: z.boolean().default(true),
   }).optional(),
 });
 
