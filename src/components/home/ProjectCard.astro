@@ -220,9 +220,11 @@ const sizes = framed
     height: auto;
   }
 
-  /* Placeholder for a project without a cover yet, in the same window a screenshot would fill. */
+  /* Placeholder for a project without a cover yet, in the same window a screenshot would fill.
+     Its shape comes from --ratio (16:10, set in the frontmatter), the same value the text's
+     alignment uses. */
   .soon {
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 1 / var(--ratio);
     background: var(--dark);
     color: var(--light);
     display: grid;
