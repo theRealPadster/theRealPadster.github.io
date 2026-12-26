@@ -6,9 +6,8 @@ import { projectUrl, projectTags, projectTitleTransition } from '@utils/projects
 interface Props {
   id: string;
   collection: 'clientWork' | 'sideProjects';
-  size?: 'featured' | 'card';
 }
-const { id, size = 'featured', collection } = Astro.props;
+const { id, collection } = Astro.props;
 
 const project = await getEntry(collection, id);
 if (!project) throw new Error(`No ${collection} entry with id "${id}"`);
@@ -18,7 +17,7 @@ const cover = project.data.cover;
 // A cover that's already a presented composite (Gridsmith's phones on navy) skips the window.
 const framed = cover?.frame ?? true;
 ---
-<article class:list={['proj', 'haspage', size]}>
+<article class="proj">
   <div class="text">
     {tags && <div class="lbl">{tags}</div>}
     <h3 style={projectTitleTransition(project)}><a href={projectUrl(project)}>{project.data.title}</a></h3>

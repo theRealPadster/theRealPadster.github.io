@@ -5,8 +5,7 @@ import HomeSection from '@components/home/HomeSection.astro';
 import ProjectCard from '@components/home/ProjectCard.astro';
 import { homeProjects } from '@utils/projects';
 
-// The order and card sizes live in src/utils/projects.ts, which "Next project" also follows.
-const clientCards = homeProjects('clientWork', 'card');
+// The order lives in src/utils/projects.ts, which "Next project" also follows.
 ---
 
 <BaseLayout>
@@ -21,42 +20,17 @@ const clientCards = homeProjects('clientWork', 'card');
 		id="work"
 		title="Work"
 	>
-		{homeProjects('clientWork', 'featured').map(({ id }) => (
+		{homeProjects('clientWork').map((id) => (
 			<ProjectCard collection="clientWork" id={id} />
 		))}
-
-		{clientCards.length > 0 && (
-			<div class="pair">
-				{clientCards.map(({ id }) => (
-					<ProjectCard collection="clientWork" id={id} size="card" />
-				))}
-			</div>
-		)}
 	</HomeSection>
 	<HomeSection
 		id="projects"
 		title="Projects"
 		theme="accent"
 	>
-		{homeProjects('sideProjects').map(({ id, size }) => (
-			<ProjectCard collection="sideProjects" id={id} size={size} />
+		{homeProjects('sideProjects').map((id) => (
+			<ProjectCard collection="sideProjects" id={id} />
 		))}
 	</HomeSection>
 </BaseLayout>
-
-<style>
-	/* Two project cards side by side, with a heavy rule above them. */
-	.pair {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 24px;
-		padding: 40px 0;
-		border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
-	}
-
-	@media (max-width: 820px) {
-		.pair {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>
