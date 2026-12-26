@@ -71,6 +71,9 @@ const sizes = framed
      - --stage-ratio: the screenshot area's height as a share of its width.
      - --rest-top: where the window's top sits at rest, as a share of that height.
      - --rise: how far the scroll raises the window, as a share of the window's own height.
+     - --hover-rise: how far hovering raises it: twice --rise, so all the way up.
+     - --lift: how far the window is raised right now. 0 at rest, --rise once the row has risen,
+       and --hover-rise on hover. It's the one thing the window's transform reads.
      - --win-w and --bar-h: the window's width as a share of the area, and its bar's height.
      - --ratio: the cover's height as a share of its width, set per card in the markup.
      .proj is a size container, so the text column can work out the screenshot column's width
@@ -83,6 +86,7 @@ const sizes = framed
     --stage-ratio: 0.6;
     --rest-top: 0.34;
     --rise: 0.14;
+    --hover-rise: calc(var(--rise) * 2);
     --win-w: 0.9;
     --bar-h: 22px;
     container-type: inline-size;
@@ -181,6 +185,7 @@ const sizes = framed
     background: var(--light);
     box-shadow: 0 -6px 30px rgb(0 0 0 / 0.22);
     transform-origin: 50% 100%;
+    transform: translateY(calc(var(--lift, 0) * -100%));
   }
 
   :global(html.cards-ready) .window {
@@ -188,8 +193,8 @@ const sizes = framed
   }
 
   /* Raised by --rise once the row passes the middle of the screen (the script below). */
-  .proj.is-risen .window {
-    transform: translateY(calc(var(--rise) * -100%));
+  .proj.is-risen {
+    --lift: var(--rise);
   }
 
   .bar {
@@ -236,7 +241,7 @@ const sizes = framed
     }
 
     .gallery:hover .window {
-      transform: translateY(-28%);
+      --lift: var(--hover-rise);
       scale: 1.03;
     }
 
@@ -265,7 +270,7 @@ const sizes = framed
 
     .proj .window,
     .proj .gallery:hover .window {
-      transform: translateY(calc(var(--rise) * -100%));
+      --lift: var(--rise);
       scale: none;
     }
   }
@@ -275,12 +280,14 @@ const sizes = framed
      the project above it, not the next one. The stage is shorter and the window starts near its
      top, so there's little empty room between the text and the screenshot. The window rises only
      a little as you scroll past, and hovering (where there's a mouse) grows it and lights the dots
-     without the extra rise, since there's no room for it. */
+     without the extra rise, since there's no room for it: --hover-rise is wherever --lift already
+     is. */
   @media (max-width: 820px) {
     .proj {
       --stage-ratio: 0.48125;
       --rest-top: 0.12;
       --rise: 0.08;
+      --hover-rise: var(--lift, 0);
       grid-template-columns: minmax(0, 1fr);
       gap: 32px;
       padding-top: 72px;
@@ -297,15 +304,6 @@ const sizes = framed
     }
   }
 
-  @media (max-width: 820px) and (hover: hover) and (pointer: fine) {
-    .gallery:hover .window {
-      transform: none;
-    }
-
-    .proj.is-risen .gallery:hover .window {
-      transform: translateY(calc(var(--rise) * -100%));
-    }
-  }
 </style>
 
 <script>
