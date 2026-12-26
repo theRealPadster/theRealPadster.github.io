@@ -1,6 +1,6 @@
 # theRealPadster.github.io
 
-My personal site and portfolio. Built with Astro, hosted on GitHub Pages.
+My personal site and portfolio. Built with Astro, hosted on GitHub Pages. Every push to `main` builds and deploys the site (`.github/workflows/deploy.yml`), and the workflow can also be run by hand from the Actions tab.
 
 Uses Node 26 (see `.nvmrc`) and pnpm.
 
@@ -20,24 +20,29 @@ Run from the root of the project:
 
 ```text
 /
+├── .github/workflows/          deploy to GitHub Pages
 ├── public/                     favicons, robots.txt
 ├── src/
-│   ├── components/
+│   ├── components/             head, nav, and footer
 │   │   ├── home/               home page sections and project cards
-│   │   └── projects/           project page header and next project link
+│   │   └── projects/           project page header, figures, and next project link
 │   ├── content/
-│   │   ├── client-work/        one Markdown file per project
+│   │   ├── client-work/        one MDX file per project, with its images in a folder beside it
 │   │   └── side-projects/
 │   ├── layouts/
 │   ├── pages/
 │   │   ├── index.astro
+│   │   ├── 404.astro
 │   │   ├── work/[slug].astro       client work, from content/client-work
-│   │   └── projects/[slug].astro   side projects, from content/side-projects
+│   │   ├── projects/[slug].astro   side projects, from content/side-projects
+│   │   └── og/[...slug].png.ts     social share images, for home and each project
 │   ├── styles/global.css
-│   ├── utils/projects.ts
+│   ├── utils/
+│   │   ├── links.ts            contact links, for the nav, hero, and footer
+│   │   └── projects.ts         project order and URLs
 │   └── content.config.ts       fields for each collection
 ├── astro.config.mjs
 └── package.json
 ```
 
-Each Markdown file in `src/content/` gets its own page. Which projects show on the home page, and in what order, is set in `src/utils/projects.ts`. The "Next project" links follow the same order.
+Each MDX file in `src/content/` gets its own page, and can use the figure components in `src/components/projects/` without importing them. Which projects show on the home page, and in what order, is set in `src/utils/projects.ts`. The "Next project" links follow the same order.
