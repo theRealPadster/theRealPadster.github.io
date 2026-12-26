@@ -253,10 +253,20 @@ const sizes = framed
     }
   }
 
+  /* With reduced motion, every window sits already risen and stays put: no rise as rows pass the
+     middle of the screen, and no lift or growth on hover, since a snap without a transition is
+     still motion. The text still lines up, since it's lined up with the risen window, and the
+     dots still light up on hover. */
   @media (prefers-reduced-motion: reduce) {
     :global(html.cards-ready) .window,
     .bar i {
       transition: none;
+    }
+
+    .proj .window,
+    .proj .gallery:hover .window {
+      transform: translateY(calc(var(--rise) * -100%));
+      scale: none;
     }
   }
 
