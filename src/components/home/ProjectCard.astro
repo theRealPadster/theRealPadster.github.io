@@ -14,6 +14,9 @@ const project = await getEntry(collection, id);
 if (!project) throw new Error(`No ${collection} entry with id "${id}"`);
 
 const tags = projectTags(project)?.join(' · ');
+const cover = project.data.cover;
+// A cover that's already a presented composite (Gridsmith's phones on navy) skips the window.
+const framed = cover?.frame ?? true;
 ---
 <article class:list={['proj', 'haspage', size]}>
   <div class="text">
@@ -27,37 +30,60 @@ const tags = projectTags(project)?.join(' · ');
       duplicate of the title and "View project" links, so it's left out of the tab order and
       hidden from screen readers, which already get those two. */}
   <a class="gallery" href={projectUrl(project)} tabindex="-1" aria-hidden="true">
-    {project.data.cover ? (
-      <Picture
-        class="shot"
-        formats={['avif', 'webp']}
-        fallbackFormat='jpg'
-        src={project.data.cover.src}
-        alt={project.data.cover.alt}
-        widths={[480, 720, 960, 1200]}
-        sizes="(max-width: 820px) 100vw, 580px"
-      />
-    ) : (
-      <div class="shot" aria-hidden="true">
-        <span class="lbl">Screenshots coming soon</span>
+    <div class="stage">
+      <div class:list={['window', { bare: !framed }]}>
+        {framed && <div class="bar"><i></i><i></i><i></i></div>}
+        {cover ? (
+          <Picture
+            class="shot"
+            formats={['avif', 'webp']}
+            fallbackFormat='jpg'
+            src={cover.src}
+            alt={cover.alt}
+            widths={[480, 720, 960, 1200]}
+            sizes="(max-width: 820px) calc(100vw - 48px), 620px"
+          />
+        ) : (
+          <div class="shot soon" aria-hidden="true">
+            <span class="lbl">Screenshots coming soon</span>
+          </div>
+        )}
       </div>
-    )}
+    </div>
   </a>
 </article>
 
 <style>
-  /* Featured row: text on the left, screenshot on the right, with a heavy rule between rows. */
+  /* Each row has a rule under it, and its screenshot rises out of that rule: a browser window,
+     partly hidden below the line at rest. As the row passes the middle of the screen it rises
+     halfway (the script below), and hovering the screenshot slides it up the rest of the way and
+     grows it slightly. The text sits beside it, vertically centred. */
   .proj {
+    --rule: color-mix(in srgb, currentColor 25%, transparent);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    padding: 40px 0;
-    border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+    align-items: end;
+    padding-top: 56px;
+    border-bottom: 1px solid var(--rule);
   }
 
   .proj:first-child {
-    border-top: 0;
     padding-top: 0;
+  }
+
+  /* The text spans the row's full height, so both of its ends line up from row to row, however
+     long the description is. The label starts level with the top of the screenshot's window once
+     the scroll has raised it halfway (--text-top, measured by the script below), and "View
+     project" sits just above the rule. The description and stack fill the space between. */
+  .text {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: var(--text-top, 0px);
+    padding-bottom: 22px;
   }
 
   h3 {
@@ -72,11 +98,8 @@ const tags = projectTags(project)?.join(' · ');
     text-decoration: none;
   }
 
-  .gallery {
-    display: block;
-  }
-
-  /* Hovering the screenshot underlines the title, so it's clear where the click goes. */
+  /* Hovering the screenshot underlines the title, so it's clear where the click goes.
+     "View project" keeps its own hover from global.css. */
   .proj:has(.gallery:hover) h3 a,
   h3 a:hover {
     text-decoration: underline;
@@ -89,74 +112,177 @@ const tags = projectTags(project)?.join(' · ');
     margin: 0 0 12px;
   }
 
-  /* The stack line under the description. The margin keeps a gap above "View project"
-     when the text is as tall as the screenshot. */
   .code {
     font-size: 12px;
     margin-bottom: 12px;
-  }
-
-  /* The text column stretches to the screenshot's height, and "View project" sits at its
-     bottom, level with the bottom of the image. It uses the shared .link-cta style in global.css. */
-  .text {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
   }
 
   .link-cta {
     margin-top: auto;
   }
 
-  /* Placeholder for a project without a cover yet, in the same box a screenshot would fill. */
-  .shot {
+  .gallery {
+    display: block;
+  }
+
+  /* The stage is clipped only at the bottom, at the rule, so the window disappears into the line
+     while its shadow, and its hover growth, can still spread past the top and sides. */
+  .stage {
     position: relative;
+    aspect-ratio: 16 / 9.6;
+    max-width: 100%;
+    clip-path: inset(-80px -80px 0 -80px);
+  }
+
+  .window {
+    position: absolute;
+    left: 5%;
+    top: 34%;
+    width: 90%;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--light);
+    box-shadow: 0 -6px 30px rgb(0 0 0 / 0.22);
+    transform-origin: 50% 100%;
+    transition: transform 0.9s var(--ease), scale 0.35s var(--ease);
+  }
+
+  /* Halfway up once the row passes the middle of the screen (the script below). If this changes,
+     change RISE_SHARE in the script to match. */
+  .proj.is-risen .window {
+    transform: translateY(-14%);
+  }
+
+  /* A composite cover fills the stage's width instead of sitting in a window. */
+  .window.bare {
+    left: 0;
+    width: 100%;
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 22px;
+    padding: 0 11px;
+    background: color-mix(in srgb, var(--dark) 8%, var(--light));
+  }
+
+  .bar i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--dark) 20%, var(--light));
+    transition: background 0.25s ease;
+  }
+
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Placeholder for a project without a cover yet, in the same window a screenshot would fill. */
+  .soon {
     aspect-ratio: 16 / 10;
-    /* Same as the screenshots on project pages. */
-    border-radius: 6px;
     background: var(--dark);
     color: var(--light);
     display: grid;
     place-items: center;
   }
 
-  /* A real cover fills the same 16:10 box, cropped from the top so tall screenshots show the top of the page. */
-  img.shot {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: cover;
-    object-position: top;
+  /* Hovering the screenshot: all the way up, 3% bigger, and the window's dots light up like a
+     Mac window's. */
+  .gallery:hover .window {
+    transform: translateY(-28%);
+    scale: 1.03;
   }
 
-  /* Card size: one of a pair side by side, with the screenshot on top and smaller type.
-     The rule above the pair comes from the .pair wrapper in index.astro. */
-  .card {
-    grid-template-columns: 1fr;
-    gap: 0;
-    padding: 0;
-    border-top: 0;
+  .gallery:hover .bar i:nth-child(1) {
+    background: #ff5f57;
   }
 
-  .card .gallery {
-    order: -1;
-    margin-bottom: 16px;
+  .gallery:hover .bar i:nth-child(2) {
+    background: #febc2e;
   }
 
-  .card h3 {
-    font-size: 30px;
-    letter-spacing: -0.03em;
-    margin: 6px 0 8px;
+  .gallery:hover .bar i:nth-child(3) {
+    background: #28c840;
   }
 
-  .card p {
-    margin: 0 0 10px;
+  @media (prefers-reduced-motion: reduce) {
+    .window,
+    .bar i {
+      transition: none;
+    }
   }
 
-  /* One column on small screens: text, then screenshot. */
+  /* One column on small screens: text, then the screenshot rising out of the rule. */
   @media (max-width: 820px) {
     .proj {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+      padding-top: 40px;
+    }
+
+    /* Stacked, the text sits above the screenshot, so it doesn't need lining up with it. */
+    .text {
+      padding-top: 0;
+      padding-bottom: 0;
+    }
+
+    .link-cta {
+      margin-top: 8px;
     }
   }
 </style>
+
+<script>
+  // A row's screenshot animates halfway up once the row's top passes the middle of the screen
+  // on the way down, and stays up while it's above the middle. Scrolling back up, it sinks again
+  // as the row drops back below the middle. Hovering the screenshot takes it the rest of the way.
+  // This measures the rows on scroll rather than using an IntersectionObserver with a margin,
+  // because browsers ignore that margin inside a frame.
+  const rows = [...document.querySelectorAll<HTMLElement>('.proj')];
+
+  const update = () => {
+    const middle = window.innerHeight / 2;
+    for (const row of rows) row.classList.toggle('is-risen', row.getBoundingClientRect().top <= middle);
+  };
+
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  update();
+
+  // Line each row's label up with the top of its window once the scroll has raised it halfway.
+  // offsetTop and offsetHeight ignore the rise's transform, so this is the window's resting top
+  // less the 14% of its height that the scroll raises it (the -14% in the CSS). The windows
+  // differ slightly in height, since the covers do, so each row is measured, again once its
+  // image has loaded and on resize.
+  const RISE_SHARE = 0.14;
+
+  const alignText = () => {
+    for (const row of rows) {
+      const win = row.querySelector<HTMLElement>('.window');
+      const text = row.querySelector<HTMLElement>('.text');
+      if (!win || !text) continue;
+      text.style.setProperty('--text-top', `${Math.max(0, win.offsetTop - RISE_SHARE * win.offsetHeight)}px`);
+    }
+  };
+
+  document.querySelectorAll<HTMLImageElement>('.window img').forEach((img) => {
+    if (!img.complete) img.addEventListener('load', alignText);
+  });
+  addEventListener('resize', alignText);
+  alignText();
+</script>
