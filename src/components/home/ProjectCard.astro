@@ -1,7 +1,7 @@
 ---
 import { getEntry } from 'astro:content';
 import { Picture } from 'astro:assets';
-import { projectUrl, projectTags, projectTitleTransition } from '@utils/projects';
+import { projectUrl, projectTags, projectTitleTransition, projectCoverTransition } from '@utils/projects';
 
 interface Props {
   id: string;
@@ -47,6 +47,7 @@ const sizes = framed
             fallbackFormat='jpg'
             src={cover.src}
             alt={cover.alt}
+            style={projectCoverTransition(project)}
             widths={[480, 720, 960, 1200, 1440]}
             sizes={sizes}
           />
