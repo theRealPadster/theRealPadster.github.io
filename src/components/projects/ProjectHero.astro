@@ -3,7 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import {
   projectTags,
   projectTagsLabel,
-  projectYears,
+  projectDates,
   projectTitleTransition,
   liveUrlLabel,
 } from '@utils/projects';
@@ -25,8 +25,8 @@ const tags = projectTags(project);
   <div class="specs">
     <dl>
       <div>
-        <dt class="lbl">Years</dt>
-        <dd>{projectYears(project)}</dd>
+        <dt class="lbl">Dates</dt>
+        <dd>{projectDates(project)}</dd>
       </div>
       {tags && tags.length > 0 && (
         <div>

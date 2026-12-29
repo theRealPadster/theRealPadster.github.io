@@ -90,9 +90,29 @@ export function projectTagsLabel(project: Project) {
   return collections[project.collection].tagsLabel;
 }
 
-/** The project's dates, such as "2023–2025", or "2023–Present" while it's ongoing. */
-export function projectYears(project: Project) {
-  return `${project.data.startYear}–${project.data.endYear ?? 'Present'}`;
+/** Formats a date string like "2023-06" or "2025" into a human-readable format. */
+export function formatDateString(dateString: string) {
+  const [year, month] = dateString.split('-');
+
+  // If no month, we just display the year
+  if (month === undefined) {
+    return year;
+  }
+
+  return new Date(
+    Number(year), Number(month) - 1
+  ).toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric'
+  });
+}
+
+/** The project's dates, such as "2023 – 2025", or "Sep 2023 – Present" while it's ongoing. */
+export function projectDates(project: Project) {
+  const startDateString = formatDateString(project.data.startDate);
+  const endDateString = project.data.endDate ? formatDateString(project.data.endDate) : null;
+
+  return `${startDateString} – ${endDateString ?? 'Present'}`;
 }
 
 /**
