@@ -51,3 +51,8 @@ const imageUrl = new URL(image, Astro.site);
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={imageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
+
+<!-- Cloudflare Web Analytics, on the live site only, so local visits aren't counted. -->
+{import.meta.env.PROD && (
+  <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0f7635f46d844656a9996fd9665366a5"}'></script>
+)}

@@ -20,6 +20,6 @@
 
 ## Hosting
 
-- [ ] Move the site to isaacmaier.ca: DNS on Cloudflare (DNS-only records pointing at GitHub Pages), the custom domain in the Pages settings, and `site` in `astro.config.mjs`.
-- [ ] Add Cloudflare Web Analytics (free, a script tag in `BaseHead.astro`).
+- [x] Move the site to isaacmaier.ca: DNS on Cloudflare (DNS-only records pointing at GitHub Pages), the custom domain in the Pages settings, and `site` in `astro.config.mjs`.
+- [x] Add Cloudflare Web Analytics (free, a script tag in `BaseHead.astro`).
 - [ ] Maybe a "Source on GitHub" link next to the copyright. 
