@@ -106,14 +106,13 @@ export function formatDateString(dateString: string) {
   return new Date(
     Number(year), Number(month) - 1
   ).toLocaleDateString('en-US', {
-    // month: '2-digit',
     month: 'short',
     year: 'numeric'
   });
 }
 
-/** The project's dates, such as "2023–2025", or "2023–Present" while it's ongoing. */
-export function projectYears(project: Project) {
+/** The project's dates, such as "2023 – 2025", or "Sep 2023 – Present" while it's ongoing. */
+export function projectDates(project: Project) {
   const startDate = formatDateString(project.data.startDate);
   const endDate = project.data.endDate ? formatDateString(project.data.endDate) : null;
   const startDateString = startDate;
