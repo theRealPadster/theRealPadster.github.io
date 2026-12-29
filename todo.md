@@ -16,7 +16,7 @@
 
 ## Build
 
-- [ ] Month formatting for dates. `projectYears()` only prints years.
+- [x] Month formatting for dates. `projectYears()` only prints years.
 
 ## Hosting
 
