@@ -94,13 +94,9 @@ export function projectTagsLabel(project: Project) {
 export function formatDateString(dateString: string) {
   const [year, month] = dateString.split('-');
 
-  // If no month, leave it out of the formatted string.
+  // If no month, we just display the year
   if (month === undefined) {
-    return new Date(
-      Number(year), 0
-    ).toLocaleDateString('en-US', {
-      year: 'numeric'
-    });
+    return year;
   }
 
   return new Date(
