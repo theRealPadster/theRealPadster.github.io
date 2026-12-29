@@ -34,8 +34,10 @@ function titleSize(title: string) {
 	return wraps ? Math.min(size, 148) : size;
 }
 
-export const GET: APIRoute = async ({ props }) => {
+export const GET: APIRoute = async ({ props, site }) => {
 	const { title, subtitle, titleWidth = 1050 } = props as { title: string; subtitle: string; titleWidth?: number };
+	// The domain in the corner, from `site` in astro.config.mjs.
+	const domain = site?.host ?? '';
 
 	const [font900, font700, font500] = await Promise.all([
 		fs.promises.readFile('node_modules/@fontsource/hanken-grotesk/files/hanken-grotesk-latin-900-normal.woff'),
@@ -56,7 +58,7 @@ export const GET: APIRoute = async ({ props }) => {
 			</div>
 			<div style="display: flex; flex-wrap: wrap; width: ${titleWidth}px; margin: 52px 0 0 -10px; font-size: ${titleSize(title)}px; font-weight: 900; line-height: 0.82; letter-spacing: -0.055em; text-shadow: 6px 6px 0 ${colours.dark};">${title}</div>
 			<div style="display: flex; position: absolute; left: 78px; bottom: 64px; font-size: 34px; font-weight: 500;">${subtitle}</div>
-			<div style="display: flex; position: absolute; right: 80px; bottom: 64px; font-size: 26px; font-weight: 700; color: ${colours.accent};">therealpadster.github.io</div>
+			<div style="display: flex; position: absolute; right: 80px; bottom: 64px; font-size: 26px; font-weight: 700; color: ${colours.accent};">${domain}</div>
 		</div>`,
 		width: 1200,
 		height: 630,

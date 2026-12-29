@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://therealpadster.github.io/sitemap-index.xml
+Sitemap: https://isaacmaier.ca/sitemap-index.xml
