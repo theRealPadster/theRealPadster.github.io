@@ -113,10 +113,8 @@ export function formatDateString(dateString: string) {
 
 /** The project's dates, such as "2023 – 2025", or "Sep 2023 – Present" while it's ongoing. */
 export function projectDates(project: Project) {
-  const startDate = formatDateString(project.data.startDate);
-  const endDate = project.data.endDate ? formatDateString(project.data.endDate) : null;
-  const startDateString = startDate;
-  const endDateString = endDate;
+  const startDateString = formatDateString(project.data.startDate);
+  const endDateString = project.data.endDate ? formatDateString(project.data.endDate) : null;
 
   return `${startDateString} – ${endDateString ?? 'Present'}`;
 }
