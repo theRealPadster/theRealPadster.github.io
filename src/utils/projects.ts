@@ -104,6 +104,11 @@ export function projectTitleTransition(project: Project) {
   return `view-transition-name: title-${project.collection}-${project.id}`;
 }
 
+/** The same for a project's card screenshot and its page's cover. */
+export function projectCoverTransition(project: Project) {
+  return `view-transition-name: cover-${project.collection}-${project.id}`;
+}
+
 /** Link text that names where liveUrl goes: GitHub, npm, or a regular site. */
 export function liveUrlLabel(url: string) {
   const host = new URL(url).hostname.replace(/^www\./, '');

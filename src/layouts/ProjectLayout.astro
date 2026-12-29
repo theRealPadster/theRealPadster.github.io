@@ -5,7 +5,7 @@ import { Picture } from 'astro:assets';
 import ProjectHero from '@components/projects/ProjectHero.astro';
 import NextProject from '@components/projects/NextProject.astro';
 import Zoomable from '@components/projects/Zoomable.astro';
-import { projectOgImage } from '@utils/projects';
+import { projectOgImage, projectCoverTransition } from '@utils/projects';
 
 interface Props {
   project: CollectionEntry<'clientWork' | 'sideProjects'>;
@@ -34,6 +34,7 @@ const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
               fallbackFormat='jpg'
               src={project.data.cover.src}
               alt={project.data.cover.alt}
+              style={projectCoverTransition(project)}
               widths={[640, 960, 1200, 1600, 2400]}
               sizes="(max-width: 1248px) calc(100vw - 48px), 1200px"
               loading="eager"
