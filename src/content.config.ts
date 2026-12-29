@@ -14,8 +14,9 @@ const projectSchema = ({ image }: SchemaContext) => z.object({
   description: z.string(),
   // tags: z.array(z.string()).optional(),
   stack: z.array(z.string()).optional(),
-  startDate: z.coerce.string().regex(/^\d{4}(-\d{2})?$/),
-  endDate: z.coerce.string().regex(/^\d{4}(-\d{2})?$/).optional(),
+  // A year, or a year and month, such as 2026 or 2026-09.
+  startDate: z.coerce.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/),
+  endDate: z.coerce.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/).optional(),
   liveUrl: z.url().optional(),
   // A screenshot for the home page card and the top of the project page. The path is relative
   // to the Markdown file, such as ./rotorcrew/cover.png. image() fails the build if it's missing.
