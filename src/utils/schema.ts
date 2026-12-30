@@ -13,6 +13,10 @@ export type PageSchema = WithContext<Exclude<Thing, string>>;
  * page, and the shared @id tells search engines they're all the same person.
  */
 export function person(site: URL | undefined): Person {
+  // Astro.site is undefined if astro.config.mjs has no `site`, and the addresses below need it.
+  if (!site) {
+    throw new Error('Structured data needs the site address: set `site` in astro.config.mjs.');
+  }
   return {
     '@type': 'Person',
     // A fixed address for "me" on this site, not a page.
