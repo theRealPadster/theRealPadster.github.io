@@ -1,11 +1,14 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
 import type { CollectionEntry } from 'astro:content';
-import { Picture } from 'astro:assets';
+import { Picture, getImage } from 'astro:assets';
 import ProjectHero from '@components/projects/ProjectHero.astro';
 import NextProject from '@components/projects/NextProject.astro';
 import Zoomable from '@components/projects/Zoomable.astro';
+import type { Article, WithContext } from 'schema-dts';
 import { projectOgImage } from '@utils/projects';
+import { person } from '@utils/schema';
+import { me } from '@utils/site';
 
 interface Props {
   project: CollectionEntry<'clientWork' | 'sideProjects'>;
@@ -13,13 +16,29 @@ interface Props {
 const { project } = Astro.props;
 // Describes what's in the share image, such as "Rotorcrew, client work by Isaac Maier".
 const kind = project.collection === 'clientWork' ? 'client work' : 'a side project';
-const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
+const imageAlt = `${project.data.title}, ${kind} by ${me.name}`;
+// The article's image for search engines: the cover screenshot, since it shows what the page is
+// about, as a 1200px-wide JPEG (the width Google asks for). Projects without one get the share card.
+const coverImage = project.data.cover
+  && await getImage({ src: project.data.cover.src, width: 1200, format: 'jpg' });
+const articleImage = new URL(coverImage ? coverImage.src : projectOgImage(project), Astro.site).href;
+// The case study is an article I wrote. No datePublished, since the write-ups don't have one,
+// and the project's own dates mean something else. BaseHead adds the url.
+const schema: WithContext<Article> = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: project.data.title,
+  description: project.data.description,
+  image: articleImage,
+  author: person(Astro.site),
+};
 ---
 <BaseLayout
   title={project.data.title}
   description={project.data.description}
   image={projectOgImage(project)}
   imageAlt={imageAlt}
+  schema={schema}
   navTheme="light"
 >
   <div class="band">

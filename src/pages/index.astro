@@ -4,14 +4,20 @@ import Hero from '@components/home/Hero.astro';
 import HomeSection from '@components/home/HomeSection.astro';
 import ProjectCard from '@components/home/ProjectCard.astro';
 import { homeProjects } from '@utils/projects';
+import { person } from '@utils/schema';
+import { me } from '@utils/site';
 
 // The order lives in src/utils/projects.ts, which "Next project" also follows.
 ---
 
-<BaseLayout>
+<BaseLayout schema={{
+	'@context': 'https://schema.org',
+	'@type': 'ProfilePage',
+	mainEntity: person(Astro.site),
+}}>
 	<Hero
 		greeting="Hey there, I’m"
-		name="Isaac Maier"
+		name={me.name}
 		lede="I’m a full-stack developer and dev team lead with over eight years of experience building online stores, portals, and websites end to end, from the CMS and server to the front end."
 		location="Waterloo, ON"
 		stack={['TypeScript', 'Node', 'Statamic', 'Claude Code']}

@@ -4,6 +4,7 @@ import { satoriAstroOG } from "satori-astro";
 import { html } from "satori-html";
 import fs from "fs";
 import { projectSection, projectUrl } from '@utils/projects';
+import { me } from '@utils/site';
 
 export async function getStaticPaths() {
 	const allProjects = await Promise.all([
@@ -14,11 +15,18 @@ export async function getStaticPaths() {
 	// The home page narrows the title so "Isaac" and "Maier" stack on two lines, like the home hero.
 	const home = {
 		params: { slug: 'home' },
-		props: { title: 'Isaac Maier', subtitle: 'Full-stack developer', titleWidth: 620 },
+		props: {
+			title: me.name,
+			subtitle: me.jobTitle,
+			titleWidth: 620,
+		},
 	};
   return [home, ...allProjects.flat().map(project => ({
     params: { slug: projectUrl(project) },
-    props: { title: project.data.title, subtitle: `Isaac Maier · ${projectSection(project)}` },
+    props: {
+			title: project.data.title,
+			subtitle: `${me.name} · ${projectSection(project)}`,
+		},
   }))];
 }
 

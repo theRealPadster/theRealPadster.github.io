@@ -1,5 +1,6 @@
 ---
 import { socialLinks } from '@utils/links';
+import { me } from '@utils/site';
 
 interface Props {
   /** Match whatever sits under the nav: dark over the home hero, light on project pages. */
@@ -12,7 +13,7 @@ const { theme = 'dark', contactHref = '#contact' } = Astro.props;
 <header class:list={['band', 'site-nav', theme]}>
   <div class="inner">
     <nav aria-label="Main">
-      <a class="logo" href="/" aria-label="Isaac Maier, home">
+      <a class="logo" href="/" aria-label={`${me.name}, home`}>
         <span class="y">I</span><span>M</span><span></span><span class="k"></span>
       </a>
       <div class="end">
