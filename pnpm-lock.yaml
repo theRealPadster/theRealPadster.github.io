@@ -200,6 +200,9 @@ importers:
       astro:
         specifier: ^7.5.1
         version: 7.5.1(@types/node@26.6.12)(yaml@2.9.1)
+      astro-seo-schema:
+        specifier: ^7.0.5
+        version: 7.0.5(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(schema-dts@1.1.5)
       photoswipe:
         specifier: ^5.4.4
         version: 5.4.4
@@ -209,6 +212,9 @@ importers:
       satori-html:
         specifier: ^0.3.2
         version: 0.3.2
+      schema-dts:
+        specifier: ^1.1.5
+        version: 1.1.5
       sharp:
         specifier: ^0.35.6
         version: 0.35.6(@types/node@26.6.12)
@@ -803,6 +809,12 @@ packages:
     peerDependencies:
       astro: '>=5.0.0'
 
+  astro-seo-schema@7.0.5:
+    resolution: {integrity: sha512-F15n86WgiE1gah/rJJRsDiPJLywqDcnzYOX7j0RI/lTZRXl1M/VgICCaFNEpyO0tn4Z8m58fW4BGbpe82aoMGg==}
+    peerDependencies:
+      astro: ^7.0.0
+      schema-dts: ^1.1.0
+
   astro@7.5.1:
     resolution: {integrity: sha512-YwXovWCV3QKNwAifNMKqqi1SXJ2kcOcdwIEi2k95GlqcmGK1YxOuzkQacAcLqt8qdNiZh7grRHYOGyteX1VITQ==}
     engines: {node: '>=22.23.4', npm: '>=9.6.5', pnpm: '>=7.1.0'}
@@ -1327,6 +1339,9 @@ packages:
   sax@1.6.1:
     resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
     engines: {node: '>=11.0.0'}
+
+  schema-dts@1.1.5:
+    resolution: {integrity: sha512-RJr9EaCmsLzBX2NDiO5Z3ux2BVosNZN5jo0gWgsyKvxKIUL5R3swNvoorulAeL9kLB0iTSX7V6aokhla2m7xbg==}
 
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
@@ -2088,6 +2103,11 @@ snapshots:
       astro: 7.5.1(@types/node@26.6.12)(yaml@2.9.1)
       preact: 10.28.2
 
+  astro-seo-schema@7.0.5(astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1))(schema-dts@1.1.5):
+    dependencies:
+      astro: 7.5.1(@types/node@26.6.12)(yaml@2.9.1)
+      schema-dts: 1.1.5
+
   astro@7.5.1(@types/node@26.6.12)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
@@ -2658,6 +2678,8 @@ snapshots:
       '@bruits/satteri-win32-x64-msvc': 0.11.7
 
   sax@1.6.1: {}
+
+  schema-dts@1.1.5: {}
 
   semver@7.8.6: {}
 
