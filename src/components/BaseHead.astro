@@ -2,6 +2,7 @@
 import '@styles/global.css';
 import { Schema } from 'astro-seo-schema';
 import type { PageSchema } from '@utils/schema';
+import { me } from '@utils/site';
 
 interface Props {
   title?: string;
@@ -18,11 +19,11 @@ const {
   title,
   description = 'Full-stack developer and dev team lead with over eight years of experience building online stores, portals, and websites end to end, from the CMS and server to the front end.',
   image = '/og/home.png',
-  imageAlt = 'Isaac Maier, full-stack developer',
+  imageAlt = `${me.name}, ${me.jobTitle.toLowerCase()}`,
   schema,
 } = Astro.props;
 
-const fullTitle = title ? `${title} | Isaac Maier` : 'Isaac Maier | Full-stack developer';
+const fullTitle = title ? `${title} | ${me.name}` : `${me.name} | ${me.jobTitle}`;
 // The page's full address on the live site, for link previews and search engines.
 // Pages are built as .html files, so drop that (and "index") to match the sitemap's clean URLs.
 const pageUrl = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site);
@@ -41,13 +42,13 @@ const imageUrl = new URL(image, Astro.site);
 <link rel="sitemap" href="/sitemap-index.xml" />
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
-<meta name="author" content="Isaac Maier" />
+<meta name="author" content={me.name} />
 <link rel="canonical" href={pageUrl} />
 {schema && <Schema item={{ ...schema, url: pageUrl.href }} />}
 
 <!-- Link previews for social sharing -->
 <meta property="og:type" content="website" />
-<meta property="og:site_name" content="Isaac Maier" />
+<meta property="og:site_name" content={me.name} />
 <meta property="og:locale" content="en_CA" />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />

@@ -8,6 +8,7 @@ import Zoomable from '@components/projects/Zoomable.astro';
 import type { Article, WithContext } from 'schema-dts';
 import { projectOgImage } from '@utils/projects';
 import { person } from '@utils/schema';
+import { me } from '@utils/site';
 
 interface Props {
   project: CollectionEntry<'clientWork' | 'sideProjects'>;
@@ -15,7 +16,7 @@ interface Props {
 const { project } = Astro.props;
 // Describes what's in the share image, such as "Rotorcrew, client work by Isaac Maier".
 const kind = project.collection === 'clientWork' ? 'client work' : 'a side project';
-const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
+const imageAlt = `${project.data.title}, ${kind} by ${me.name}`;
 // The article's image for search engines: the cover screenshot, since it shows what the page is
 // about, as a 1200px-wide JPEG (the width Google asks for). Projects without one get the share card.
 const coverImage = project.data.cover

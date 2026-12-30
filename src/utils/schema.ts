@@ -1,5 +1,6 @@
 import type { Person, Thing, WithContext } from 'schema-dts';
 import { links } from '@utils/links';
+import { me } from '@utils/site';
 
 /**
  * A page's structured data: any schema.org object. schema-dts's Thing also includes enumeration
@@ -21,8 +22,8 @@ export function person(site: URL | undefined): Person {
     '@type': 'Person',
     // A fixed address for "me" on this site, not a page.
     '@id': new URL('/#person', site).href,
-    name: 'Isaac Maier',
-    jobTitle: 'Full-stack developer',
+    name: me.name,
+    jobTitle: me.jobTitle,
     url: new URL('/', site).href,
     sameAs: [links.linkedin.href, links.github.href],
   };

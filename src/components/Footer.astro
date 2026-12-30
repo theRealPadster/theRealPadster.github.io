@@ -1,5 +1,6 @@
 ---
 import { links } from '@utils/links';
+import { me } from '@utils/site';
 
 // Set when the site builds, so each deploy picks up the current year.
 const year = new Date().getFullYear();
@@ -12,7 +13,7 @@ const year = new Date().getFullYear();
         <a href={links.linkedin.href} target="_blank" rel="noopener">{links.linkedin.name}<span class="sr-only"> (opens in a new tab)</span></a>
         <a href={links.github.href} target="_blank" rel="noopener">{links.github.name}<span class="sr-only"> (opens in a new tab)</span></a>
       </div>
-      <small>© {year} Isaac Maier</small>
+      <small>© {year} {me.name}</small>
     </div>
   </div>
 </footer>
