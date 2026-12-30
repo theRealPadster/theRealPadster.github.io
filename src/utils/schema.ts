@@ -1,5 +1,11 @@
-import type { Person } from 'schema-dts';
+import type { Person, Thing, WithContext } from 'schema-dts';
 import { links } from '@utils/links';
+
+/**
+ * A page's structured data: any schema.org object. schema-dts's Thing also includes enumeration
+ * values, which are strings, and those can't be spread to add the page's url.
+ */
+export type PageSchema = WithContext<Exclude<Thing, string>>;
 
 /**
  * Me, for structured data (schema.org JSON-LD): the subject of the home page, and the author of

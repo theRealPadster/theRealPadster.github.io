@@ -5,9 +5,9 @@ import { Picture } from 'astro:assets';
 import ProjectHero from '@components/projects/ProjectHero.astro';
 import NextProject from '@components/projects/NextProject.astro';
 import Zoomable from '@components/projects/Zoomable.astro';
-import { projectOgImage, projectUrl } from '@utils/projects';
+import type { Article, WithContext } from 'schema-dts';
+import { projectOgImage } from '@utils/projects';
 import { person } from '@utils/schema';
-import { Schema } from 'astro-seo-schema';
 
 interface Props {
   project: CollectionEntry<'clientWork' | 'sideProjects'>;
@@ -16,25 +16,25 @@ const { project } = Astro.props;
 // Describes what's in the share image, such as "Rotorcrew, client work by Isaac Maier".
 const kind = project.collection === 'clientWork' ? 'client work' : 'a side project';
 const imageAlt = `${project.data.title}, ${kind} by Isaac Maier`;
+// The case study is an article I wrote. No datePublished, since the write-ups don't have one,
+// and the project's own dates mean something else. BaseHead adds the url.
+const schema: WithContext<Article> = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: project.data.title,
+  description: project.data.description,
+  image: new URL(projectOgImage(project), Astro.site).href,
+  author: person(Astro.site),
+};
 ---
 <BaseLayout
   title={project.data.title}
   description={project.data.description}
   image={projectOgImage(project)}
   imageAlt={imageAlt}
+  schema={schema}
   navTheme="light"
 >
-  {/* The case study is an article I wrote. No datePublished, since the write-ups don't have one,
-      and the project's own dates mean something else. */}
-  <Schema item={{
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: project.data.title,
-    description: project.data.description,
-    image: new URL(projectOgImage(project), Astro.site).href,
-    url: new URL(projectUrl(project), Astro.site).href,
-    author: person(Astro.site),
-  }} />
   <div class="band">
     <div class="inner">
       <article class="page">

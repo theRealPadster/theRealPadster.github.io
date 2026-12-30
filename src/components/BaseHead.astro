@@ -1,5 +1,7 @@
 ---
 import '@styles/global.css';
+import { Schema } from 'astro-seo-schema';
+import type { PageSchema } from '@utils/schema';
 
 interface Props {
   title?: string;
@@ -9,12 +11,15 @@ interface Props {
   image?: string;
   /** Describes the share image for screen readers. */
   imageAlt?: string;
+  /** The page's structured data (schema.org JSON-LD). Its url is filled in from the canonical address. */
+  schema?: PageSchema;
 }
 const {
   title,
   description = 'Full-stack developer and dev team lead with over eight years of experience building online stores, portals, and websites end to end, from the CMS and server to the front end.',
   image = '/og/home.png',
   imageAlt = 'Isaac Maier, full-stack developer',
+  schema,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | Isaac Maier` : 'Isaac Maier | Full-stack developer';
@@ -38,6 +43,7 @@ const imageUrl = new URL(image, Astro.site);
 <meta name="description" content={description} />
 <meta name="author" content="Isaac Maier" />
 <link rel="canonical" href={pageUrl} />
+{schema && <Schema item={{ ...schema, url: pageUrl.href }} />}
 
 <!-- Link previews for social sharing -->
 <meta property="og:type" content="website" />
