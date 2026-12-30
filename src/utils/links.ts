@@ -1,6 +1,6 @@
 /**
- * My profile links, in one place. Used by the nav's icons, the footer, and the home page
- * hero's LinkedIn button.
+ * My profile links, in one place. Used by the nav's icons, the footer, the home page hero's
+ * LinkedIn button, and the structured data's profiles (sameAs, in src/utils/schema.ts).
  */
 export interface SiteLink {
   name: string;
