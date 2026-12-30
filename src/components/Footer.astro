@@ -6,7 +6,7 @@ const year = new Date().getFullYear();
 ---
 <footer class="band contact" id="contact">
   <div class="inner">
-    <h2><a href={links.linkedin.href} target="_blank" rel="noopener">Get in<br>touch →<span class="sr-only"> (opens {links.linkedin.name} in a new tab)</span></a></h2>
+    <h2><a href={links.linkedin.href} target="_blank" rel="noopener"><span class="words">Get in<br>touch →</span><span class="sr-only"> (opens {links.linkedin.name} in a new tab)</span></a></h2>
     <div class="bottom">
       <div class="links">
         <a href={links.linkedin.href} target="_blank" rel="noopener">{links.linkedin.name}<span class="sr-only"> (opens in a new tab)</span></a>
@@ -33,8 +33,16 @@ const year = new Date().getFullYear();
     margin: 70px 0 30px;
   }
 
+  /* The heading's lines are tighter than the font, so the text's own hit area hangs well below
+     them, over the links underneath. Inline-block sizes the link's box to the lines, and the words
+     ignore the pointer, so only that box is clickable and there's a gap above the links. */
   h2 a {
+    display: inline-block;
     text-decoration: none;
+  }
+
+  .words {
+    pointer-events: none;
   }
 
   h2 a:hover {
