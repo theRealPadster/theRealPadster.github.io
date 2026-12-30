@@ -1,0 +1,19 @@
+import type { Person } from 'schema-dts';
+import { links } from '@utils/links';
+
+/**
+ * Me, for structured data (schema.org JSON-LD): the subject of the home page, and the author of
+ * each project page. Each page includes the whole Person, since Google only reads what's on the
+ * page, and the shared @id tells search engines they're all the same person.
+ */
+export function person(site: URL | undefined): Person {
+  return {
+    '@type': 'Person',
+    // A fixed address for "me" on this site, not a page.
+    '@id': new URL('/#person', site).href,
+    name: 'Isaac Maier',
+    jobTitle: 'Full-stack developer',
+    url: new URL('/', site).href,
+    sameAs: [links.linkedin.href, links.github.href],
+  };
+}

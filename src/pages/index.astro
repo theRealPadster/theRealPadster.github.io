@@ -4,11 +4,18 @@ import Hero from '@components/home/Hero.astro';
 import HomeSection from '@components/home/HomeSection.astro';
 import ProjectCard from '@components/home/ProjectCard.astro';
 import { homeProjects } from '@utils/projects';
+import { person } from '@utils/schema';
+import { Schema } from 'astro-seo-schema';
 
 // The order lives in src/utils/projects.ts, which "Next project" also follows.
 ---
 
 <BaseLayout>
+	<Schema item={{
+		'@context': 'https://schema.org',
+		'@type': 'ProfilePage',
+		mainEntity: person(Astro.site)
+	}} />
 	<Hero
 		greeting="Hey there, I’m"
 		name="Isaac Maier"
